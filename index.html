@@ -582,6 +582,8 @@ button {cursor:pointer;}
 }
 
 .foundation-note strong {color:var(--gold);}
+.registry-status {margin-top:16px;}
+.sub-status {display:inline-block;margin-top:10px;color:var(--gold);font-size:10px;text-transform:uppercase;letter-spacing:.7px;}
 
 .footer {
   margin-top:auto;
@@ -932,9 +934,9 @@ button {cursor:pointer;}
 
       <article class="overview-card">
         <div class="metric-icon">🏢</div>
-        <div class="metric-value">8</div>
-        <div class="metric-label">Group subsidiaries</div>
-        <div class="metric-status">Approved structure</div>
+        <div class="metric-value" id="groupSubsidiaryCount">—</div>
+        <div class="metric-label">Registered subsidiaries</div>
+        <div class="metric-status" id="groupSubsidiaryStatus">Loading verified registry</div>
       </article>
 
       <article class="overview-card">
@@ -982,57 +984,8 @@ button {cursor:pointer;}
       Ochii Global Holdings Ltd.
     </p>
 
-    <section class="subsidiary-grid">
-
-      <article class="sub-card">
-        <div class="sub-icon">📈</div>
-        <h3>OGH Capital Markets</h3>
-        <p>Capital markets, investment and market opportunities.</p>
-      </article>
-
-      <article class="sub-card">
-        <div class="sub-icon">🏦</div>
-        <h3>OGH Financial Services</h3>
-        <p>Financial services and financial solutions.</p>
-      </article>
-
-      <article class="sub-card">
-        <div class="sub-icon">💻</div>
-        <h3>OGH Technologies</h3>
-        <p>Technology, digital systems and innovation.</p>
-      </article>
-
-      <article class="sub-card">
-        <div class="sub-icon">⚡</div>
-        <h3>OGH Energy</h3>
-        <p>Energy development and sustainable power.</p>
-      </article>
-
-      <article class="sub-card">
-        <div class="sub-icon">🌱</div>
-        <h3>OGH Agri Ventures</h3>
-        <p>Agriculture, food systems and agribusiness.</p>
-      </article>
-
-      <article class="sub-card">
-        <div class="sub-icon">🏥</div>
-        <h3>OGH Healthcare Group</h3>
-        <p>Healthcare services and medical innovation.</p>
-      </article>
-
-      <article class="sub-card">
-        <div class="sub-icon">🏗️</div>
-        <h3>OGH Infrastructure</h3>
-        <p>Infrastructure, construction and development.</p>
-      </article>
-
-      <article class="sub-card">
-        <div class="sub-icon">🎥</div>
-        <h3>OGH Media</h3>
-        <p>Media, communication and content development.</p>
-      </article>
-
-    </section>
+    <section id="subsidiaryGrid" class="subsidiary-grid" aria-live="polite"></section>
+    <div id="registryStatus" class="foundation-note registry-status" role="status" aria-live="polite">Corporate registry: waiting for authenticated database access.</div>
 
     <div class="foundation-note">
       <strong>Group structure:</strong>
@@ -1245,6 +1198,7 @@ function showDashboard(user) {
     "Signed in as: " + name;
 
   openDashboardView("homeView");
+  loadCorporateRegistry(user);
 }
 
 function showAuthentication() {
@@ -1343,6 +1297,38 @@ function initializeSupabase() {
     );
 
     return false;
+  }
+}
+
+async function loadCorporateRegistry(user) {
+  if (!client || !user || !user.id) return;
+  const grid = document.getElementById("subsidiaryGrid");
+  const status = document.getElementById("registryStatus");
+  const count = document.getElementById("groupSubsidiaryCount");
+  const countStatus = document.getElementById("groupSubsidiaryStatus");
+  const companyId = "6b643edf-ec87-49ef-aa30-07b698df8b95";
+  try {
+    status.textContent = "Loading verified OGH corporate records…";
+    const company = await client.from("companies").select("id,legal_name,status").eq("id",companyId).single();
+    if (company.error) throw company.error;
+    const result = await client.from("subsidiaries").select("id,code,name,description,status").eq("company_id",companyId);
+    if (result.error) throw result.error;
+    const items = result.data || [];
+    const order = ["CAPITAL_MARKETS","FINANCIAL_SERVICES","TECHNOLOGIES","ENERGY","AGRI_VENTURES","HEALTHCARE","INFRASTRUCTURE","MEDIA"];
+    const icons = {CAPITAL_MARKETS:"📈",FINANCIAL_SERVICES:"🏦",TECHNOLOGIES:"💻",ENERGY:"⚡",AGRI_VENTURES:"🌱",HEALTHCARE:"🏥",INFRASTRUCTURE:"🏗️",MEDIA:"🎥"};
+    const descriptions = {CAPITAL_MARKETS:"Capital markets, investment and market opportunities.",FINANCIAL_SERVICES:"Financial services and financial solutions.",TECHNOLOGIES:"Technology, digital systems and innovation.",ENERGY:"Energy development and sustainable power.",AGRI_VENTURES:"Agriculture, food systems and agribusiness.",HEALTHCARE:"Healthcare services and medical innovation.",INFRASTRUCTURE:"Infrastructure, construction and development.",MEDIA:"Media, communication and content development."};
+    items.sort((x,y)=>order.indexOf(x.code)-order.indexOf(y.code));
+    const active = items.filter(x=>x.status==="active").length;
+    count.textContent = String(items.length);
+    countStatus.textContent = active + " active · Supabase verified";
+    const safe = value => String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    grid.innerHTML = items.length ? items.map(x=>'<article class="sub-card"><div class="sub-icon">'+(icons[x.code]||"🏢")+'</div><h3>'+safe(x.name)+'</h3><p>'+safe(x.description||descriptions[x.code]||"Registered OGH business unit.")+'</p><span class="sub-status">'+safe(x.status)+'</span></article>').join("") : '<article class="content-panel"><h3>No subsidiary records found</h3><p>No records were returned for the OGH parent company.</p></article>';
+    status.innerHTML = "<strong>Corporate registry verified:</strong> "+safe(company.data.legal_name)+" · "+items.length+" subsidiary records · "+active+" active. Read-only.";
+  } catch (error) {
+    count.textContent = "—";
+    countStatus.textContent = "Registry unavailable";
+    grid.innerHTML = '<article class="content-panel"><h3>Unable to load corporate records</h3><p>No static subsidiary list has been substituted. Refresh and try again.</p></article>';
+    status.textContent = "Corporate registry unavailable: " + (error.message || "Database request failed.");
   }
 }
 
