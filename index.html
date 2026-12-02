@@ -1311,10 +1311,19 @@ async function loadCorporateRegistry(user) {
     status.textContent = "Loading verified OGH corporate records…";
     const company = await client.from("companies").select("id,legal_name,status").eq("id",companyId).single();
     if (company.error) throw company.error;
+    if (!company.data || company.data.id !== companyId || company.data.status !== "active") {
+      throw new Error("The active OGH parent company could not be verified.");
+    }
     const result = await client.from("subsidiaries").select("id,code,name,description,status").eq("company_id",companyId);
     if (result.error) throw result.error;
     const items = result.data || [];
     const order = ["CAPITAL_MARKETS","FINANCIAL_SERVICES","TECHNOLOGIES","ENERGY","AGRI_VENTURES","HEALTHCARE","INFRASTRUCTURE","MEDIA"];
+    const returnedCodes = items.map(item => item.code);
+    const expectedCodesPresent = order.every(code => returnedCodes.includes(code));
+    const noDuplicateCodes = new Set(returnedCodes).size === returnedCodes.length;
+    if (items.length !== 8 || !expectedCodesPresent || !noDuplicateCodes || items.some(item => item.status !== "active")) {
+      throw new Error("The subsidiary registry did not match the approved baseline of eight distinct active OGH subsidiaries.");
+    }
     const icons = {CAPITAL_MARKETS:"📈",FINANCIAL_SERVICES:"🏦",TECHNOLOGIES:"💻",ENERGY:"⚡",AGRI_VENTURES:"🌱",HEALTHCARE:"🏥",INFRASTRUCTURE:"🏗️",MEDIA:"🎥"};
     const descriptions = {CAPITAL_MARKETS:"Capital markets, investment and market opportunities.",FINANCIAL_SERVICES:"Financial services and financial solutions.",TECHNOLOGIES:"Technology, digital systems and innovation.",ENERGY:"Energy development and sustainable power.",AGRI_VENTURES:"Agriculture, food systems and agribusiness.",HEALTHCARE:"Healthcare services and medical innovation.",INFRASTRUCTURE:"Infrastructure, construction and development.",MEDIA:"Media, communication and content development."};
     items.sort((x,y)=>order.indexOf(x.code)-order.indexOf(y.code));
