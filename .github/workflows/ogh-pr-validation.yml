@@ -1,0 +1,85 @@
+name: OGH PR validation (no deployment)
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - "codex/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate OGH HTML and JavaScript
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Extract inline JavaScript
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+
+          class ScriptExtractor(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.current = None
+                  self.parts = []
+                  self.count = 0
+
+              def handle_starttag(self, tag, attrs):
+                  if tag.lower() == "script":
+                      attributes = dict(attrs)
+                      self.current = attributes
+                      self.parts = []
+
+              def handle_data(self, data):
+                  if self.current is not None:
+                      self.parts.append(data)
+
+              def handle_endtag(self, tag):
+                  if tag.lower() != "script" or self.current is None:
+                      return
+                  attrs = self.current
+                  script_type = (attrs.get("type") or "").lower()
+                  is_javascript = script_type in ("", "text/javascript", "application/javascript", "module")
+                  if not attrs.get("src") and is_javascript:
+                      self.count += 1
+                      output = Path(f"/tmp/ogh-inline-{self.count}.js")
+                      output.write_text("".join(self.parts), encoding="utf-8")
+                  self.current = None
+                  self.parts = []
+
+          source = Path("index.html")
+          if not source.is_file():
+              raise SystemExit("index.html was not found at the repository root")
+          parser = ScriptExtractor()
+          parser.feed(source.read_text(encoding="utf-8"))
+          if parser.count == 0:
+              raise SystemExit("No inline JavaScript blocks were found to validate")
+          print(f"Extracted {parser.count} inline JavaScript block(s).")
+          PY
+
+      - name: Check JavaScript syntax
+        shell: bash
+        run: |
+          for file in /tmp/ogh-inline-*.js; do
+            [ -f "$file" ] || continue
+            echo "Checking $file"
+            node --check "$file"
+          done
+
+      - name: Confirm validation only
+        run: echo "Validation complete. This workflow does not publish or deploy the website."
