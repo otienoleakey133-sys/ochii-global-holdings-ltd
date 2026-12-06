@@ -352,7 +352,7 @@ button {cursor:pointer;}
   width:min(100%,850px);
   min-height:var(--nav-height);
   display:grid;
-  grid-template-columns:repeat(5,minmax(0,1fr));
+  grid-template-columns:repeat(6,minmax(0,1fr));
   gap:6px;
   padding:9px 14px calc(9px + env(safe-area-inset-bottom));
   background:rgba(9,22,37,.97);
@@ -595,6 +595,63 @@ button {cursor:pointer;}
   line-height:1.8;
 }
 
+/* DEPARTMENTS */
+
+.department-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+}
+
+.department-card {
+  min-width:0;
+  padding:19px;
+  border:1px solid var(--border);
+  border-radius:13px;
+  background:linear-gradient(145deg,var(--panel2),#0c1929);
+}
+
+.department-card h3 {
+  margin:0 0 9px;
+  font-size:14px;
+}
+
+.department-card p {
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.7;
+  margin:7px 0;
+  overflow-wrap:anywhere;
+}
+
+.department-tag {
+  display:inline-block;
+  margin-top:8px;
+  color:var(--gold);
+  font-size:9px;
+  letter-spacing:.8px;
+  text-transform:uppercase;
+}
+
+.department-empty {
+  padding:22px;
+  border:1px dashed rgba(255,255,255,.18);
+  border-radius:13px;
+  background:rgba(16,30,48,.55);
+}
+
+.department-empty h3 {
+  margin:0 0 8px;
+  font-size:14px;
+}
+
+.department-empty p {
+  margin:0;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.7;
+}
+
 /* TABLET */
 
 @media(max-width:850px) {
@@ -691,7 +748,8 @@ button {cursor:pointer;}
 
   .section-heading h2 {font-size:16px;}
   .section-heading span {font-size:8px;}
-  .more-grid {grid-template-columns:1fr;}
+  .more-grid,
+  .department-grid {grid-template-columns:1fr;}
   .content-panel {padding:18px;}
 }
 
@@ -1043,6 +1101,47 @@ button {cursor:pointer;}
     </div>
   </section>
 
+  <!-- DEPARTMENTS -->
+
+  <section id="departmentsView" class="dashboard-view">
+    <div class="section-heading">
+      <h2>Departments & Leadership</h2>
+      <span>Group and subsidiary operations</span>
+    </div>
+
+    <p class="subtext">
+      Department records returned by the OGH corporate database.
+      This view is read-only and respects the access permissions applied by Supabase.
+    </p>
+
+    <section class="overview-grid">
+      <article class="overview-card">
+        <div class="metric-icon">🏛️</div>
+        <div class="metric-value" id="departmentCount">—</div>
+        <div class="metric-label">Departments returned</div>
+        <div class="metric-status" id="departmentCountStatus">Awaiting verification</div>
+      </article>
+    </section>
+
+    <div id="departmentsStatus" class="content-panel" aria-live="polite">
+      <h3>Department registry pending</h3>
+      <p>Sign in with an authorised OGH account to load department records.</p>
+    </div>
+
+    <section id="departmentsGrid" class="department-grid" aria-live="polite">
+      <article class="content-panel">
+        <h3>Waiting for verified records</h3>
+        <p>Department information will appear here after the database check.</p>
+      </article>
+    </section>
+
+    <div class="foundation-note">
+      <strong>Governance boundary:</strong>
+      This module is display-only. It does not create departments, appoint department heads,
+      change subsidiary assignments, or modify memberships and governance controls.
+    </div>
+  </section>
+
   <!-- REPORTS -->
 
   <section id="reportsView" class="dashboard-view">
@@ -1161,6 +1260,11 @@ button {cursor:pointer;}
     Structure
   </button>
 
+  <button class="nav-item" type="button" data-view="departmentsView">
+    <span>🏛</span>
+    Departments
+  </button>
+
   <button class="nav-item" type="button" data-view="reportsView">
     <span>▤</span>
     Reports
@@ -1275,6 +1379,7 @@ function openDashboardView(viewId) {
   const allowedViews = [
     "homeView",
     "businessesView",
+    "departmentsView",
     "reportsView",
     "moreView"
   ];
@@ -1420,6 +1525,97 @@ async function loadCorporateRegistry(user) {
     document.getElementById("structureSubsidiaryTotal").textContent = "Records unavailable";
     document.getElementById("structureSubsidiaryGrid").innerHTML = '<article class="content-panel"><h3>Corporate structure unavailable</h3><p>The database could not verify the parent company and subsidiary records. No static structure has been substituted.</p></article>';
     status.textContent = "Corporate registry unavailable: " + (error.message || "Database request failed.");
+  }
+}
+
+/* DEPARTMENTS REGISTRY — READ ONLY */
+
+async function loadDepartments(user) {
+  const grid = document.getElementById("departmentsGrid");
+  const status = document.getElementById("departmentsStatus");
+  const count = document.getElementById("departmentCount");
+  const countStatus = document.getElementById("departmentCountStatus");
+  const companyId = "6b643edf-ec87-49ef-aa30-07b698df8b95";
+
+  if (!client || !user || !user.id) return;
+
+  const safe = value => String(value ?? "").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
+
+  try {
+    status.innerHTML = "<h3>Checking department registry…</h3><p>Loading records visible to this authorised account.</p>";
+    count.textContent = "…";
+    countStatus.textContent = "Database check in progress";
+
+    const result = await client
+      .from("departments")
+      .select("id,subsidiary_id,name,description,department_head,status")
+      .eq("company_id", companyId)
+      .order("name", {ascending:true});
+
+    if (result.error) throw result.error;
+    const departments = result.data || [];
+
+    count.textContent = String(departments.length);
+    countStatus.textContent = "Supabase response · read-only";
+
+    if (departments.length === 0) {
+      status.innerHTML = "<h3>No department records registered</h3><p>The database returned zero department records visible to this account. No sample departments or staff have been added.</p>";
+      grid.innerHTML = '<article class="department-empty"><h3>Department registry is currently empty</h3><p>When approved department records are entered through the authorised governance process, they will appear here with their subsidiary assignment and leadership details.</p></article>';
+      return;
+    }
+
+    const subsidiaryIds = [...new Set(departments.map(d=>d.subsidiary_id).filter(Boolean))];
+    const headIds = [...new Set(departments.map(d=>d.department_head).filter(Boolean))];
+
+    const [subsidiaryResult, profileResult] = await Promise.all([
+      subsidiaryIds.length
+        ? client.from("subsidiaries").select("id,name").eq("company_id",companyId).in("id",subsidiaryIds)
+        : Promise.resolve({data:[],error:null}),
+      headIds.length
+        ? client.from("profiles").select("id,full_name,job_title").in("id",headIds)
+        : Promise.resolve({data:[],error:null})
+    ]);
+
+    if (subsidiaryResult.error) throw subsidiaryResult.error;
+    if (profileResult.error) throw profileResult.error;
+
+    const subsidiaryMap = new Map((subsidiaryResult.data || []).map(x=>[x.id,x]));
+    const profileMap = new Map((profileResult.data || []).map(x=>[x.id,x]));
+
+    grid.innerHTML = departments.map(d => {
+      const subsidiary = d.subsidiary_id
+        ? subsidiaryMap.get(d.subsidiary_id)
+        : null;
+      const head = d.department_head
+        ? profileMap.get(d.department_head)
+        : null;
+      const assignment = d.subsidiary_id
+        ? (subsidiary ? safe(subsidiary.name) : "Assignment not visible")
+        : "Group-level department";
+      const headName = d.department_head
+        ? (head && head.full_name ? safe(head.full_name) : "Profile not visible")
+        : "Not assigned";
+
+      return '<article class="department-card">' +
+        '<h3>' + safe(d.name) + '</h3>' +
+        '<p>' + safe(d.description || "No department description recorded.") + '</p>' +
+        '<p><strong>Business unit:</strong> ' + assignment + '</p>' +
+        '<p><strong>Department head:</strong> ' + headName + '</p>' +
+        (head && head.job_title ? '<p><strong>Position:</strong> ' + safe(head.job_title) + '</p>' : '') +
+        '<span class="department-tag">' + safe(d.status) + '</span>' +
+        '</article>';
+    }).join("");
+
+    status.innerHTML = "<h3>Department records loaded</h3><p>" +
+      departments.length + " department record(s) were returned by Supabase for this authorised account. Display is read-only.</p>";
+  } catch (error) {
+    count.textContent = "—";
+    countStatus.textContent = "Registry unavailable";
+    status.innerHTML = "<h3>Department registry unavailable</h3><p>The database request could not be completed. No sample or cached department data has been substituted.</p>";
+    grid.innerHTML = '<article class="department-empty"><h3>Unable to verify department records</h3><p>Refresh the dashboard and try again. If the problem continues, the database access rules and query permissions need review.</p></article>';
+    console.error("OGH department registry verification failed:", error);
   }
 }
 
@@ -1777,6 +1973,7 @@ async function activateVerifiedSession(user) {
     clearMessage();
     showDashboard(user, profileResult.data);
     await loadCorporateRegistry(user);
+    await loadDepartments(user);
   } catch (error) {
     if (token !== sessionActivationToken) return;
     activeSessionUserId = null;
