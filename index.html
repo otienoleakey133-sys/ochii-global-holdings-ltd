@@ -524,6 +524,13 @@ button {cursor:pointer;}
 
 /* REPORTS AND MORE */
 
+.leadership-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
+.leadership-card {margin:0;min-width:0;}
+.leadership-card .eyebrow {color:var(--gold);font-size:9px;font-weight:700;letter-spacing:1px;margin-bottom:9px;}
+.leadership-card h3 {font-size:14px;line-height:1.45;margin:0 0 8px;}
+.leadership-card p {margin:0;font-size:11px;line-height:1.75;color:var(--muted);}
+@media(max-width:600px){.leadership-grid{grid-template-columns:1fr;}}
+
 .content-panel {
   background:linear-gradient(145deg,var(--panel2),#0c1929);
   border:1px solid var(--border);
@@ -1086,26 +1093,160 @@ button {cursor:pointer;}
 
   </section>
 
-  <!-- CORPORATE STRUCTURE -->
+  <!-- LEADERSHIP STRUCTURE -->
 
   <section id="structureView" class="dashboard-view">
     <div class="section-heading">
-      <h2>Corporate Structure</h2>
-      <span>Parent company · Subsidiaries</span>
+      <h2>Leadership Structure</h2>
+      <span>Governance · Executive leadership · Teams</span>
     </div>
 
     <p class="subtext">
-      The verified legal and operational structure of Ochii Global Holdings Ltd.
-      This view is read-only and reflects records returned by the corporate registry.
+      The organisational leadership framework of Ochii Global Holdings Ltd.
+      This page describes the purpose and responsibilities of each office and team.
+      It is a role framework, not a record of individual appointments.
     </p>
 
     <section class="content-panel structure-parent" aria-live="polite">
-      <div class="eyebrow">Parent company</div>
+      <div class="eyebrow">Parent company · Verified corporate registry</div>
       <h3 id="structureCompanyName">Awaiting corporate registry verification</h3>
       <p id="structureCompanyStatus">Company status: not yet verified</p>
       <p id="structureCompanyId">Company record: pending</p>
       <span class="sub-status" id="structureRegistryBadge">Registry pending</span>
     </section>
+
+    <div class="section-heading">
+      <h2>Leadership roles and responsibilities</h2>
+      <span>25 offices and teams</span>
+    </div>
+
+    <div class="leadership-grid">
+      <article class="content-panel leadership-card">
+        <div class="eyebrow">BOARD OF DIRECTORS</div>
+        <h3>Board of Directors</h3>
+        <p>Provides strategic direction and oversight; approves major corporate strategy, risk appetite, budgets and reserved matters; appoints and evaluates executive leadership; monitors performance, integrity, internal controls and long-term shareholder value.</p>
+      </article>
+      <article class="content-panel leadership-card">
+        <div class="eyebrow">EXECUTIVE LEADERSHIP</div>
+        <h3>Chief Executive Officer (CEO)</h3>
+        <p>Leads the Group and executes Board-approved strategy; sets enterprise priorities and performance expectations; coordinates the executive team; represents OGH at the highest corporate level and is accountable for overall results.</p>
+      </article>
+      <article class="content-panel leadership-card">
+        <div class="eyebrow">EXECUTIVE LEADERSHIP</div>
+        <h3>Chief Operating Officer (COO)</h3>
+        <p>Oversees day-to-day Group operations and operating performance; coordinates subsidiaries and shared services; improves processes, service delivery and resource utilisation; ensures operational plans are implemented.</p>
+      </article>
+      <article class="content-panel leadership-card">
+        <div class="eyebrow">EXECUTIVE LEADERSHIP</div>
+        <h3>Chief Financial Officer (CFO)</h3>
+        <p>Leads financial planning, budgeting, treasury, accounting and financial reporting; oversees liquidity, capital allocation and financial controls; presents reliable financial information to the CEO and Board.</p>
+      </article>
+      <article class="content-panel leadership-card">
+        <div class="eyebrow">EXECUTIVE LEADERSHIP</div>
+        <h3>Chief Investment Officer (CIO)</h3>
+        <p>Leads investment strategy and portfolio allocation; sets investment mandates and performance objectives; oversees investment research, due diligence and portfolio risk in line with approved policies.</p>
+      </article>
+      <article class="content-panel leadership-card">
+        <div class="eyebrow">EXECUTIVE LEADERSHIP</div>
+        <h3>Chief Technology Officer (CTO)</h3>
+        <p>Sets technology strategy and architecture; oversees software, systems, data platforms and technology delivery; ensures technology is reliable, scalable and aligned with business needs.</p>
+      </article>
+      <article class="content-panel leadership-card">
+        <div class="eyebrow">EXECUTIVE LEADERSHIP</div>
+        <h3>Chief Risk Officer (CRO)</h3>
+        <p>Establishes and oversees the enterprise risk framework; identifies, measures and monitors strategic, financial, operational, market, technology and other material risks; escalates exposures and monitors mitigation.</p>
+      </article>
+      <article class="content-panel leadership-card">
+        <div class="eyebrow">EXECUTIVE LEADERSHIP</div>
+        <h3>Chief Legal Officer / General Counsel</h3>
+        <p>Leads legal affairs and advises the Board and executives; oversees contracts, corporate governance, disputes, legal risk and regulatory interpretation; coordinates external counsel where required.</p>
+      </article>
+      <article class="content-panel leadership-card">
+        <div class="eyebrow">EXECUTIVE LEADERSHIP</div>
+        <h3>Chief Human Resources Officer (CHRO)</h3>
+        <p>Leads workforce strategy, recruitment, performance management, compensation, learning and succession planning; develops a fair, accountable and productive organisational culture.</p>
+      </article>
+      <article class="content-panel leadership-card">
+        <div class="eyebrow">EXECUTIVE LEADERSHIP</div>
+        <h3>Chief Marketing and Communications Officer</h3>
+        <p>Leads brand strategy, marketing, corporate communications and stakeholder messaging; protects brand consistency and reputation; coordinates public-facing communications with relevant executives.</p>
+      </article>
+      <article class="content-panel leadership-card">
+        <div class="eyebrow">INVESTMENT & FINANCE</div>
+        <h3>Investment Analysts</h3>
+        <p>Research markets, sectors, companies and investment opportunities; conduct valuation and due diligence; prepare evidence-based investment recommendations and monitor portfolio developments.</p>
+      </article>
+      <article class="content-panel leadership-card">
+        <div class="eyebrow">INVESTMENT & FINANCE</div>
+        <h3>Financial Analysts</h3>
+        <p>Analyse financial statements, budgets, forecasts and business performance; build financial models; explain variances and provide decision support for planning and capital allocation.</p>
+      </article>
+      <article class="content-panel leadership-card">
+        <div class="eyebrow">INVESTMENT & FINANCE</div>
+        <h3>Traders and Portfolio Managers</h3>
+        <p>Execute authorised trading strategies and manage assigned portfolios within approved mandates, limits and controls; monitor exposures, liquidity and performance; document decisions and escalate exceptions.</p>
+      </article>
+      <article class="content-panel leadership-card">
+        <div class="eyebrow">INVESTMENT & FINANCE</div>
+        <h3>Accountants and Auditors</h3>
+        <p>Maintain accurate books and financial records; support statutory and management reporting, reconciliations and tax processes; independently test controls and report audit findings and remediation needs.</p>
+      </article>
+      <article class="content-panel leadership-card">
+        <div class="eyebrow">STRATEGY & DELIVERY</div>
+        <h3>Corporate Strategy Team</h3>
+        <p>Conduct strategic analysis, evaluate growth opportunities and support Group-wide planning; track strategic initiatives and key performance indicators; prepare recommendations for executive and Board consideration.</p>
+      </article>
+      <article class="content-panel leadership-card">
+        <div class="eyebrow">STRATEGY & DELIVERY</div>
+        <h3>Project Managers</h3>
+        <p>Plan and coordinate projects across scope, schedule, budget, quality and risk; manage stakeholders and delivery teams; report progress, dependencies and issues; ensure approved outcomes are achieved.</p>
+      </article>
+      <article class="content-panel leadership-card">
+        <div class="eyebrow">ENGINEERING & TECHNOLOGY</div>
+        <h3>Engineers and Infrastructure Specialists</h3>
+        <p>Design, build, operate and maintain physical and technical infrastructure; oversee engineering standards, asset integrity, reliability, safety and lifecycle performance.</p>
+      </article>
+      <article class="content-panel leadership-card">
+        <div class="eyebrow">ENGINEERING & TECHNOLOGY</div>
+        <h3>Software Developers and AI Specialists</h3>
+        <p>Build, test and maintain software, automation, data and AI solutions; apply secure development practices, quality assurance, documentation and responsible AI controls.</p>
+      </article>
+      <article class="content-panel leadership-card">
+        <div class="eyebrow">RISK, LEGAL & CONTROL</div>
+        <h3>Compliance Officers</h3>
+        <p>Monitor applicable legal, regulatory and internal-policy obligations; maintain compliance programmes and records; conduct monitoring and training; investigate and escalate potential breaches.</p>
+      </article>
+      <article class="content-panel leadership-card">
+        <div class="eyebrow">COMMERCIAL & GROWTH</div>
+        <h3>Business Development Managers</h3>
+        <p>Identify and assess customers, partners, markets and commercial opportunities; develop proposals and partnerships; manage relationship pipelines and support sustainable revenue growth.</p>
+      </article>
+      <article class="content-panel leadership-card">
+        <div class="eyebrow">CORPORATE SUPPORT</div>
+        <h3>Administrative and Executive Assistants</h3>
+        <p>Provide executive and administrative coordination, scheduling, correspondence, records management, meeting support and confidential office administration.</p>
+      </article>
+      <article class="content-panel leadership-card">
+        <div class="eyebrow">CORPORATE SUPPORT</div>
+        <h3>Security and Information Protection Teams</h3>
+        <p>Protect people, premises, systems and information; manage physical and information-security controls, access practices, incident response and continuity measures.</p>
+      </article>
+      <article class="content-panel leadership-card">
+        <div class="eyebrow">CORPORATE SUPPORT</div>
+        <h3>Public Relations and Media Team</h3>
+        <p>Manage media relations, public information, corporate storytelling and reputation support; prepare approved communications and coordinate responses to media enquiries.</p>
+      </article>
+      <article class="content-panel leadership-card">
+        <div class="eyebrow">INNOVATION</div>
+        <h3>Research and Development Team</h3>
+        <p>Investigate emerging technologies, products, services and methods; run research and prototypes; assess feasibility and translate validated findings into innovation proposals.</p>
+      </article>
+      <article class="content-panel leadership-card">
+        <div class="eyebrow">SUBSIDIARY LEADERSHIP</div>
+        <h3>Subsidiary Managing Directors</h3>
+        <p>Lead the operations and performance of their assigned subsidiary; implement Group strategy locally; manage subsidiary teams, budgets, risks and regulatory obligations; report to Group leadership under the approved governance framework.</p>
+      </article>
+    </div>
 
     <div class="section-heading">
       <h2>Subsidiary companies</h2>
@@ -1115,14 +1256,15 @@ button {cursor:pointer;}
     <section id="structureSubsidiaryGrid" class="subsidiary-grid" aria-live="polite">
       <article class="content-panel">
         <h3>Waiting for verified records</h3>
-        <p>Sign in with an authorised OGH account to load the corporate structure.</p>
+        <p>Sign in with an authorised OGH account to load the corporate subsidiaries.</p>
       </article>
     </section>
 
     <div class="foundation-note">
       <strong>Governance boundary:</strong>
-      This module displays corporate records only. It does not appoint officers,
-      change memberships, alter subsidiary ownership, or modify governance controls.
+      The Board provides oversight; executive officers manage within delegated authority;
+      specialist teams operate under approved policies and controls. This page does not
+      appoint officers, change memberships, alter subsidiary ownership, or modify database governance.
     </div>
   </section>
 
