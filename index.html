@@ -1665,6 +1665,14 @@ async function activateVerifiedSession(user) {
       throw new Error("Your OGH profile record could not be verified. Contact the OGH administrator.");
     }
 
+    // The profile email must match the confirmed Supabase Auth email.
+    const authenticatedEmail = String(user.email || "").trim().toLowerCase();
+    const profileEmail = String(profileResult.data.email || "").trim().toLowerCase();
+
+    if (!authenticatedEmail || !profileEmail || profileEmail !== authenticatedEmail) {
+      throw new Error("The email address on your OGH profile does not match your confirmed sign-in email. Contact the OGH administrator.");
+    }
+
     const membershipResult = await client
       .from("memberships")
       .select("id,role,status,subsidiary_id")
