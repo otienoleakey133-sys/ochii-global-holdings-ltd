@@ -352,7 +352,7 @@ button {cursor:pointer;}
   width:min(100%,850px);
   min-height:var(--nav-height);
   display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
+  grid-template-columns:repeat(5,minmax(0,1fr));
   gap:6px;
   padding:9px 14px calc(9px + env(safe-area-inset-bottom));
   background:rgba(9,22,37,.97);
@@ -1003,6 +1003,46 @@ button {cursor:pointer;}
 
   </section>
 
+  <!-- CORPORATE STRUCTURE -->
+
+  <section id="structureView" class="dashboard-view">
+    <div class="section-heading">
+      <h2>Corporate Structure</h2>
+      <span>Parent company · Subsidiaries</span>
+    </div>
+
+    <p class="subtext">
+      The verified legal and operational structure of Ochii Global Holdings Ltd.
+      This view is read-only and reflects records returned by the corporate registry.
+    </p>
+
+    <section class="content-panel structure-parent" aria-live="polite">
+      <div class="eyebrow">Parent company</div>
+      <h3 id="structureCompanyName">Awaiting corporate registry verification</h3>
+      <p id="structureCompanyStatus">Company status: not yet verified</p>
+      <p id="structureCompanyId">Company record: pending</p>
+      <span class="sub-status" id="structureRegistryBadge">Registry pending</span>
+    </section>
+
+    <div class="section-heading">
+      <h2>Subsidiary companies</h2>
+      <span id="structureSubsidiaryTotal">8 expected records</span>
+    </div>
+
+    <section id="structureSubsidiaryGrid" class="subsidiary-grid" aria-live="polite">
+      <article class="content-panel">
+        <h3>Waiting for verified records</h3>
+        <p>Sign in with an authorised OGH account to load the corporate structure.</p>
+      </article>
+    </section>
+
+    <div class="foundation-note">
+      <strong>Governance boundary:</strong>
+      This module displays corporate records only. It does not appoint officers,
+      change memberships, alter subsidiary ownership, or modify governance controls.
+    </div>
+  </section>
+
   <!-- REPORTS -->
 
   <section id="reportsView" class="dashboard-view">
@@ -1114,6 +1154,11 @@ button {cursor:pointer;}
   <button class="nav-item" type="button" data-view="businessesView">
     <span>▦</span>
     Businesses
+  </button>
+
+  <button class="nav-item" type="button" data-view="structureView">
+    <span>⌘</span>
+    Structure
   </button>
 
   <button class="nav-item" type="button" data-view="reportsView">
@@ -1347,7 +1392,14 @@ async function loadCorporateRegistry(user) {
     count.textContent = String(items.length);
     countStatus.textContent = active + " active · Supabase verified";
     const safe = value => String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-    grid.innerHTML = items.length ? items.map(x=>'<article class="sub-card"><div class="sub-icon">'+(icons[x.code]||"🏢")+'</div><h3>'+safe(x.name)+'</h3><p>'+safe(x.description||descriptions[x.code]||"Registered OGH business unit.")+'</p><span class="sub-status">'+safe(x.status)+'</span></article>').join("") : '<article class="content-panel"><h3>No subsidiary records found</h3><p>No records were returned for the OGH parent company.</p></article>';
+    const subsidiaryCards = items.map(x=>'<article class="sub-card"><div class="sub-icon">'+(icons[x.code]||"🏢")+'</div><h3>'+safe(x.name)+'</h3><p>'+safe(x.description||descriptions[x.code]||"Registered OGH business unit.")+'</p><span class="sub-status">'+safe(x.status)+'</span><p class="metric-status">Registry code: '+safe(x.code)+'</p></article>').join("");
+    grid.innerHTML = subsidiaryCards;
+    document.getElementById("structureCompanyName").textContent = company.data.legal_name;
+    document.getElementById("structureCompanyStatus").textContent = "Company status: " + company.data.status;
+    document.getElementById("structureCompanyId").textContent = "Company record: " + company.data.id;
+    document.getElementById("structureRegistryBadge").textContent = "Supabase verified · read-only";
+    document.getElementById("structureSubsidiaryTotal").textContent = items.length + " verified subsidiaries";
+    document.getElementById("structureSubsidiaryGrid").innerHTML = subsidiaryCards;
     status.innerHTML = "<strong>Corporate registry verified:</strong> "+safe(company.data.legal_name)+" · "+items.length+" subsidiary records · "+active+" active. Read-only.";
   } catch (error) {
     document.getElementById("executiveCompanyName").textContent =
@@ -1361,6 +1413,12 @@ async function loadCorporateRegistry(user) {
     count.textContent = "—";
     countStatus.textContent = "Registry unavailable";
     grid.innerHTML = '<article class="content-panel"><h3>Unable to load corporate records</h3><p>No static subsidiary list has been substituted. Refresh and try again.</p></article>';
+    document.getElementById("structureCompanyName").textContent = "Corporate registry unavailable";
+    document.getElementById("structureCompanyStatus").textContent = "Company status: not verified";
+    document.getElementById("structureCompanyId").textContent = "Company record: unavailable";
+    document.getElementById("structureRegistryBadge").textContent = "Verification failed";
+    document.getElementById("structureSubsidiaryTotal").textContent = "Records unavailable";
+    document.getElementById("structureSubsidiaryGrid").innerHTML = '<article class="content-panel"><h3>Corporate structure unavailable</h3><p>The database could not verify the parent company and subsidiary records. No static structure has been substituted.</p></article>';
     status.textContent = "Corporate registry unavailable: " + (error.message || "Database request failed.");
   }
 }
