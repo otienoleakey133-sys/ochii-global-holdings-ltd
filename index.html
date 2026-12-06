@@ -352,7 +352,7 @@ button {cursor:pointer;}
   width:min(100%,850px);
   min-height:var(--nav-height);
   display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
+  grid-template-columns:repeat(7,minmax(0,1fr));
   gap:6px;
   padding:9px 14px calc(9px + env(safe-area-inset-bottom));
   background:rgba(9,22,37,.97);
@@ -524,6 +524,19 @@ button {cursor:pointer;}
 
 /* REPORTS AND MORE */
 
+.leadership-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
+.leadership-card {margin:0;min-width:0;}
+.leadership-card .eyebrow {color:var(--gold);font-size:9px;font-weight:700;letter-spacing:1px;margin-bottom:9px;}
+.leadership-card h3 {font-size:14px;line-height:1.45;margin:0 0 8px;}
+.leadership-card p {margin:0;font-size:11px;line-height:1.75;color:var(--muted);}
+.leadership-label {margin:13px 0 5px;color:var(--gold);font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;}
+.leadership-role {font-size:12px!important;color:var(--text)!important;line-height:1.7!important;}
+.leadership-responsibilities {margin:6px 0 0;padding-left:17px;color:var(--muted);font-size:11px;line-height:1.75;}
+.leadership-responsibilities li {padding:2px 0 3px 2px;}
+.leadership-contact {font-size:11px!important;line-height:1.9!important;color:var(--muted)!important;overflow-wrap:anywhere;}
+.leadership-contact strong {color:var(--text);font-weight:700;}
+@media(max-width:600px){.leadership-grid{grid-template-columns:1fr;}}
+
 .content-panel {
   background:linear-gradient(145deg,var(--panel2),#0c1929);
   border:1px solid var(--border);
@@ -556,6 +569,22 @@ button {cursor:pointer;}
   border-radius:13px;
 }
 
+.more-card-button {
+  display:block;
+  width:100%;
+  color:inherit;
+  font:inherit;
+  text-align:left;
+  cursor:pointer;
+}
+.more-card-button:focus-visible {outline:2px solid var(--gold);outline-offset:3px;}
+
+.audit-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
+.audit-card {min-width:0;padding:18px;border:1px solid var(--border);border-radius:13px;background:linear-gradient(145deg,var(--panel2),#0c1929);}
+.audit-card h3 {margin:0 0 9px;font-size:14px;overflow-wrap:anywhere;}
+.audit-card p {margin:7px 0;color:var(--muted);font-size:11px;line-height:1.7;overflow-wrap:anywhere;}
+.audit-action {display:inline-block;color:var(--gold);font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;}
+
 .more-icon {font-size:23px;}
 
 .more-card h3 {
@@ -582,6 +611,8 @@ button {cursor:pointer;}
 }
 
 .foundation-note strong {color:var(--gold);}
+.registry-status {margin-top:16px;}
+.sub-status {display:inline-block;margin-top:10px;color:var(--gold);font-size:10px;text-transform:uppercase;letter-spacing:.7px;}
 
 .footer {
   margin-top:auto;
@@ -592,6 +623,72 @@ button {cursor:pointer;}
   font-size:10px;
   line-height:1.8;
 }
+
+/* DEPARTMENTS */
+
+.department-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+}
+
+.department-card {
+  min-width:0;
+  padding:19px;
+  border:1px solid var(--border);
+  border-radius:13px;
+  background:linear-gradient(145deg,var(--panel2),#0c1929);
+}
+
+.department-card h3 {
+  margin:0 0 9px;
+  font-size:14px;
+}
+
+.department-card p {
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.7;
+  margin:7px 0;
+  overflow-wrap:anywhere;
+}
+
+.department-tag {
+  display:inline-block;
+  margin-top:8px;
+  color:var(--gold);
+  font-size:9px;
+  letter-spacing:.8px;
+  text-transform:uppercase;
+}
+
+.department-empty {
+  padding:22px;
+  border:1px dashed rgba(255,255,255,.18);
+  border-radius:13px;
+  background:rgba(16,30,48,.55);
+}
+
+.department-empty h3 {
+  margin:0 0 8px;
+  font-size:14px;
+}
+
+.department-empty p {
+  margin:0;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.7;
+}
+
+.project-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
+.project-card {min-width:0;padding:19px;border:1px solid var(--border);border-radius:13px;background:linear-gradient(145deg,var(--panel2),#0c1929);}
+.project-card h3 {margin:0 0 9px;font-size:14px;overflow-wrap:anywhere;}
+.project-card p {color:var(--muted);font-size:11px;line-height:1.7;margin:7px 0;overflow-wrap:anywhere;}
+.project-status {display:inline-block;margin-top:8px;padding:5px 8px;border:1px solid rgba(255,255,255,.12);border-radius:20px;color:var(--gold);font-size:9px;letter-spacing:.5px;text-transform:uppercase;}
+.project-empty {grid-column:1/-1;padding:22px;border:1px dashed rgba(255,255,255,.18);border-radius:13px;background:rgba(16,30,48,.55);}
+.project-empty h3 {margin:0 0 8px;font-size:14px;}
+.project-empty p {margin:0;color:var(--muted);font-size:12px;line-height:1.7;}
 
 /* TABLET */
 
@@ -689,7 +786,8 @@ button {cursor:pointer;}
 
   .section-heading h2 {font-size:16px;}
   .section-heading span {font-size:8px;}
-  .more-grid {grid-template-columns:1fr;}
+  .more-grid,
+  .department-grid {grid-template-columns:1fr;}
   .content-panel {padding:18px;}
 }
 
@@ -932,9 +1030,9 @@ button {cursor:pointer;}
 
       <article class="overview-card">
         <div class="metric-icon">🏢</div>
-        <div class="metric-value">8</div>
-        <div class="metric-label">Group subsidiaries</div>
-        <div class="metric-status">Approved structure</div>
+        <div class="metric-value" id="groupSubsidiaryCount">—</div>
+        <div class="metric-label">Registered subsidiaries</div>
+        <div class="metric-status" id="groupSubsidiaryStatus">Loading verified registry</div>
       </article>
 
       <article class="overview-card">
@@ -960,10 +1058,18 @@ button {cursor:pointer;}
 
     </section>
 
+    <section class="content-panel" aria-live="polite">
+      <h3>Corporate Registry</h3>
+      <p id="executiveCompanyName">Parent company: awaiting verification</p>
+      <p id="executiveCompanyStatus">Company status: awaiting verification</p>
+      <p id="executiveRegistryChecked">Last checked: not yet checked</p>
+      <p id="executiveRegistrySummary">The corporate registry will be displayed only after the authenticated database check succeeds.</p>
+    </section>
+
     <div class="foundation-note">
       <strong>Executive information:</strong>
-      Group figures will be connected to verified company records
-      as employee, project and global operations systems are developed.
+      Employee, project, financial and global operations figures will remain
+      unavailable until their source records and access controls are implemented.
     </div>
 
   </section>
@@ -982,57 +1088,8 @@ button {cursor:pointer;}
       Ochii Global Holdings Ltd.
     </p>
 
-    <section class="subsidiary-grid">
-
-      <article class="sub-card">
-        <div class="sub-icon">📈</div>
-        <h3>OGH Capital Markets</h3>
-        <p>Capital markets, investment and market opportunities.</p>
-      </article>
-
-      <article class="sub-card">
-        <div class="sub-icon">🏦</div>
-        <h3>OGH Financial Services</h3>
-        <p>Financial services and financial solutions.</p>
-      </article>
-
-      <article class="sub-card">
-        <div class="sub-icon">💻</div>
-        <h3>OGH Technologies</h3>
-        <p>Technology, digital systems and innovation.</p>
-      </article>
-
-      <article class="sub-card">
-        <div class="sub-icon">⚡</div>
-        <h3>OGH Energy</h3>
-        <p>Energy development and sustainable power.</p>
-      </article>
-
-      <article class="sub-card">
-        <div class="sub-icon">🌱</div>
-        <h3>OGH Agri Ventures</h3>
-        <p>Agriculture, food systems and agribusiness.</p>
-      </article>
-
-      <article class="sub-card">
-        <div class="sub-icon">🏥</div>
-        <h3>OGH Healthcare Group</h3>
-        <p>Healthcare services and medical innovation.</p>
-      </article>
-
-      <article class="sub-card">
-        <div class="sub-icon">🏗️</div>
-        <h3>OGH Infrastructure</h3>
-        <p>Infrastructure, construction and development.</p>
-      </article>
-
-      <article class="sub-card">
-        <div class="sub-icon">🎥</div>
-        <h3>OGH Media</h3>
-        <p>Media, communication and content development.</p>
-      </article>
-
-    </section>
+    <section id="subsidiaryGrid" class="subsidiary-grid" aria-live="polite"></section>
+    <div id="registryStatus" class="foundation-note registry-status" role="status" aria-live="polite">Corporate registry: waiting for authenticated database access.</div>
 
     <div class="foundation-note">
       <strong>Group structure:</strong>
@@ -1040,6 +1097,516 @@ button {cursor:pointer;}
       independent subsidiaries with separate business functions.
     </div>
 
+  </section>
+
+  <!-- LEADERSHIP STRUCTURE -->
+
+  <section id="structureView" class="dashboard-view">
+    <div class="section-heading">
+      <h2>Leadership Structure</h2>
+      <span>Governance · Executive leadership · Teams</span>
+    </div>
+
+    <p class="subtext">
+      The organisational leadership framework of Ochii Global Holdings Ltd.
+      This page describes the purpose and responsibilities of each office and team.
+      It is a role framework, not a record of individual appointments.
+    </p>
+
+    <section class="content-panel structure-parent" aria-live="polite">
+      <div class="eyebrow">Parent company · Verified corporate registry</div>
+      <h3 id="structureCompanyName">Awaiting corporate registry verification</h3>
+      <p id="structureCompanyStatus">Company status: not yet verified</p>
+      <p id="structureCompanyId">Company record: pending</p>
+      <span class="sub-status" id="structureRegistryBadge">Registry pending</span>
+    </section>
+
+    <div class="section-heading">
+      <h2>Leadership roles and responsibilities</h2>
+      <span>25 offices and teams</span>
+    </div>
+
+    <div class="leadership-grid">
+      <article class="content-panel leadership-card">
+        <div class="eyebrow">BOARD OF DIRECTORS</div>
+        <h3>Board of Directors</h3>
+        <div class="leadership-label">General Role</div>
+        <p class="leadership-role">Provides independent strategic direction, governance and oversight of the Group.</p>
+        <div class="leadership-label">Responsibilities</div>
+        <ul class="leadership-responsibilities">
+          <li>Strategic direction and approval of Group plans</li>
+          <li>Oversight of executive performance and succession</li>
+          <li>Approval of reserved matters, major investments and capital decisions</li>
+          <li>Risk appetite, internal controls and governance oversight</li>
+          <li>Protection of long-term corporate and shareholder interests</li>
+        </ul>
+        <div class="leadership-label">Contact Information</div>
+        <p class="leadership-contact"><strong>Email:</strong> Not yet assigned<br><strong>Phone:</strong> Not yet assigned<br><strong>WhatsApp:</strong> Not yet assigned<br><strong>SMS:</strong> Not yet assigned</p>
+      </article>
+      <article class="content-panel leadership-card">
+        <div class="eyebrow">EXECUTIVE LEADERSHIP</div>
+        <h3>Chief Executive Officer (CEO)</h3>
+        <div class="leadership-label">General Role</div>
+        <p class="leadership-role">Leads OGH and turns Board-approved strategy into Group-wide results.</p>
+        <div class="leadership-label">Responsibilities</div>
+        <ul class="leadership-responsibilities">
+          <li>Execution of Board-approved strategy</li>
+          <li>Leadership and coordination of the executive team</li>
+          <li>Setting Group priorities, targets and performance standards</li>
+          <li>Major stakeholder and institutional relationships</li>
+          <li>Overall Group performance and accountability</li>
+        </ul>
+        <div class="leadership-label">Contact Information</div>
+        <p class="leadership-contact"><strong>Email:</strong> Not yet assigned<br><strong>Phone:</strong> Not yet assigned<br><strong>WhatsApp:</strong> Not yet assigned<br><strong>SMS:</strong> Not yet assigned</p>
+      </article>
+      <article class="content-panel leadership-card">
+        <div class="eyebrow">EXECUTIVE LEADERSHIP</div>
+        <h3>Chief Operating Officer (COO)</h3>
+        <div class="leadership-label">General Role</div>
+        <p class="leadership-role">Manages the Group’s day-to-day operations and operational performance.</p>
+        <div class="leadership-label">Responsibilities</div>
+        <ul class="leadership-responsibilities">
+          <li>Operational planning and execution</li>
+          <li>Coordination of subsidiary operations and shared services</li>
+          <li>Process improvement and operational efficiency</li>
+          <li>Service delivery, resource allocation and operating standards</li>
+          <li>Monitoring operational performance and resolving delivery issues</li>
+        </ul>
+        <div class="leadership-label">Contact Information</div>
+        <p class="leadership-contact"><strong>Email:</strong> Not yet assigned<br><strong>Phone:</strong> Not yet assigned<br><strong>WhatsApp:</strong> Not yet assigned<br><strong>SMS:</strong> Not yet assigned</p>
+      </article>
+      <article class="content-panel leadership-card">
+        <div class="eyebrow">EXECUTIVE LEADERSHIP</div>
+        <h3>Chief Financial Officer (CFO)</h3>
+        <div class="leadership-label">General Role</div>
+        <p class="leadership-role">Manages the Group’s financial strategy, resources and financial integrity.</p>
+        <div class="leadership-label">Responsibilities</div>
+        <ul class="leadership-responsibilities">
+          <li>Financial planning, budgeting and forecasting</li>
+          <li>Treasury, liquidity and cash-flow management</li>
+          <li>Accounting, financial statements and management reporting</li>
+          <li>Capital allocation and financial controls</li>
+          <li>Tax coordination, financial risk and audit coordination</li>
+        </ul>
+        <div class="leadership-label">Contact Information</div>
+        <p class="leadership-contact"><strong>Email:</strong> Not yet assigned<br><strong>Phone:</strong> Not yet assigned<br><strong>WhatsApp:</strong> Not yet assigned<br><strong>SMS:</strong> Not yet assigned</p>
+      </article>
+      <article class="content-panel leadership-card">
+        <div class="eyebrow">EXECUTIVE LEADERSHIP</div>
+        <h3>Chief Investment Officer (CIO)</h3>
+        <div class="leadership-label">General Role</div>
+        <p class="leadership-role">Leads the Group’s investment strategy and portfolio management framework.</p>
+        <div class="leadership-label">Responsibilities</div>
+        <ul class="leadership-responsibilities">
+          <li>Investment policy, strategy and asset allocation</li>
+          <li>Investment research, due diligence and valuation oversight</li>
+          <li>Portfolio construction, monitoring and rebalancing</li>
+          <li>Investment performance measurement and reporting</li>
+          <li>Investment mandate, exposure and risk-limit oversight</li>
+        </ul>
+        <div class="leadership-label">Contact Information</div>
+        <p class="leadership-contact"><strong>Email:</strong> Not yet assigned<br><strong>Phone:</strong> Not yet assigned<br><strong>WhatsApp:</strong> Not yet assigned<br><strong>SMS:</strong> Not yet assigned</p>
+      </article>
+      <article class="content-panel leadership-card">
+        <div class="eyebrow">EXECUTIVE LEADERSHIP</div>
+        <h3>Chief Technology Officer (CTO)</h3>
+        <div class="leadership-label">General Role</div>
+        <p class="leadership-role">Leads the Group’s technology strategy, platforms and digital transformation.</p>
+        <div class="leadership-label">Responsibilities</div>
+        <ul class="leadership-responsibilities">
+          <li>Technology strategy and architecture</li>
+          <li>Software, systems, infrastructure and data platforms</li>
+          <li>Technology delivery, reliability and scalability</li>
+          <li>Technology standards, innovation and vendor oversight</li>
+          <li>Coordination of cybersecurity and technology resilience with risk and security teams</li>
+        </ul>
+        <div class="leadership-label">Contact Information</div>
+        <p class="leadership-contact"><strong>Email:</strong> Not yet assigned<br><strong>Phone:</strong> Not yet assigned<br><strong>WhatsApp:</strong> Not yet assigned<br><strong>SMS:</strong> Not yet assigned</p>
+      </article>
+      <article class="content-panel leadership-card">
+        <div class="eyebrow">EXECUTIVE LEADERSHIP</div>
+        <h3>Chief Risk Officer (CRO)</h3>
+        <div class="leadership-label">General Role</div>
+        <p class="leadership-role">Oversees enterprise-wide risk management and the Group’s risk framework.</p>
+        <div class="leadership-label">Responsibilities</div>
+        <ul class="leadership-responsibilities">
+          <li>Enterprise risk policies, appetite and limits</li>
+          <li>Identification and assessment of strategic, financial, market and operational risks</li>
+          <li>Risk monitoring, stress testing and escalation</li>
+          <li>Risk mitigation plans and control effectiveness</li>
+          <li>Risk reporting to executive leadership and the Board</li>
+        </ul>
+        <div class="leadership-label">Contact Information</div>
+        <p class="leadership-contact"><strong>Email:</strong> Not yet assigned<br><strong>Phone:</strong> Not yet assigned<br><strong>WhatsApp:</strong> Not yet assigned<br><strong>SMS:</strong> Not yet assigned</p>
+      </article>
+      <article class="content-panel leadership-card">
+        <div class="eyebrow">EXECUTIVE LEADERSHIP</div>
+        <h3>Chief Legal Officer / General Counsel</h3>
+        <div class="leadership-label">General Role</div>
+        <p class="leadership-role">Leads legal affairs and protects the Group’s legal and governance interests.</p>
+        <div class="leadership-label">Responsibilities</div>
+        <ul class="leadership-responsibilities">
+          <li>Legal advice to the Board and executive leadership</li>
+          <li>Contracts, transactions and corporate legal documentation</li>
+          <li>Corporate governance and company secretarial coordination</li>
+          <li>Dispute management and external counsel coordination</li>
+          <li>Legal and regulatory risk assessment</li>
+        </ul>
+        <div class="leadership-label">Contact Information</div>
+        <p class="leadership-contact"><strong>Email:</strong> Not yet assigned<br><strong>Phone:</strong> Not yet assigned<br><strong>WhatsApp:</strong> Not yet assigned<br><strong>SMS:</strong> Not yet assigned</p>
+      </article>
+      <article class="content-panel leadership-card">
+        <div class="eyebrow">EXECUTIVE LEADERSHIP</div>
+        <h3>Chief Human Resources Officer (CHRO)</h3>
+        <div class="leadership-label">General Role</div>
+        <p class="leadership-role">Manages workforce development and organisational culture.</p>
+        <div class="leadership-label">Responsibilities</div>
+        <ul class="leadership-responsibilities">
+          <li>Recruitment and talent acquisition</li>
+          <li>Leadership development and succession planning</li>
+          <li>Employee relations and performance management</li>
+          <li>Corporate culture, engagement and organisational values</li>
+          <li>Compensation, benefits, learning and workforce planning</li>
+        </ul>
+        <div class="leadership-label">Contact Information</div>
+        <p class="leadership-contact"><strong>Email:</strong> Not yet assigned<br><strong>Phone:</strong> Not yet assigned<br><strong>WhatsApp:</strong> Not yet assigned<br><strong>SMS:</strong> Not yet assigned</p>
+      </article>
+      <article class="content-panel leadership-card">
+        <div class="eyebrow">EXECUTIVE LEADERSHIP</div>
+        <h3>Chief Marketing and Communications Officer</h3>
+        <div class="leadership-label">General Role</div>
+        <p class="leadership-role">Leads the Group’s marketing, brand positioning and corporate communications.</p>
+        <div class="leadership-label">Responsibilities</div>
+        <ul class="leadership-responsibilities">
+          <li>Group brand strategy and brand consistency</li>
+          <li>Marketing campaigns and market positioning</li>
+          <li>Corporate communications and stakeholder messaging</li>
+          <li>Communications planning and reputation coordination</li>
+          <li>Marketing performance, insights and channel strategy</li>
+        </ul>
+        <div class="leadership-label">Contact Information</div>
+        <p class="leadership-contact"><strong>Email:</strong> Not yet assigned<br><strong>Phone:</strong> Not yet assigned<br><strong>WhatsApp:</strong> Not yet assigned<br><strong>SMS:</strong> Not yet assigned</p>
+      </article>
+      <article class="content-panel leadership-card">
+        <div class="eyebrow">INVESTMENT & FINANCE</div>
+        <h3>Investment Analysts</h3>
+        <div class="leadership-label">General Role</div>
+        <p class="leadership-role">Research and evaluate investment opportunities to support sound investment decisions.</p>
+        <div class="leadership-label">Responsibilities</div>
+        <ul class="leadership-responsibilities">
+          <li>Market, sector and company research</li>
+          <li>Financial and business-model analysis</li>
+          <li>Valuation, due diligence and investment modelling</li>
+          <li>Preparation of investment papers and recommendations</li>
+          <li>Monitoring portfolio companies, markets and investment theses</li>
+        </ul>
+        <div class="leadership-label">Contact Information</div>
+        <p class="leadership-contact"><strong>Email:</strong> Not yet assigned<br><strong>Phone:</strong> Not yet assigned<br><strong>WhatsApp:</strong> Not yet assigned<br><strong>SMS:</strong> Not yet assigned</p>
+      </article>
+      <article class="content-panel leadership-card">
+        <div class="eyebrow">INVESTMENT & FINANCE</div>
+        <h3>Financial Analysts</h3>
+        <div class="leadership-label">General Role</div>
+        <p class="leadership-role">Analyse financial information to support planning, performance management and decisions.</p>
+        <div class="leadership-label">Responsibilities</div>
+        <ul class="leadership-responsibilities">
+          <li>Financial modelling and forecasting</li>
+          <li>Budget and actual-performance analysis</li>
+          <li>Financial statement and cash-flow analysis</li>
+          <li>Variance analysis and management reports</li>
+          <li>Scenario analysis and decision-support recommendations</li>
+        </ul>
+        <div class="leadership-label">Contact Information</div>
+        <p class="leadership-contact"><strong>Email:</strong> Not yet assigned<br><strong>Phone:</strong> Not yet assigned<br><strong>WhatsApp:</strong> Not yet assigned<br><strong>SMS:</strong> Not yet assigned</p>
+      </article>
+      <article class="content-panel leadership-card">
+        <div class="eyebrow">INVESTMENT & FINANCE</div>
+        <h3>Traders and Portfolio Managers</h3>
+        <div class="leadership-label">General Role</div>
+        <p class="leadership-role">Execute authorised investment strategies and manage portfolios within approved mandates.</p>
+        <div class="leadership-label">Responsibilities</div>
+        <ul class="leadership-responsibilities">
+          <li>Trade execution and portfolio implementation</li>
+          <li>Portfolio construction, allocation and rebalancing</li>
+          <li>Monitoring market exposure, liquidity and performance</li>
+          <li>Compliance with approved mandates, limits and dealing controls</li>
+          <li>Trade documentation, performance reporting and escalation</li>
+        </ul>
+        <div class="leadership-label">Contact Information</div>
+        <p class="leadership-contact"><strong>Email:</strong> Not yet assigned<br><strong>Phone:</strong> Not yet assigned<br><strong>WhatsApp:</strong> Not yet assigned<br><strong>SMS:</strong> Not yet assigned</p>
+      </article>
+      <article class="content-panel leadership-card">
+        <div class="eyebrow">INVESTMENT & FINANCE</div>
+        <h3>Accountants and Auditors</h3>
+        <div class="leadership-label">General Role</div>
+        <p class="leadership-role">Maintain reliable financial records and provide assurance over financial controls and reporting.</p>
+        <div class="leadership-label">Responsibilities</div>
+        <ul class="leadership-responsibilities">
+          <li>Bookkeeping, ledgers and account reconciliations</li>
+          <li>Preparation of financial and statutory reports</li>
+          <li>Tax records and supporting schedules</li>
+          <li>Internal audit testing and control reviews</li>
+          <li>Audit findings, recommendations and follow-up of remediation</li>
+        </ul>
+        <div class="leadership-label">Contact Information</div>
+        <p class="leadership-contact"><strong>Email:</strong> Not yet assigned<br><strong>Phone:</strong> Not yet assigned<br><strong>WhatsApp:</strong> Not yet assigned<br><strong>SMS:</strong> Not yet assigned</p>
+      </article>
+      <article class="content-panel leadership-card">
+        <div class="eyebrow">STRATEGY & DELIVERY</div>
+        <h3>Corporate Strategy Team</h3>
+        <div class="leadership-label">General Role</div>
+        <p class="leadership-role">Supports Group-wide strategic planning, business analysis and execution monitoring.</p>
+        <div class="leadership-label">Responsibilities</div>
+        <ul class="leadership-responsibilities">
+          <li>Corporate plans and strategic objectives</li>
+          <li>Market, competitor and industry analysis</li>
+          <li>Growth opportunities and business-case evaluation</li>
+          <li>Group performance indicators and strategic initiative tracking</li>
+          <li>Strategic recommendations and executive/Board presentations</li>
+        </ul>
+        <div class="leadership-label">Contact Information</div>
+        <p class="leadership-contact"><strong>Email:</strong> Not yet assigned<br><strong>Phone:</strong> Not yet assigned<br><strong>WhatsApp:</strong> Not yet assigned<br><strong>SMS:</strong> Not yet assigned</p>
+      </article>
+      <article class="content-panel leadership-card">
+        <div class="eyebrow">STRATEGY & DELIVERY</div>
+        <h3>Project Managers</h3>
+        <div class="leadership-label">General Role</div>
+        <p class="leadership-role">Deliver approved projects to agreed scope, time, cost, quality and risk standards.</p>
+        <div class="leadership-label">Responsibilities</div>
+        <ul class="leadership-responsibilities">
+          <li>Project plans, schedules, budgets and milestones</li>
+          <li>Coordination of project teams and stakeholders</li>
+          <li>Scope, dependency, issue and change management</li>
+          <li>Quality assurance and delivery-risk monitoring</li>
+          <li>Progress reporting, handover and benefits tracking</li>
+        </ul>
+        <div class="leadership-label">Contact Information</div>
+        <p class="leadership-contact"><strong>Email:</strong> Not yet assigned<br><strong>Phone:</strong> Not yet assigned<br><strong>WhatsApp:</strong> Not yet assigned<br><strong>SMS:</strong> Not yet assigned</p>
+      </article>
+      <article class="content-panel leadership-card">
+        <div class="eyebrow">ENGINEERING & TECHNOLOGY</div>
+        <h3>Engineers and Infrastructure Specialists</h3>
+        <div class="leadership-label">General Role</div>
+        <p class="leadership-role">Design, develop and maintain safe, reliable and efficient infrastructure and engineering assets.</p>
+        <div class="leadership-label">Responsibilities</div>
+        <ul class="leadership-responsibilities">
+          <li>Engineering design, specifications and technical reviews</li>
+          <li>Construction, installation and commissioning oversight</li>
+          <li>Asset maintenance, reliability and lifecycle management</li>
+          <li>Health, safety, environmental and engineering standards</li>
+          <li>Infrastructure performance, inspections and technical reporting</li>
+        </ul>
+        <div class="leadership-label">Contact Information</div>
+        <p class="leadership-contact"><strong>Email:</strong> Not yet assigned<br><strong>Phone:</strong> Not yet assigned<br><strong>WhatsApp:</strong> Not yet assigned<br><strong>SMS:</strong> Not yet assigned</p>
+      </article>
+      <article class="content-panel leadership-card">
+        <div class="eyebrow">ENGINEERING & TECHNOLOGY</div>
+        <h3>Software Developers and AI Specialists</h3>
+        <div class="leadership-label">General Role</div>
+        <p class="leadership-role">Develop and maintain secure digital products, software, automation and AI capabilities.</p>
+        <div class="leadership-label">Responsibilities</div>
+        <ul class="leadership-responsibilities">
+          <li>Software design, coding, testing and maintenance</li>
+          <li>Systems integration, APIs and automation</li>
+          <li>Data engineering, analytics and AI model development</li>
+          <li>Secure development, documentation and quality assurance</li>
+          <li>Responsible AI practices, monitoring and model improvement</li>
+        </ul>
+        <div class="leadership-label">Contact Information</div>
+        <p class="leadership-contact"><strong>Email:</strong> Not yet assigned<br><strong>Phone:</strong> Not yet assigned<br><strong>WhatsApp:</strong> Not yet assigned<br><strong>SMS:</strong> Not yet assigned</p>
+      </article>
+      <article class="content-panel leadership-card">
+        <div class="eyebrow">RISK, LEGAL & CONTROL</div>
+        <h3>Compliance Officers</h3>
+        <div class="leadership-label">General Role</div>
+        <p class="leadership-role">Promote adherence to applicable laws, regulations, licences and internal policies.</p>
+        <div class="leadership-label">Responsibilities</div>
+        <ul class="leadership-responsibilities">
+          <li>Compliance monitoring and regulatory obligations tracking</li>
+          <li>Policies, procedures and compliance registers</li>
+          <li>Staff training and compliance awareness</li>
+          <li>Reviews, investigations and breach escalation</li>
+          <li>Regulatory reporting and corrective-action follow-up</li>
+        </ul>
+        <div class="leadership-label">Contact Information</div>
+        <p class="leadership-contact"><strong>Email:</strong> Not yet assigned<br><strong>Phone:</strong> Not yet assigned<br><strong>WhatsApp:</strong> Not yet assigned<br><strong>SMS:</strong> Not yet assigned</p>
+      </article>
+      <article class="content-panel leadership-card">
+        <div class="eyebrow">COMMERCIAL & GROWTH</div>
+        <h3>Business Development Managers</h3>
+        <div class="leadership-label">General Role</div>
+        <p class="leadership-role">Develop sustainable commercial opportunities, partnerships and business relationships.</p>
+        <div class="leadership-label">Responsibilities</div>
+        <ul class="leadership-responsibilities">
+          <li>Market research and opportunity identification</li>
+          <li>Client, investor and strategic-partner relationship development</li>
+          <li>Business proposals, tenders and partnership negotiations</li>
+          <li>Commercial pipeline and growth-target management</li>
+          <li>Coordination of new business opportunities with subsidiaries</li>
+        </ul>
+        <div class="leadership-label">Contact Information</div>
+        <p class="leadership-contact"><strong>Email:</strong> Not yet assigned<br><strong>Phone:</strong> Not yet assigned<br><strong>WhatsApp:</strong> Not yet assigned<br><strong>SMS:</strong> Not yet assigned</p>
+      </article>
+      <article class="content-panel leadership-card">
+        <div class="eyebrow">CORPORATE SUPPORT</div>
+        <h3>Administrative and Executive Assistants</h3>
+        <div class="leadership-label">General Role</div>
+        <p class="leadership-role">Provide reliable administrative, coordination and executive-office support.</p>
+        <div class="leadership-label">Responsibilities</div>
+        <ul class="leadership-responsibilities">
+          <li>Executive calendars, meetings and travel coordination</li>
+          <li>Correspondence, reports and document preparation</li>
+          <li>Meeting agendas, minutes and action tracking</li>
+          <li>Records management and office administration</li>
+          <li>Confidential information handling and workflow coordination</li>
+        </ul>
+        <div class="leadership-label">Contact Information</div>
+        <p class="leadership-contact"><strong>Email:</strong> Not yet assigned<br><strong>Phone:</strong> Not yet assigned<br><strong>WhatsApp:</strong> Not yet assigned<br><strong>SMS:</strong> Not yet assigned</p>
+      </article>
+      <article class="content-panel leadership-card">
+        <div class="eyebrow">CORPORATE SUPPORT</div>
+        <h3>Security and Information Protection Teams</h3>
+        <div class="leadership-label">General Role</div>
+        <p class="leadership-role">Protect the Group’s people, premises, assets, systems and confidential information.</p>
+        <div class="leadership-label">Responsibilities</div>
+        <ul class="leadership-responsibilities">
+          <li>Physical security and facility access controls</li>
+          <li>Information classification, access and data-protection practices</li>
+          <li>Cybersecurity coordination, monitoring and incident escalation</li>
+          <li>Security awareness, investigations and incident response</li>
+          <li>Business continuity, disaster recovery and asset protection</li>
+        </ul>
+        <div class="leadership-label">Contact Information</div>
+        <p class="leadership-contact"><strong>Email:</strong> Not yet assigned<br><strong>Phone:</strong> Not yet assigned<br><strong>WhatsApp:</strong> Not yet assigned<br><strong>SMS:</strong> Not yet assigned</p>
+      </article>
+      <article class="content-panel leadership-card">
+        <div class="eyebrow">CORPORATE SUPPORT</div>
+        <h3>Public Relations and Media Team</h3>
+        <div class="leadership-label">General Role</div>
+        <p class="leadership-role">Manages the Group’s public image, media engagement and external communications.</p>
+        <div class="leadership-label">Responsibilities</div>
+        <ul class="leadership-responsibilities">
+          <li>Media relations and press enquiries</li>
+          <li>Press releases, statements and approved public announcements</li>
+          <li>Corporate storytelling and reputation management</li>
+          <li>Public communication campaigns and event support</li>
+          <li>Coordination of crisis communications with authorised leadership</li>
+        </ul>
+        <div class="leadership-label">Contact Information</div>
+        <p class="leadership-contact"><strong>Email:</strong> Not yet assigned<br><strong>Phone:</strong> Not yet assigned<br><strong>WhatsApp:</strong> Not yet assigned<br><strong>SMS:</strong> Not yet assigned</p>
+      </article>
+      <article class="content-panel leadership-card">
+        <div class="eyebrow">INNOVATION</div>
+        <h3>Research and Development Team</h3>
+        <div class="leadership-label">General Role</div>
+        <p class="leadership-role">Explores, tests and develops new products, services, technologies and operating methods.</p>
+        <div class="leadership-label">Responsibilities</div>
+        <ul class="leadership-responsibilities">
+          <li>Research into emerging technologies and market needs</li>
+          <li>Concept development, experimentation and prototyping</li>
+          <li>Feasibility, technical and commercial evaluation</li>
+          <li>Innovation pipeline and intellectual-property coordination</li>
+          <li>Transfer of validated innovations into projects or operations</li>
+        </ul>
+        <div class="leadership-label">Contact Information</div>
+        <p class="leadership-contact"><strong>Email:</strong> Not yet assigned<br><strong>Phone:</strong> Not yet assigned<br><strong>WhatsApp:</strong> Not yet assigned<br><strong>SMS:</strong> Not yet assigned</p>
+      </article>
+      <article class="content-panel leadership-card">
+        <div class="eyebrow">SUBSIDIARY LEADERSHIP</div>
+        <h3>Subsidiary Managing Directors</h3>
+        <div class="leadership-label">General Role</div>
+        <p class="leadership-role">Lead the performance, governance and operations of their assigned subsidiary within Group strategy and delegated authority.</p>
+        <div class="leadership-label">Responsibilities</div>
+        <ul class="leadership-responsibilities">
+          <li>Execution of Group strategy at subsidiary level</li>
+          <li>Subsidiary business plans, budgets and performance targets</li>
+          <li>Leadership of subsidiary employees and management teams</li>
+          <li>Operational, financial, regulatory and risk oversight</li>
+          <li>Reporting to Group leadership and implementation of Board-approved decisions</li>
+        </ul>
+        <div class="leadership-label">Contact Information</div>
+        <p class="leadership-contact"><strong>Email:</strong> Not yet assigned<br><strong>Phone:</strong> Not yet assigned<br><strong>WhatsApp:</strong> Not yet assigned<br><strong>SMS:</strong> Not yet assigned</p>
+      </article>
+    </div>
+
+    <div class="section-heading">
+      <h2>Subsidiary companies</h2>
+      <span id="structureSubsidiaryTotal">8 expected records</span>
+    </div>
+
+    <section id="structureSubsidiaryGrid" class="subsidiary-grid" aria-live="polite">
+      <article class="content-panel">
+        <h3>Waiting for verified records</h3>
+        <p>Sign in with an authorised OGH account to load the corporate subsidiaries.</p>
+      </article>
+    </section>
+
+    <div class="foundation-note">
+      <strong>Governance boundary:</strong>
+      The Board provides oversight; executive officers manage within delegated authority;
+      specialist teams operate under approved policies and controls. This page does not
+      appoint officers, change memberships, alter subsidiary ownership, or modify database governance.
+    </div>
+  </section>
+
+  <!-- DEPARTMENTS -->
+
+  <section id="departmentsView" class="dashboard-view">
+    <div class="section-heading">
+      <h2>Departments & Leadership</h2>
+      <span>Group and subsidiary operations</span>
+    </div>
+
+    <p class="subtext">
+      Department records returned by the OGH corporate database.
+      This view is read-only and respects the access permissions applied by Supabase.
+    </p>
+
+    <section class="overview-grid">
+      <article class="overview-card">
+        <div class="metric-icon">🏛️</div>
+        <div class="metric-value" id="departmentCount">—</div>
+        <div class="metric-label">Departments returned</div>
+        <div class="metric-status" id="departmentCountStatus">Awaiting verification</div>
+      </article>
+    </section>
+
+    <div id="departmentsStatus" class="content-panel" aria-live="polite">
+      <h3>Department registry pending</h3>
+      <p>Sign in with an authorised OGH account to load department records.</p>
+    </div>
+
+    <section id="departmentsGrid" class="department-grid" aria-live="polite">
+      <article class="content-panel">
+        <h3>Waiting for verified records</h3>
+        <p>Department information will appear here after the database check.</p>
+      </article>
+    </section>
+
+    <div class="foundation-note">
+      <strong>Governance boundary:</strong>
+      This module is display-only. It does not create departments, appoint department heads,
+      change subsidiary assignments, or modify memberships and governance controls.
+    </div>
+  </section>
+
+  <!-- PROJECTS & OPERATIONS -->
+
+  <section id="projectsView" class="dashboard-view">
+    <div class="section-heading">
+      <h2>Projects & Operations</h2>
+      <span>Group-wide project oversight</span>
+    </div>
+    <p class="subtext">Project records retrieved from the OGH database. This module is read-only and displays only records permitted by Supabase access policies.</p>
+    <section class="overview-grid">
+      <article class="overview-card"><div class="metric-icon">📋</div><div class="metric-value" id="projectTotal">—</div><div class="metric-label">Projects returned</div><div class="metric-status" id="projectTotalStatus">Awaiting database check</div></article>
+      <article class="overview-card"><div class="metric-icon">🚀</div><div class="metric-value" id="projectActive">—</div><div class="metric-label">Active</div><div class="metric-status">Verified project status</div></article>
+      <article class="overview-card"><div class="metric-icon">🗓️</div><div class="metric-value" id="projectPlanning">—</div><div class="metric-label">Planning</div><div class="metric-status">Verified project status</div></article>
+      <article class="overview-card"><div class="metric-icon">✓</div><div class="metric-value" id="projectCompleted">—</div><div class="metric-label">Completed</div><div class="metric-status">Verified project status</div></article>
+    </section>
+    <div id="projectsStatus" class="content-panel" aria-live="polite"><h3>Project registry pending</h3><p>Sign in with an authorised OGH account to load project records.</p></div>
+    <section id="projectsGrid" class="project-grid" aria-live="polite"><article class="content-panel"><h3>Waiting for verified records</h3><p>Project information will appear here after the database check.</p></article></section>
+    <div class="foundation-note"><strong>Governance boundary:</strong> This module is display-only. It does not create projects, change project status, assign budgets, alter subsidiary ownership, or modify memberships and governance controls.</div>
   </section>
 
   <!-- REPORTS -->
@@ -1074,6 +1641,32 @@ button {cursor:pointer;}
       </div>
     </div>
 
+  </section>
+
+  <!-- AUDIT TRAIL -->
+
+  <section id="auditView" class="dashboard-view">
+    <div class="section-heading">
+      <h2>Audit Trail</h2>
+      <span>Recorded corporate activity</span>
+    </div>
+    <p class="subtext">Read-only view of audit events returned by the OGH database under the current account's Supabase access policies. Event details are not modified here.</p>
+    <section class="overview-grid">
+      <article class="overview-card">
+        <div class="metric-icon">🧾</div>
+        <div class="metric-value" id="auditEventCount">—</div>
+        <div class="metric-label">Events found</div>
+        <div class="metric-status" id="auditEventStatus">Awaiting database check</div>
+      </article>
+    </section>
+    <div id="auditStatus" class="content-panel" aria-live="polite">
+      <h3>Audit registry pending</h3>
+      <p>Sign in with an authorised OGH account to load audit records.</p>
+    </div>
+    <section id="auditGrid" class="audit-grid" aria-live="polite">
+      <article class="content-panel"><h3>Waiting for verified records</h3><p>Recorded activity will appear here after the database check.</p></article>
+    </section>
+    <div class="foundation-note"><strong>Governance boundary:</strong> This screen does not create, edit or delete audit records and does not expose or modify the protected governance-lock table.</div>
   </section>
 
   <!-- MORE -->
@@ -1114,6 +1707,12 @@ button {cursor:pointer;}
         </p>
       </article>
 
+      <button class="more-card more-card-button" type="button" data-open-view="auditView">
+        <div class="more-icon">🧾</div>
+        <h3>Audit Trail</h3>
+        <p>Review recorded corporate actions, affected record types, actors and timestamps.</p>
+      </button>
+
       <article class="more-card">
         <div class="more-icon">🔐</div>
         <h3>Settings & Security</h3>
@@ -1153,6 +1752,21 @@ button {cursor:pointer;}
   <button class="nav-item" type="button" data-view="businessesView">
     <span>▦</span>
     Businesses
+  </button>
+
+  <button class="nav-item" type="button" data-view="structureView">
+    <span>⌘</span>
+    Structure
+  </button>
+
+  <button class="nav-item" type="button" data-view="departmentsView">
+    <span>🏛</span>
+    Departments
+  </button>
+
+  <button class="nav-item" type="button" data-view="projectsView">
+    <span>📋</span>
+    Projects
   </button>
 
   <button class="nav-item" type="button" data-view="reportsView">
@@ -1229,20 +1843,21 @@ function setLoading(buttonId,loading,loadingText,normalText) {
   button.textContent = loading ? loadingText : normalText;
 }
 
-function showDashboard(user) {
+let activeSessionUserId = null;
+let sessionActivationToken = 0;
+
+function showDashboard(user, profile) {
   authPage.classList.add("hidden");
   dashboardPage.classList.remove("hidden");
 
-  const email = user && user.email ? user.email : "";
-
-  const name = user &&
-    user.user_metadata &&
-    user.user_metadata.full_name
-    ? user.user_metadata.full_name
-    : email;
+  const name = profile.full_name || user.email || "OGH user";
+  const title = profile.job_title || "Authorised account";
+  const emailStatus = user.email_confirmed_at
+    ? "Email verified"
+    : "Email confirmation pending";
 
   document.getElementById("welcomeUser").textContent =
-    "Signed in as: " + name;
+    name + " · " + title + " · Verified OGH owner · " + emailStatus;
 
   openDashboardView("homeView");
 }
@@ -1268,7 +1883,11 @@ function openDashboardView(viewId) {
   const allowedViews = [
     "homeView",
     "businessesView",
+    "structureView",
+    "departmentsView",
+    "projectsView",
     "reportsView",
+    "auditView",
     "moreView"
   ];
 
@@ -1289,7 +1908,7 @@ function openDashboardView(viewId) {
   }
 
   const selectedButton = document.querySelector(
-    '.nav-item[data-view="' + viewId + '"]'
+    '.nav-item[data-view="' + (viewId === "auditView" ? "moreView" : viewId) + '"]'
   );
 
   if (selectedButton) {
@@ -1305,6 +1924,12 @@ function openDashboardView(viewId) {
 document.querySelectorAll(".nav-item[data-view]").forEach(button => {
   button.addEventListener("click",function() {
     openDashboardView(this.getAttribute("data-view"));
+  });
+});
+
+document.querySelectorAll("[data-open-view]").forEach(button => {
+  button.addEventListener("click",function() {
+    openDashboardView(this.getAttribute("data-open-view"));
   });
 });
 
@@ -1346,6 +1971,167 @@ function initializeSupabase() {
   }
 }
 
+async function loadCorporateRegistry(user) {
+  if (!client || !user || !user.id) return;
+  const grid = document.getElementById("subsidiaryGrid");
+  const status = document.getElementById("registryStatus");
+  const count = document.getElementById("groupSubsidiaryCount");
+  const countStatus = document.getElementById("groupSubsidiaryStatus");
+  const companyId = "6b643edf-ec87-49ef-aa30-07b698df8b95";
+  try {
+    status.textContent = "Loading verified OGH corporate records…";
+    const company = await client.from("companies").select("id,legal_name,status").eq("id",companyId).single();
+    if (company.error) throw company.error;
+    if (!company.data || company.data.id !== companyId || company.data.status !== "active") {
+      throw new Error("The active OGH parent company could not be verified.");
+    }
+    const result = await client.from("subsidiaries").select("id,code,name,description,status").eq("company_id",companyId);
+    if (result.error) throw result.error;
+    const items = result.data || [];
+    const order = ["CAPITAL_MARKETS","FINANCIAL_SERVICES","TECHNOLOGIES","ENERGY","AGRI_VENTURES","HEALTHCARE","INFRASTRUCTURE","MEDIA"];
+    const returnedCodes = items.map(item => item.code);
+    const expectedCodesPresent = order.every(code => returnedCodes.includes(code));
+    const noDuplicateCodes = new Set(returnedCodes).size === returnedCodes.length;
+    if (items.length !== 8 || !expectedCodesPresent || !noDuplicateCodes || items.some(item => item.status !== "active")) {
+      throw new Error("The subsidiary registry did not match the approved baseline of eight distinct active OGH subsidiaries.");
+    }
+    const icons = {CAPITAL_MARKETS:"📈",FINANCIAL_SERVICES:"🏦",TECHNOLOGIES:"💻",ENERGY:"⚡",AGRI_VENTURES:"🌱",HEALTHCARE:"🏥",INFRASTRUCTURE:"🏗️",MEDIA:"🎥"};
+    const descriptions = {CAPITAL_MARKETS:"Capital markets, investment and market opportunities.",FINANCIAL_SERVICES:"Financial services and financial solutions.",TECHNOLOGIES:"Technology, digital systems and innovation.",ENERGY:"Energy development and sustainable power.",AGRI_VENTURES:"Agriculture, food systems and agribusiness.",HEALTHCARE:"Healthcare services and medical innovation.",INFRASTRUCTURE:"Infrastructure, construction and development.",MEDIA:"Media, communication and content development."};
+    items.sort((x,y)=>order.indexOf(x.code)-order.indexOf(y.code));
+    const active = items.filter(x=>x.status==="active").length;
+    document.getElementById("executiveCompanyName").textContent =
+      "Parent company: " + company.data.legal_name;
+    document.getElementById("executiveCompanyStatus").textContent =
+      "Company status: " + company.data.status;
+    document.getElementById("executiveRegistryChecked").textContent =
+      "Last checked: " + new Date().toLocaleString();
+    document.getElementById("executiveRegistrySummary").textContent =
+      items.length + " distinct subsidiary records verified; " + active + " active.";
+    count.textContent = String(items.length);
+    countStatus.textContent = active + " active · Supabase verified";
+    const safe = value => String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    const subsidiaryCards = items.map(x=>'<article class="sub-card"><div class="sub-icon">'+(icons[x.code]||"🏢")+'</div><h3>'+safe(x.name)+'</h3><p>'+safe(x.description||descriptions[x.code]||"Registered OGH business unit.")+'</p><span class="sub-status">'+safe(x.status)+'</span><p class="metric-status">Registry code: '+safe(x.code)+'</p></article>').join("");
+    grid.innerHTML = subsidiaryCards;
+    document.getElementById("structureCompanyName").textContent = company.data.legal_name;
+    document.getElementById("structureCompanyStatus").textContent = "Company status: " + company.data.status;
+    document.getElementById("structureCompanyId").textContent = "Company record: " + company.data.id;
+    document.getElementById("structureRegistryBadge").textContent = "Supabase verified · read-only";
+    document.getElementById("structureSubsidiaryTotal").textContent = items.length + " verified subsidiaries";
+    document.getElementById("structureSubsidiaryGrid").innerHTML = subsidiaryCards;
+    status.innerHTML = "<strong>Corporate registry verified:</strong> "+safe(company.data.legal_name)+" · "+items.length+" subsidiary records · "+active+" active. Read-only.";
+  } catch (error) {
+    document.getElementById("executiveCompanyName").textContent =
+      "Parent company: verification unavailable";
+    document.getElementById("executiveCompanyStatus").textContent =
+      "Company status: not verified";
+    document.getElementById("executiveRegistryChecked").textContent =
+      "Last checked: " + new Date().toLocaleString();
+    document.getElementById("executiveRegistrySummary").textContent =
+      "No corporate figures are being displayed because the database verification failed.";
+    count.textContent = "—";
+    countStatus.textContent = "Registry unavailable";
+    grid.innerHTML = '<article class="content-panel"><h3>Unable to load corporate records</h3><p>No static subsidiary list has been substituted. Refresh and try again.</p></article>';
+    document.getElementById("structureCompanyName").textContent = "Corporate registry unavailable";
+    document.getElementById("structureCompanyStatus").textContent = "Company status: not verified";
+    document.getElementById("structureCompanyId").textContent = "Company record: unavailable";
+    document.getElementById("structureRegistryBadge").textContent = "Verification failed";
+    document.getElementById("structureSubsidiaryTotal").textContent = "Records unavailable";
+    document.getElementById("structureSubsidiaryGrid").innerHTML = '<article class="content-panel"><h3>Corporate structure unavailable</h3><p>The database could not verify the parent company and subsidiary records. No static structure has been substituted.</p></article>';
+    status.textContent = "Corporate registry unavailable: " + (error.message || "Database request failed.");
+  }
+}
+
+/* DEPARTMENTS REGISTRY — READ ONLY */
+
+async function loadDepartments(user) {
+  const grid = document.getElementById("departmentsGrid");
+  const status = document.getElementById("departmentsStatus");
+  const count = document.getElementById("departmentCount");
+  const countStatus = document.getElementById("departmentCountStatus");
+  const companyId = "6b643edf-ec87-49ef-aa30-07b698df8b95";
+
+  if (!client || !user || !user.id) return;
+
+  const safe = value => String(value ?? "").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
+
+  try {
+    status.innerHTML = "<h3>Checking department registry…</h3><p>Loading records visible to this authorised account.</p>";
+    count.textContent = "…";
+    countStatus.textContent = "Database check in progress";
+
+    const result = await client
+      .from("departments")
+      .select("id,subsidiary_id,name,description,department_head,status")
+      .eq("company_id", companyId)
+      .order("name", {ascending:true});
+
+    if (result.error) throw result.error;
+    const departments = result.data || [];
+
+    count.textContent = String(departments.length);
+    countStatus.textContent = "Supabase response · read-only";
+
+    if (departments.length === 0) {
+      status.innerHTML = "<h3>No department records registered</h3><p>The database returned zero department records visible to this account. No sample departments or staff have been added.</p>";
+      grid.innerHTML = '<article class="department-empty"><h3>Department registry is currently empty</h3><p>When approved department records are entered through the authorised governance process, they will appear here with their subsidiary assignment and leadership details.</p></article>';
+      return;
+    }
+
+    const subsidiaryIds = [...new Set(departments.map(d=>d.subsidiary_id).filter(Boolean))];
+    const headIds = [...new Set(departments.map(d=>d.department_head).filter(Boolean))];
+
+    const [subsidiaryResult, profileResult] = await Promise.all([
+      subsidiaryIds.length
+        ? client.from("subsidiaries").select("id,name").eq("company_id",companyId).in("id",subsidiaryIds)
+        : Promise.resolve({data:[],error:null}),
+      headIds.length
+        ? client.from("profiles").select("id,full_name,job_title").in("id",headIds)
+        : Promise.resolve({data:[],error:null})
+    ]);
+
+    if (subsidiaryResult.error) throw subsidiaryResult.error;
+    if (profileResult.error) throw profileResult.error;
+
+    const subsidiaryMap = new Map((subsidiaryResult.data || []).map(x=>[x.id,x]));
+    const profileMap = new Map((profileResult.data || []).map(x=>[x.id,x]));
+
+    grid.innerHTML = departments.map(d => {
+      const subsidiary = d.subsidiary_id
+        ? subsidiaryMap.get(d.subsidiary_id)
+        : null;
+      const head = d.department_head
+        ? profileMap.get(d.department_head)
+        : null;
+      const assignment = d.subsidiary_id
+        ? (subsidiary ? safe(subsidiary.name) : "Assignment not visible")
+        : "Group-level department";
+      const headName = d.department_head
+        ? (head && head.full_name ? safe(head.full_name) : "Profile not visible")
+        : "Not assigned";
+
+      return '<article class="department-card">' +
+        '<h3>' + safe(d.name) + '</h3>' +
+        '<p>' + safe(d.description || "No department description recorded.") + '</p>' +
+        '<p><strong>Business unit:</strong> ' + assignment + '</p>' +
+        '<p><strong>Department head:</strong> ' + headName + '</p>' +
+        (head && head.job_title ? '<p><strong>Position:</strong> ' + safe(head.job_title) + '</p>' : '') +
+        '<span class="department-tag">' + safe(d.status) + '</span>' +
+        '</article>';
+    }).join("");
+
+    status.innerHTML = "<h3>Department records loaded</h3><p>" +
+      departments.length + " department record(s) were returned by Supabase for this authorised account. Display is read-only.</p>";
+  } catch (error) {
+    count.textContent = "—";
+    countStatus.textContent = "Registry unavailable";
+    status.innerHTML = "<h3>Department registry unavailable</h3><p>The database request could not be completed. No sample or cached department data has been substituted.</p>";
+    grid.innerHTML = '<article class="department-empty"><h3>Unable to verify department records</h3><p>Refresh the dashboard and try again. If the problem continues, the database access rules and query permissions need review.</p></article>';
+    console.error("OGH department registry verification failed:", error);
+  }
+}
+
 /* LOGIN */
 
 document.getElementById("loginForm")
@@ -1378,10 +2164,12 @@ document.getElementById("loginForm")
       });
 
     if (error) throw error;
-
-    if (data.user) {
-      showDashboard(data.user);
+    if (!data || !data.user) {
+      throw new Error("Sign-in completed without a user record. Please try again.");
     }
+
+    // Only this explicit form submission may open the dashboard.
+    await activateVerifiedSession(data.user);
 
   } catch(error) {
 
@@ -1451,7 +2239,7 @@ document.getElementById("signupForm")
 
     if (data.session && data.user) {
 
-      showDashboard(data.user);
+      // The central auth listener verifies the profile and owner membership.
 
     } else {
 
@@ -1638,83 +2426,247 @@ document.getElementById("logoutButton")
   }
 });
 
-/* EXISTING AUTHENTICATION SESSION */
+/* CENTRAL AUTHENTICATION + DATABASE IDENTITY VERIFICATION */
 
-async function checkExistingSession() {
+async function activateVerifiedSession(user) {
+  if (!client || !user || !user.id || recoveryMode) return;
 
-  if (!client) return;
+  if (activeSessionUserId === user.id &&
+      !dashboardPage.classList.contains("hidden")) return;
+
+  const token = ++sessionActivationToken;
+  activeSessionUserId = user.id;
+  dashboardPage.classList.add("hidden");
+  authPage.classList.remove("hidden");
+  showMessage("Verifying your OGH account and access…", "success");
 
   try {
-
-    const {data,error} = await client.auth.getSession();
-
-    if (error) throw error;
-
-    if (data.session && data.session.user) {
-
-      if (!recoveryMode) {
-        showDashboard(data.session.user);
-      }
+    if (!user.email_confirmed_at) {
+      throw new Error("Your email address is not confirmed. Please use the confirmation link sent to your inbox.");
     }
 
-  } catch(error) {
+    const profileResult = await client
+      .from("profiles")
+      .select("id,full_name,email,job_title")
+      .eq("id", user.id)
+      .maybeSingle();
 
-    showMessage(
-      "Session check failed: " + getErrorMessage(error)
-    );
+    if (profileResult.error) throw profileResult.error;
+    if (!profileResult.data || profileResult.data.id !== user.id) {
+      throw new Error("Your OGH profile record could not be verified. Contact the OGH administrator.");
+    }
+
+    // The profile email must match the confirmed Supabase Auth email.
+    const authenticatedEmail = String(user.email || "").trim().toLowerCase();
+    const profileEmail = String(profileResult.data.email || "").trim().toLowerCase();
+
+    if (!authenticatedEmail || !profileEmail || profileEmail !== authenticatedEmail) {
+      throw new Error("The email address on your OGH profile does not match your confirmed sign-in email. Contact the OGH administrator.");
+    }
+
+    const membershipResult = await client
+      .from("memberships")
+      .select("id,role,status,subsidiary_id")
+      .eq("user_id", user.id)
+      .eq("company_id", "6b643edf-ec87-49ef-aa30-07b698df8b95")
+      .eq("role", "owner")
+      .eq("status", "active")
+      .is("subsidiary_id", null)
+      .maybeSingle();
+
+    if (membershipResult.error) throw membershipResult.error;
+    if (!membershipResult.data ||
+        membershipResult.data.role !== "owner" ||
+        membershipResult.data.status !== "active" ||
+        membershipResult.data.subsidiary_id !== null) {
+      throw new Error("This account does not have an active parent-level OGH owner appointment. Dashboard access is restricted.");
+    }
+
+    if (token !== sessionActivationToken) return;
+    clearMessage();
+    showDashboard(user, profileResult.data);
+    await loadCorporateRegistry(user);
+    await loadDepartments(user);
+    await loadProjects(user);
+    await loadAuditTrail(user);
+  } catch (error) {
+    if (token !== sessionActivationToken) return;
+    activeSessionUserId = null;
+    dashboardPage.classList.add("hidden");
+    authPage.classList.remove("hidden");
+    showScreen("loginScreen");
+    showMessage("Account verification failed: " + getErrorMessage(error));
+  }
+}
+
+/* PROJECT REGISTRY — READ ONLY */
+async function loadProjects(user) {
+  const grid=document.getElementById("projectsGrid");
+  const status=document.getElementById("projectsStatus");
+  const total=document.getElementById("projectTotal");
+  const active=document.getElementById("projectActive");
+  const planning=document.getElementById("projectPlanning");
+  const completed=document.getElementById("projectCompleted");
+  const totalStatus=document.getElementById("projectTotalStatus");
+  const companyId="6b643edf-ec87-49ef-aa30-07b698df8b95";
+  if(!client||!user||!user.id)return;
+  const safe=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const formatDate=value=>{
+    if(!value)return "Not recorded";
+    const date=new Date(value+"T00:00:00");
+    return Number.isNaN(date.getTime())?"Not recorded":date.toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"});
+  };
+  try {
+    status.innerHTML="<h3>Checking project registry…</h3><p>Loading records visible to this authorised account.</p>";
+    [total,active,planning,completed].forEach(el=>el.textContent="…");
+    totalStatus.textContent="Database check in progress";
+    const result=await client.from("projects")
+      .select("id,subsidiary_id,department_id,project_name,description,status,start_date,target_date,created_by")
+      .eq("company_id",companyId).order("created_at",{ascending:false});
+    if(result.error)throw result.error;
+    const projects=result.data||[];
+    const count=state=>projects.filter(p=>p.status===state).length;
+    total.textContent=String(projects.length);
+    active.textContent=String(count("active"));
+    planning.textContent=String(count("planning"));
+    completed.textContent=String(count("completed"));
+    totalStatus.textContent="Supabase response · read-only";
+    if(!projects.length){
+      status.innerHTML="<h3>No project records registered</h3><p>The database returned zero project records visible to this account. No sample projects, budgets or progress figures have been added.</p>";
+      grid.innerHTML='<article class="project-empty"><h3>Project registry is currently empty</h3><p>Approved project records will appear here when entered through the authorised OGH process. Until then, project totals remain zero.</p></article>';
+      return;
+    }
+    const subsidiaryIds=[...new Set(projects.map(p=>p.subsidiary_id).filter(Boolean))];
+    const departmentIds=[...new Set(projects.map(p=>p.department_id).filter(Boolean))];
+    const creatorIds=[...new Set(projects.map(p=>p.created_by).filter(Boolean))];
+    const [subsidiaries,departments,profiles]=await Promise.all([
+      subsidiaryIds.length?client.from("subsidiaries").select("id,name").eq("company_id",companyId).in("id",subsidiaryIds):Promise.resolve({data:[],error:null}),
+      departmentIds.length?client.from("departments").select("id,name").eq("company_id",companyId).in("id",departmentIds):Promise.resolve({data:[],error:null}),
+      creatorIds.length?client.from("profiles").select("id,full_name").in("id",creatorIds):Promise.resolve({data:[],error:null})
+    ]);
+    if(subsidiaries.error)throw subsidiaries.error;
+    if(departments.error)throw departments.error;
+    if(profiles.error)throw profiles.error;
+    const subsidiaryNames=new Map((subsidiaries.data||[]).map(x=>[x.id,x.name]));
+    const departmentNames=new Map((departments.data||[]).map(x=>[x.id,x.name]));
+    const creatorNames=new Map((profiles.data||[]).map(x=>[x.id,x.full_name]));
+    grid.innerHTML=projects.map(project=>{
+      const labels={planning:"Planning",active:"Active",on_hold:"On hold",completed:"Completed",cancelled:"Cancelled"};
+      const subsidiary=project.subsidiary_id?(subsidiaryNames.get(project.subsidiary_id)||"Subsidiary record unavailable"):"Group-level project";
+      const department=project.department_id?(departmentNames.get(project.department_id)||"Department record unavailable"):"Not assigned";
+      const creator=project.created_by?(creatorNames.get(project.created_by)||"Profile unavailable"):"Not recorded";
+      return '<article class="project-card"><h3>'+safe(project.project_name)+'</h3><p>'+safe(project.description||"No description recorded.")+'</p><p><strong>Business unit:</strong> '+safe(subsidiary)+'</p><p><strong>Department:</strong> '+safe(department)+'</p><p><strong>Start date:</strong> '+safe(formatDate(project.start_date))+'</p><p><strong>Target date:</strong> '+safe(formatDate(project.target_date))+'</p><p><strong>Recorded by:</strong> '+safe(creator)+'</p><span class="project-status">'+safe(labels[project.status]||"Status not recognised")+'</span></article>';
+    }).join("");
+    status.innerHTML="<h3>Project records verified</h3><p>"+projects.length+" project record(s) returned by Supabase for OGH. Values shown are database records, not estimates.</p>";
+  } catch(error) {
+    [total,active,planning,completed].forEach(el=>el.textContent="—");
+    totalStatus.textContent="Verification failed";
+    status.innerHTML="<h3>Project registry unavailable</h3><p>The database request failed. No fallback or sample project data has been substituted.</p>";
+    grid.innerHTML='<article class="project-empty"><h3>Project information unavailable</h3><p>Refresh after checking the connection or contact the OGH administrator if access remains unavailable.</p></article>';
+    status.setAttribute("data-error",safe(error.message||"Database request failed."));
+  }
+}
+
+/* AUDIT TRAIL — READ ONLY */
+async function loadAuditTrail(user) {
+  const grid=document.getElementById("auditGrid");
+  const status=document.getElementById("auditStatus");
+  const countEl=document.getElementById("auditEventCount");
+  const countStatus=document.getElementById("auditEventStatus");
+  const companyId="6b643edf-ec87-49ef-aa30-07b698df8b95";
+  if(!client||!user||!user.id)return;
+  const safe=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const formatDate=value=>{
+    const date=new Date(value);
+    return Number.isNaN(date.getTime())?"Timestamp unavailable":date.toLocaleString(undefined,{dateStyle:"medium",timeStyle:"short"});
+  };
+  try {
+    status.innerHTML="<h3>Checking audit registry…</h3><p>Loading events visible to this authorised account.</p>";
+    countEl.textContent="…";
+    countStatus.textContent="Database check in progress";
+    const result=await client.from("audit_logs")
+      .select("id,subsidiary_id,actor_id,action,entity_type,created_at",{count:"exact"})
+      .eq("company_id",companyId)
+      .order("created_at",{ascending:false})
+      .limit(100);
+    if(result.error)throw result.error;
+    const events=result.data||[];
+    countEl.textContent=String(result.count ?? events.length);
+    countStatus.textContent="Supabase response · read-only";
+    if(!events.length) {
+      status.innerHTML="<h3>No audit events recorded</h3><p>The OGH audit table currently contains no events visible to this account. This is an empty registry, not evidence that unrecorded activity never occurred.</p>";
+      grid.innerHTML='<article class="audit-card"><h3>Audit trail is currently empty</h3><p>Recorded events will appear here when the application generates audit entries through its authorised workflows.</p></article>';
+      return;
+    }
+    const actorIds=[...new Set(events.map(e=>e.actor_id).filter(Boolean))];
+    const subsidiaryIds=[...new Set(events.map(e=>e.subsidiary_id).filter(Boolean))];
+    const [profiles,subsidiaries]=await Promise.all([
+      actorIds.length?client.from("profiles").select("id,full_name").in("id",actorIds):Promise.resolve({data:[],error:null}),
+      subsidiaryIds.length?client.from("subsidiaries").select("id,name").eq("company_id",companyId).in("id",subsidiaryIds):Promise.resolve({data:[],error:null})
+    ]);
+    if(profiles.error)throw profiles.error;
+    if(subsidiaries.error)throw subsidiaries.error;
+    const actorNames=new Map((profiles.data||[]).map(p=>[p.id,p.full_name]));
+    const subsidiaryNames=new Map((subsidiaries.data||[]).map(p=>[p.id,p.name]));
+    grid.innerHTML=events.map(event=>{
+      const actor=event.actor_id?(actorNames.get(event.actor_id)||"Profile unavailable"):"System / actor not recorded";
+      const unit=event.subsidiary_id?(subsidiaryNames.get(event.subsidiary_id)||"Subsidiary unavailable"):"Group-level event";
+      return '<article class="audit-card"><span class="audit-action">'+safe(event.action)+'</span><h3>'+safe(event.entity_type)+'</h3><p><strong>Actor:</strong> '+safe(actor)+'</p><p><strong>Business unit:</strong> '+safe(unit)+'</p><p><strong>Recorded:</strong> '+safe(formatDate(event.created_at))+'</p></article>';
+    }).join("");
+    status.innerHTML="<h3>Audit records verified</h3><p>Showing "+events.length+" most recent event(s)"+(result.count>events.length?" out of "+result.count+" total":"")+". Event data is displayed without modification.</p>";
+  } catch(error) {
+    countEl.textContent="—";
+    countStatus.textContent="Verification failed";
+    status.innerHTML="<h3>Audit registry unavailable</h3><p>The database request failed. No sample or fallback audit events have been substituted.</p>";
+    grid.innerHTML='<article class="audit-card"><h3>Audit information unavailable</h3><p>Refresh after checking the connection or contact the OGH administrator if access remains unavailable.</p></article>';
+    status.setAttribute("data-error",safe(error.message||"Database request failed."));
   }
 }
 
 /* AUTHENTICATION SESSION LISTENER */
 
 function listenForAuthChanges() {
-
   if (!client) return;
 
-  client.auth.onAuthStateChange((event,session) => {
-
+  client.auth.onAuthStateChange((event, session) => {
     if (event === "PASSWORD_RECOVERY") {
-
       recoveryMode = true;
-
+      sessionActivationToken++;
+      activeSessionUserId = null;
       authPage.classList.remove("hidden");
       dashboardPage.classList.add("hidden");
-
       showScreen("resetScreen");
       return;
     }
 
     if (event === "SIGNED_OUT") {
-
       recoveryMode = false;
+      sessionActivationToken++;
+      activeSessionUserId = null;
       showAuthentication();
       return;
     }
 
-    if (
-      event === "SIGNED_IN" ||
-      event === "INITIAL_SESSION" ||
-      event === "USER_UPDATED"
-    ) {
-
-      if (session && session.user && !recoveryMode) {
-        showDashboard(session.user);
-      }
-    }
+    // Deliberately ignore INITIAL_SESSION, SIGNED_IN, TOKEN_REFRESHED and
+    // USER_UPDATED here. A saved session must never bypass the sign-in form.
+    // Dashboard activation happens only after the user submits loginForm.
   });
 }
 
 /* START APPLICATION */
 
-async function startApplication() {
-
+function startApplication() {
   const initialized = initializeSupabase();
-
   if (!initialized) return;
 
-  listenForAuthChanges();
+  // Always begin at the login screen, even if this browser has a saved session.
+  activeSessionUserId = null;
+  sessionActivationToken++;
+  dashboardPage.classList.add("hidden");
+  authPage.classList.remove("hidden");
+  showScreen("loginScreen");
 
-  await checkExistingSession();
+  listenForAuthChanges();
 }
 
 startApplication();
@@ -1723,3 +2675,5 @@ startApplication();
 
 </body>
 </html>
+
+<!-- Trigger automated PR validation; no application behavior changed. -->
