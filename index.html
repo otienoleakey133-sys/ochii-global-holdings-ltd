@@ -349,7 +349,7 @@ button {cursor:pointer;}
   margin:0 auto;
   padding:24px 28px 35px;
   flex:1;
-  padding-bottom:calc(var(--nav-height) + 40px);
+  padding-bottom:35px;
 }
 
 /* GROUPED MORE DIRECTORY & SUBSIDIARY BLUEPRINTS */
@@ -367,22 +367,23 @@ button {cursor:pointer;}
 /* BOTTOM NAVIGATION */
 
 .main-navigation {
-  position:fixed;
-  left:50%;
-  transform:translateX(-50%);
-  bottom:0;
-  z-index:100;
-  width:min(100%,900px);
+  position:relative;
+  left:auto;
+  bottom:auto;
+  transform:none;
+  z-index:2;
+  width:100%;
+  max-width:900px;
   min-height:var(--nav-height);
+  margin:22px auto 0;
   display:grid;
   grid-template-columns:repeat(4,minmax(0,1fr));
   gap:5px;
   padding:8px 8px calc(8px + env(safe-area-inset-bottom));
   background:rgba(9,22,37,.97);
   border:1px solid var(--border);
-  border-bottom:0;
-  border-radius:17px 17px 0 0;
-  box-shadow:0 -12px 40px rgba(0,0,0,.28);
+  border-radius:17px;
+  box-shadow:0 8px 28px rgba(0,0,0,.22);
   backdrop-filter:blur(18px);
 }
 
@@ -2964,7 +2965,7 @@ button { font-size:12px; }
   <span class="footer-links"><button type="button" data-open-view="settingsView">Help &amp; Support</button><span>·</span><button type="button" data-open-view="settingsView">Settings &amp; Security</button></span>
 </footer>
 
-<!-- FIXED BOTTOM NAVIGATION -->
+<!-- DOCUMENT-FLOW BOTTOM NAVIGATION -->
 
 <nav class="main-navigation" aria-label="Main dashboard navigation">
   <button class="nav-item active" type="button" data-view="homeView"><span>⌂</span>Home</button>
@@ -4442,7 +4443,7 @@ document.addEventListener("submit",async event=>{
   button.addEventListener("click",()=>input.click());
   input.addEventListener("change",()=>{
     const file=input.files&&input.files[0];if(!file)return;
-    if(!/^image\\/(jpeg|png|webp|avif)$/.test(file.type)){status.textContent="Choose a JPG, PNG, WebP or AVIF image.";input.value="";return;}
+    if(!/^image\/(jpeg|png|webp|avif)$/.test(file.type)){status.textContent="Choose a JPG, PNG, WebP or AVIF image.";input.value="";return;}
     if(file.size>12*1024*1024){status.textContent="This image is over 12 MB. Choose a smaller photo.";input.value="";return;}
     status.textContent="Preparing your HR background photo…";
     const reader=new FileReader();
