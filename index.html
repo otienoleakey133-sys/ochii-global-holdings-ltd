@@ -1833,6 +1833,16 @@ button { font-size:12px; }
 .asset-workspace-shortcut{margin:16px 0}
 .asset-workspace-shortcut h3{margin:0 0 7px}
 .asset-workspace-shortcut p{color:var(--muted);font-size:11px;line-height:1.6}
+/* CEO COMMAND CENTRE — OGH LTD SQUARE MASTERPLAN */
+#ceoOfficeView .ceo-masterplan{position:relative;margin:0 0 26px;overflow:hidden;border:1px solid rgba(216,180,106,.55);border-radius:16px;background:linear-gradient(145deg,#10243a,#07111f);box-shadow:0 16px 42px rgba(0,0,0,.28)}
+#ceoOfficeView .ceo-masterplan img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;background:#07111f}
+#ceoOfficeView .ceo-masterplan figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:13px 16px;color:#f4d795;background:linear-gradient(90deg,#0b192a,#142943);font-size:11px;letter-spacing:1px}
+#ceoOfficeView .ceo-masterplan figcaption strong{font-size:13px;letter-spacing:1.6px}
+#ceoOfficeView .ceo-masterplan figcaption span{color:#c4d0df;font-size:10px;letter-spacing:.7px}
+#ceoOfficeView .ceo-masterplan-pending{display:none;margin:0;padding:12px 16px;color:#f3d795;font-size:11px}
+#ceoOfficeView .ceo-masterplan.asset-pending .ceo-masterplan-pending{display:block}
+@media(max-width:600px){#ceoOfficeView .ceo-masterplan{border-radius:12px}#ceoOfficeView .ceo-masterplan figcaption{align-items:flex-start;flex-direction:column}}
+
 </style>
 </head>
 
@@ -2842,6 +2852,11 @@ button { font-size:12px; }
   </section>
 
   <section id="ceoOfficeView" class="dashboard-view" aria-live="polite">
+    <figure class="ceo-masterplan" aria-labelledby="ceoMasterplanCaption">
+      <img src="./ogh-ltd-square.webp" alt="OGH Ltd Square masterplan in Nairobi, showing the global headquarters tower, subsidiary facilities, shared amenities and the OGH ecosystem diagram." loading="eager" fetchpriority="high" onerror="this.hidden=true;this.parentElement.classList.add('asset-pending');">
+      <figcaption id="ceoMasterplanCaption"><strong>OGH LTD SQUARE</strong><span>The heart of a global ecosystem · Nairobi, Kenya</span></figcaption>
+      <p class="ceo-masterplan-pending" role="status">The masterplan image asset will appear here once ogh-ltd-square.webp is added to the OGH Main repository root.</p>
+    </figure>
     <div class="section-heading">
       <h2>CEO Command Centre</h2>
       <span>Governance · Capital · Strategy</span>
