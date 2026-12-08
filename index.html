@@ -4423,6 +4423,36 @@ document.addEventListener("submit",async event=>{
   });
 })();
 
+/* GitHub Pages branch-build fallback for the Executive background asset.
+   The Actions deployment restores the PNG before publishing. If a branch-based
+   Jekyll build is also active, reconstruct the same uploaded image from the
+   preserved static base64 chunks without replacing a photo selected locally. */
+(function restoreExecutiveBackgroundIfAssetMissing(){
+  const hero=document.getElementById("executiveHero");
+  if(!hero)return;
+  const probe=new Image();
+  probe.onload=()=>{};
+  probe.onerror=async()=>{
+    if(hero.classList.contains("has-image"))return;
+    try{
+      const paths=Array.from({length:12},(_,index)=>
+        "./assets-source/executive-background.png.b64.part"+String(index+1).padStart(3,"0")
+      );
+      const responses=await Promise.all(paths.map(path=>fetch(path,{cache:"force-cache"})));
+      if(responses.some(response=>!response.ok))throw new Error("One or more image source parts are unavailable.");
+      const chunks=await Promise.all(responses.map(response=>response.text()));
+      const encoded=chunks.join("");
+      if(encoded.length<1000000)throw new Error("The reconstructed image data is incomplete.");
+      if(hero.classList.contains("has-image"))return;
+      hero.style.setProperty("--executive-hero-image",'url("data:image/png;base64,'+encoded+'")');
+      hero.classList.add("has-image");
+    }catch(error){
+      console.warn("OGH Executive background could not be reconstructed from the static image source.",error);
+    }
+  };
+  probe.src="./file_00000000fca471fba5edec04a19f449c.png";
+})();
+
 /* HR DASHBOARD BACKGROUND PHOTO — SAVED LOCALLY IN THIS BROWSER ONLY */
 (function setupHRBackgroundPhoto(){
   const banner=document.getElementById("hrVisualBanner");

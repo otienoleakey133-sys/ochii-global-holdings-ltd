@@ -138,6 +138,7 @@ jobs:
           cp file_000000008fa88210a2e2bb579e36a595.png _site/
           cp file_00000000fca471fba5edec04a19f449c.png _site/
           cp ogh-preview-subsidiaries-q18.webp _site/
+          cp -R assets-source _site/assets-source
           test -s _site/index.html
           test -s _site/file_000000008fa88210a2e2bb579e36a595.png
           test -s _site/file_00000000fca471fba5edec04a19f449c.png

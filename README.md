@@ -8,3 +8,5 @@ OGH's single application and deployment source is this repository's main branch.
 - Archived Preview prototypes: archive/preview-prototypes/ (source-only; not published).
 
 The application retains the existing OGH Supabase project reference. Repository consolidation does not execute SQL or change Supabase schema, policies, users, functions or data.
+
+The uploaded Executive background is retained in the repository and reconstructed by the deployment workflow; a static fallback also supports GitHub Pages branch-based builds.
