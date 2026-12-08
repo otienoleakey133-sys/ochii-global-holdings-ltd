@@ -1749,6 +1749,7 @@ button {touch-action:manipulation;}
   #hrView .hr-tab{font-size:11px;padding:11px 13px}
 }
 
+.asset-expansion-panel{margin:18px 0 20px;padding:18px;border:1px solid rgba(216,180,106,.42);background:linear-gradient(135deg,rgba(216,180,106,.09),rgba(12,27,45,.94))}.asset-expansion-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}.asset-expansion-heading h3{margin:0 0 7px;color:var(--gold);font-size:16px}.asset-expansion-heading p{margin:0 0 14px;color:var(--muted);font-size:12px;line-height:1.65}.asset-expansion-scope{padding:6px 9px;border:1px solid rgba(216,180,106,.4);border-radius:999px;color:var(--gold);font-size:9px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;white-space:nowrap}.asset-expansion-panel .workspace-add-button{width:100%;max-width:310px;min-height:46px;font-size:12px}.asset-expansion-panel .unit-create-form{margin-top:14px}
 .hr-visual-banner{position:relative;isolation:isolate;overflow:hidden;min-height:190px;margin:0 0 22px;padding:22px;border:1px solid rgba(216,180,106,.48);border-radius:15px;background-color:#10243b;background-image:linear-gradient(90deg,rgba(4,13,25,.94),rgba(4,13,25,.58)),linear-gradient(0deg,rgba(4,13,25,.35),transparent),var(--hr-background-image,linear-gradient(135deg,#183d5e,#09182a));background-size:cover;background-position:center;box-shadow:0 14px 35px rgba(0,0,0,.24)}
 .hr-visual-banner h2{position:relative;margin:0 0 8px;color:#fff;font-size:clamp(22px,4vw,30px)}
 .hr-visual-banner p{position:relative;max-width:650px;margin:0;color:#e0e8f2;font-size:12px;line-height:1.7}
@@ -2148,7 +2149,7 @@ button { font-size:12px; }
 
     <div class="section-heading">
       <h2>Assets &amp; Business Units</h2>
-      <span>Eight subsidiaries</span>
+      <span>Expandable corporate portfolio</span>
     </div>
 
     <p class="subtext">
@@ -2157,7 +2158,7 @@ button { font-size:12px; }
     </p>
 
     <section id="subsidiaryGrid" class="subsidiary-grid" aria-live="polite"></section>
-    <section id="addSubsidiaryPanel" class="content-panel" hidden><h3>Expand OGH business portfolio</h3><p>Add a future subsidiary or business unit. The database will verify your group-level management authority before saving.</p><button type="button" class="workspace-add-button" id="openAddSubsidiary">＋ Add Asset / Business</button><form id="addSubsidiaryForm" class="workspace-create-form" hidden><label>Business name<input name="name" maxlength="160" required placeholder="e.g. OGH Insurance"></label><label>Unique registry code<input name="code" maxlength="40" required pattern="[A-Za-z0-9_-]+" placeholder="e.g. INSURANCE"></label><label>Description<textarea name="description" rows="3" maxlength="1000" placeholder="Business purpose and scope"></textarea></label><button type="submit">Save new business</button><p data-form-message role="status" aria-live="polite"></p></form></section>
+    <section id="addSubsidiaryPanel" class="content-panel asset-expansion-panel" hidden><div class="asset-expansion-heading"><div><h3>Expand OGH business portfolio</h3><p>Add a future subsidiary or business unit. Supabase will verify your group-level management authority before saving.</p></div><span class="asset-expansion-scope">CEO-authorised</span></div><button type="button" class="workspace-add-button" id="openAddSubsidiary">＋ Add Asset / Business</button><form id="addSubsidiaryForm" class="unit-create-form" hidden><label>Business name<input name="name" maxlength="160" required placeholder="e.g. OGH Insurance"></label><label>Unique registry code<input name="code" maxlength="40" required pattern="[A-Za-z0-9_-]+" placeholder="e.g. INSURANCE"></label><label>Description<textarea name="description" rows="3" maxlength="1000" placeholder="Business purpose and scope"></textarea></label><button type="submit">Save new business</button><p data-form-message role="status" aria-live="polite"></p></form></section>
     <div id="registryStatus" class="foundation-note registry-status" role="status" aria-live="polite">Corporate registry: waiting for authenticated database access.</div>
 
     <div class="content-panel asset-workspace-shortcut">
@@ -3314,6 +3315,8 @@ function initializeSupabase() {
 async function loadCorporateRegistry(user, portal = "ceo", membership = null) {
   if (!client || !user || !user.id) return;
   const grid = document.getElementById("subsidiaryGrid");
+  const assetPanel = document.getElementById("addSubsidiaryPanel");
+  if (assetPanel) assetPanel.hidden = portal !== "ceo";
   const status = document.getElementById("registryStatus");
   const count = document.getElementById("groupSubsidiaryCount");
   const countStatus = document.getElementById("groupSubsidiaryStatus");
@@ -4422,50 +4425,63 @@ document.addEventListener("submit",async event=>{
  }finally{submit.disabled=false;}
 });
 
-/* EXECUTIVE COMMAND CENTRE PHOTO — SAME DEVICE-STORAGE PATTERN AS HR */
-(function setupExecutiveHeroPhoto(){
-  const hero=document.getElementById("executiveHero");
-  const choose=document.getElementById("heroPhotoChoose");
-  const input=document.getElementById("heroPhotoInput");
-  const buttonText=document.getElementById("heroPhotoButtonText");
-  const status=document.getElementById("heroPhotoStatus");
-  if(!hero||!choose||!input)return;
-  const storageKey="ogh.hrDashboardBackground.v1";
-  function applyImage(dataUrl){
-    hero.style.setProperty("--executive-hero-image",'url("'+dataUrl+'")');
-    hero.classList.add("has-image");
-    buttonText.textContent="Change photo";
-    status.textContent="Executive background saved on this device.";
-  }
-  try{
-    const saved=localStorage.getItem(storageKey);
-    if(saved&&saved.startsWith("data:image/"))applyImage(saved);
-  }catch(error){status.textContent="Local photo storage is unavailable in this browser.";}
-  choose.addEventListener("click",()=>input.click());
-  input.addEventListener("change",()=>{
-    const file=input.files&&input.files[0];if(!file)return;
-    if(!/^image\/(jpeg|png|webp|avif)$/.test(file.type)){status.textContent="Choose a JPG, PNG, WebP or AVIF image.";input.value="";return;}
-    if(file.size>12*1024*1024){status.textContent="This image is over 12 MB. Choose a smaller photo.";input.value="";return;}
-    status.textContent="Preparing your executive background…";
-    const reader=new FileReader();
-    reader.onerror=()=>{status.textContent="The photo could not be read. Please try again.";};
-    reader.onload=()=>{
-      const image=new Image();
-      image.onerror=()=>{status.textContent="This image could not be opened. Try another photo.";};
-      image.onload=()=>{
-        const scale=Math.min(1,1500/image.width);
-        const canvas=document.createElement("canvas");
-        canvas.width=Math.max(1,Math.round(image.width*scale));
-        canvas.height=Math.max(1,Math.round(image.height*scale));
-        const context=canvas.getContext("2d");
-        if(!context){status.textContent="Image processing is unavailable in this browser.";return;}
-        context.drawImage(image,0,0,canvas.width,canvas.height);
-        try{const dataUrl=canvas.toDataURL("image/jpeg",0.76);localStorage.setItem(storageKey,dataUrl);applyImage(dataUrl);}
-        catch(error){status.textContent="Browser photo storage is full or blocked. Try a smaller image.";}
-      };
-      image.src=String(reader.result||"");
+/* SHARED HR + EXECUTIVE PHOTO PICKER — CONSISTENT DEVICE-SAVED IMAGE WORKFLOW */
+(function setupDashboardPhotoPickers(){
+  const configs=[
+    {bannerId:"hrVisualBanner",buttonId:"hrPhotoChoose",inputId:"hrPhotoInput",labelId:"hrPhotoButtonText",statusId:"hrPhotoStatus",storageKey:"ogh.hrDashboardBackground.v1",cssVariable:"--hr-background-image",savedMessage:"HR background saved on this device."},
+    {bannerId:"executiveHero",buttonId:"heroPhotoChoose",inputId:"heroPhotoInput",labelId:"heroPhotoButtonText",statusId:"heroPhotoStatus",storageKey:"ogh.executiveDashboardBackground.v1",cssVariable:"--executive-hero-image",savedMessage:"Executive background saved on this device."}
+  ];
+  configs.forEach(config=>{
+    const banner=document.getElementById(config.bannerId);
+    const button=document.getElementById(config.buttonId);
+    const input=document.getElementById(config.inputId);
+    const label=document.getElementById(config.labelId);
+    const status=document.getElementById(config.statusId);
+    if(!banner||!button||!input||!label||!status)return;
+    const applyImage=dataUrl=>{
+      banner.style.setProperty(config.cssVariable,'url("'+dataUrl+'")');
+      if(config.bannerId==="executiveHero")banner.classList.add("has-image");
+      label.textContent="Change photo";
+      status.textContent=config.savedMessage;
     };
-    reader.readAsDataURL(file);
+    try{
+      const saved=localStorage.getItem(config.storageKey);
+      if(saved&&saved.startsWith("data:image/"))applyImage(saved);
+    }catch(error){status.textContent="Local photo storage is unavailable in this browser.";}
+    button.addEventListener("click",()=>input.click());
+    input.addEventListener("change",()=>{
+      const file=input.files&&input.files[0];
+      if(!file)return;
+      if(!/^image\\/(jpeg|png|webp|avif)$/.test(file.type)){
+        status.textContent="Choose a JPG, PNG, WebP or AVIF image.";input.value="";return;
+      }
+      if(file.size>12*1024*1024){
+        status.textContent="This image is over 12 MB. Choose a smaller photo.";input.value="";return;
+      }
+      status.textContent="Preparing your background photo…";
+      const reader=new FileReader();
+      reader.onerror=()=>{status.textContent="The photo could not be read. Please try again.";};
+      reader.onload=()=>{
+        const image=new Image();
+        image.onerror=()=>{status.textContent="This image could not be opened. Try another photo.";};
+        image.onload=()=>{
+          const scale=Math.min(1,1500/image.width);
+          const canvas=document.createElement("canvas");
+          canvas.width=Math.max(1,Math.round(image.width*scale));
+          canvas.height=Math.max(1,Math.round(image.height*scale));
+          const context=canvas.getContext("2d");
+          if(!context){status.textContent="Image processing is unavailable in this browser.";return;}
+          context.drawImage(image,0,0,canvas.width,canvas.height);
+          try{
+            const dataUrl=canvas.toDataURL("image/jpeg",0.76);
+            localStorage.setItem(config.storageKey,dataUrl);
+            applyImage(dataUrl);
+          }catch(error){status.textContent="Browser photo storage is full or blocked. Try a smaller image.";}
+        };
+        image.src=String(reader.result||"");
+      };
+      reader.readAsDataURL(file);
+    });
   });
 })();
 
