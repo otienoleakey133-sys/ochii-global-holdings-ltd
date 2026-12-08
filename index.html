@@ -363,7 +363,7 @@ button {cursor:pointer;}
   width:min(100%,900px);
   min-height:var(--nav-height);
   display:grid;
-  grid-template-columns:repeat(8,minmax(0,1fr));
+  grid-template-columns:repeat(4,minmax(0,1fr));
   gap:5px;
   padding:8px 8px calc(8px + env(safe-area-inset-bottom));
   background:rgba(9,22,37,.97);
@@ -376,7 +376,7 @@ button {cursor:pointer;}
 
 .nav-item {
   min-width:0;
-  min-height:68px;
+  min-height:60px;
   border:1px solid transparent;
   border-radius:12px;
   padding:9px 2px;
@@ -1811,6 +1811,12 @@ button { font-size:12px; }
 .roadmap-support-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0 24px}
 @media(max-width:650px){.roadmap-listing-grid,.roadmap-support-grid{grid-template-columns:1fr}.roadmap-phase-card{padding:14px}.roadmap-workstream-top{display:block}.roadmap-workstream-top .roadmap-status{margin-top:7px}}
 
+
+.footer-links{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:9px}
+.footer-links button{border:0;background:transparent;color:var(--gold);font:inherit;font-size:11px;text-decoration:underline;cursor:pointer;padding:3px}
+.structure-shortcut{margin:16px 0}
+.structure-shortcut h3{margin:0 0 7px}
+.structure-shortcut p{color:var(--muted);font-size:11px;line-height:1.6}
 </style>
 </head>
 
@@ -2113,7 +2119,7 @@ button { font-size:12px; }
   <section id="businessesView" class="dashboard-view">
 
     <div class="section-heading">
-      <h2>Business Units</h2>
+      <h2>Assets &amp; Business Units</h2>
       <span>Eight subsidiaries</span>
     </div>
 
@@ -2583,47 +2589,6 @@ button { font-size:12px; }
     </div>
   </section>
 
-  <!-- DEPARTMENTS -->
-
-  <section id="departmentsView" class="dashboard-view">
-    <div class="section-heading">
-      <h2>Departments & Leadership</h2>
-      <span>Group and subsidiary operations</span>
-    </div>
-
-    <p class="subtext">
-      Department records returned by the OGH corporate database.
-      This view is read-only and respects the access permissions applied by Supabase.
-    </p>
-
-    <section class="overview-grid">
-      <article class="overview-card">
-        <div class="metric-icon">🏛️</div>
-        <div class="metric-value" id="departmentCount">—</div>
-        <div class="metric-label">Departments returned</div>
-        <div class="metric-status" id="departmentCountStatus">Awaiting verification</div>
-      </article>
-    </section>
-
-    <div id="departmentsStatus" class="content-panel" aria-live="polite">
-      <h3>Department registry pending</h3>
-      <p>Sign in with an authorised OGH account to load department records.</p>
-    </div>
-
-    <section id="departmentsGrid" class="department-grid" aria-live="polite">
-      <article class="content-panel">
-        <h3>Waiting for verified records</h3>
-        <p>Department information will appear here after the database check.</p>
-      </article>
-    </section>
-
-    <div class="foundation-note">
-      <strong>Governance boundary:</strong>
-      This module is display-only. It does not create departments, appoint department heads,
-      change subsidiary assignments, or modify memberships and governance controls.
-    </div>
-  </section>
-
   <!-- PROJECTS & OPERATIONS -->
 
   <section id="projectsView" class="dashboard-view">
@@ -2824,79 +2789,30 @@ button { font-size:12px; }
   </section>
 
   <!-- MORE -->
-
   <section id="moreView" class="dashboard-view">
-
-    <div class="section-heading">
-      <h2>More Corporate Functions</h2>
-      <span>Executive workspace</span>
-    </div>
-
+    <div class="section-heading"><h2>More</h2><span>Corporate workspace</span></div>
     <section class="more-grid">
-
-      <article class="more-card">
-        <div class="more-icon">💰</div>
-        <h3>Financial Dashboard</h3>
-        <p>
-          Group finances, budgets, revenue, expenses
-          and consolidated financial reporting.
-        </p>
-      </article>
-
-      <article class="more-card">
-        <div class="more-icon">📊</div>
-        <h3>Trading & Investments</h3>
-        <p>
-          Investment portfolio oversight, trading activity,
-          asset allocation and investment performance.
-        </p>
-      </article>
-
-      <article class="more-card">
-        <div class="more-icon">🏛️</div>
-        <h3>Departments</h3>
-        <p>
-          Corporate departments, responsibilities,
-          workforce structure and internal operations.
-        </p>
-      </article>
-
-      <button class="more-card more-card-button" type="button" data-open-view="ceoOfficeView">
-        <div class="more-icon">🧭</div>
-        <h3>Corporate Roadmap & Listing Readiness</h3>
-        <p>Four strategic phases, 27 workstreams, milestones, evidence and the ten-item Kenya listing checklist, connected to the OGH corporate registers.</p>
+      <button class="more-card more-card-button" type="button" data-open-view="ceoOfficeView" data-required-role="ceo">
+        <div class="more-icon">🏛️</div><h3>CEO Command Centre</h3>
+        <p>Board governance, capital structure, investor relations, listing readiness and corporate roadmap.</p>
       </button>
-
-      <button class="more-card more-card-button" type="button" data-open-view="ceoOfficeView">
-        <div class="more-icon">🏛️</div>
-        <h3>CEO Command Centre</h3>
-        <p>Board governance, capital structure, investor relations, listing readiness and corporate roadmap. Read-only verified records.</p>
+      <button class="more-card more-card-button" type="button" data-open-view="tradingView">
+        <div class="more-icon">📈</div><h3>Trading &amp; Investment</h3>
+        <p>Investment oversight, trading activity, asset allocation and portfolio performance.</p>
       </button>
-
-      <button class="more-card more-card-button" type="button" data-open-view="auditView">
-        <div class="more-icon">🧾</div>
-        <h3>Audit Trail</h3>
+      <button class="more-card more-card-button" type="button" data-open-view="auditView" data-required-role="ceo">
+        <div class="more-icon">🧾</div><h3>Audit Trail</h3>
         <p>Review recorded corporate actions, affected record types, actors and timestamps.</p>
       </button>
-
-      <article class="more-card">
-        <div class="more-icon">🔐</div>
-        <h3>Settings & Security</h3>
-        <p>
-          Account settings, access management,
-          security controls and authorised permissions.
-        </p>
-      </article>
-
+      <button class="more-card more-card-button" type="button" data-open-view="hrView">
+        <div class="more-icon">👥</div><h3>HR</h3>
+        <p>Workforce records, employment history, reporting lines and HR administration within your assigned access.</p>
+      </button>
+      <button class="more-card more-card-button" type="button" data-open-view="settingsView">
+        <div class="more-icon">🔐</div><h3>Settings &amp; Security</h3>
+        <p>Account security, password management, sign-in session and help and support.</p>
+      </button>
     </section>
-
-    <div class="foundation-note">
-      <strong>Access control principle:</strong>
-      Authenticated employees will have approved group-wide
-      viewing access. Editing and administrative operations
-      will require separately assigned permissions.
-    </div>
-
   </section>
 
   <section id="ceoOfficeView" class="dashboard-view" aria-live="polite">
@@ -2915,6 +2831,11 @@ button { font-size:12px; }
       <article class="overview-card"><div class="metric-icon">🎯</div><div class="metric-value" id="ceoAssessmentCount">—</div><div class="metric-label">Readiness assessments</div><div class="metric-status" id="ceoAssessmentStatus">Awaiting database check</div></article>
       <article class="overview-card"><div class="metric-icon">🧭</div><div class="metric-value" id="ceoMilestoneCount">—</div><div class="metric-label">Roadmap milestones</div><div class="metric-status" id="ceoMilestoneStatus">Awaiting database check</div></article>
     </section>
+    <div class="content-panel structure-shortcut">
+      <h3>Board &amp; Committee Governance Structure</h3>
+      <p>Review the 25 leadership offices and teams, each with its general role and responsibilities.</p>
+      <button class="secondary-btn" type="button" data-open-view="structureView">Open Structure &amp; 25 Role Descriptions</button>
+    </div>
     <div id="ceoOfficeStatus" class="content-panel" role="status" aria-live="polite">
       <h3>Executive registers pending</h3>
       <p>Sign in through the CEO portal to verify access and load the OGH corporate registers.</p>
@@ -2940,6 +2861,36 @@ button { font-size:12px; }
     <div class="foundation-note"><strong>Control boundary:</strong> This module is display-only. It does not create or change board appointments, resolutions, share ownership, investor applications, listing assessments, milestones, memberships or governance settings. Formal records must be entered only through separately authorised workflows.</div>
   </section>
 
+  <section id="tradingView" class="dashboard-view">
+    <div class="section-heading"><h2>Trading &amp; Investment</h2><span>Capital deployment workspace</span></div>
+    <p class="subtext">A central workspace for OGH investment strategy, portfolio oversight, trading activity and asset allocation.</p>
+    <section class="overview-grid">
+      <article class="overview-card"><div class="metric-icon">📊</div><div class="metric-value">Not connected</div><div class="metric-label">Portfolio valuation</div><div class="metric-status">No market or portfolio feed connected</div></article>
+      <article class="overview-card"><div class="metric-icon">📈</div><div class="metric-value">Not connected</div><div class="metric-label">Trading activity</div><div class="metric-status">No executed trades displayed</div></article>
+      <article class="overview-card"><div class="metric-icon">🧭</div><div class="metric-value">Under development</div><div class="metric-label">Investment strategy</div><div class="metric-status">Awaiting approved investment records</div></article>
+    </section>
+    <div class="content-panel"><h3>Investment &amp; Trading Register</h3><p>Portfolio holdings, trade instructions, execution records, valuation, risk limits and performance reporting will be connected after their data models, approvals and audit controls are implemented. No trades, balances, returns or performance figures are simulated.</p></div>
+  </section>
+
+  <section id="settingsView" class="dashboard-view">
+    <div class="section-heading"><h2>Settings &amp; Security</h2><span>Account protection</span></div>
+    <section class="content-panel">
+      <h3>Change account password</h3>
+      <p>Update the password for the currently authenticated OGH account. This does not change portal roles or membership permissions.</p>
+      <form id="settingsPasswordForm" class="hr-form">
+        <label>New password<input id="settingsNewPassword" type="password" minlength="8" autocomplete="new-password" required></label>
+        <label>Confirm new password<input id="settingsConfirmPassword" type="password" minlength="8" autocomplete="new-password" required></label>
+        <button class="primary-btn" id="settingsPasswordButton" type="submit">Update password</button>
+        <p id="settingsPasswordStatus" class="metric-status" role="status" aria-live="polite">Password changes require your current authenticated session.</p>
+      </form>
+    </section>
+    <section class="content-panel" id="supportContact">
+      <h3>Help &amp; Support</h3>
+      <p>OGH support contact channels will be published here once the authorised support email and telephone contacts are assigned.</p>
+      <p><strong>Email:</strong> Not yet assigned · <strong>Phone:</strong> Not yet assigned</p>
+    </section>
+  </section>
+
   <section id="subsidiaryDashboardView" class="dashboard-view" aria-live="polite">
     <button type="button" class="secondary-btn" id="backToGroupDashboard">← Back to OGH Group Dashboard</button>
     <section class="welcome" style="margin-top:18px">
@@ -2963,54 +2914,18 @@ button { font-size:12px; }
 </main>
 
 <footer class="footer">
-  OCHII GLOBAL HOLDINGS LTD. · STRATEGIC CAPITAL & INNOVATION<br>
-  BUILDING TOMORROW TOGETHER
+  <strong>OCHII GLOBAL HOLDINGS LTD.</strong> · STRATEGIC CAPITAL &amp; INNOVATION<br>
+  © 2026 Ochii Global Holdings Ltd. All rights reserved.
+  <span class="footer-links"><button type="button" data-open-view="settingsView">Help &amp; Support</button><span>·</span><button type="button" data-open-view="settingsView">Settings &amp; Security</button></span>
 </footer>
 
 <!-- FIXED BOTTOM NAVIGATION -->
 
 <nav class="main-navigation" aria-label="Main dashboard navigation">
-
-  <button class="nav-item active" type="button" data-view="homeView">
-    <span>⌂</span>
-    Home
-  </button>
-
-  <button class="nav-item" type="button" data-view="businessesView">
-    <span>▦</span>
-    Businesses
-  </button>
-
-  <button class="nav-item" type="button" data-view="structureView">
-    <span>⌘</span>
-    Structure
-  </button>
-
-  <button class="nav-item" type="button" data-view="departmentsView">
-    <span>🏛</span>
-    Departments
-  </button>
-
-  <button class="nav-item" type="button" data-view="projectsView">
-    <span>📋</span>
-    Projects
-  </button>
-
-  <button class="nav-item" type="button" data-view="hrView">
-    <span>👥</span>
-    HR
-  </button>
-
-  <button class="nav-item" type="button" data-view="reportsView">
-    <span>▤</span>
-    Reports
-  </button>
-
-  <button class="nav-item" type="button" data-view="moreView">
-    <span>☰</span>
-    More
-  </button>
-
+  <button class="nav-item active" type="button" data-view="homeView"><span>⌂</span>Home</button>
+  <button class="nav-item" type="button" data-view="businessesView"><span>▦</span>Assets</button>
+  <button class="nav-item" type="button" data-view="reportsView"><span>▤</span>Reports</button>
+  <button class="nav-item" type="button" data-view="moreView"><span>☰</span>More</button>
 </nav>
 
 </div>
@@ -3088,16 +3003,21 @@ let activePortalMembership = null;
 let activePortalRole = null;
 
 const PORTAL_VIEW_ACCESS = {
-  ceo: ["homeView","businessesView","subsidiaryDashboardView","structureView","departmentsView","projectsView","hrView","reportsView","auditView","moreView","ceoOfficeView"],
-  employee: ["businessesView","subsidiaryDashboardView","departmentsView","projectsView"]
+  ceo: ["homeView","businessesView","subsidiaryDashboardView","structureView","projectsView","hrView","reportsView","auditView","moreView","ceoOfficeView","tradingView","settingsView"],
+  employee: ["businessesView","subsidiaryDashboardView","projectsView","hrView","reportsView","moreView","tradingView","settingsView"]
 };
 
 function applyPortalNavigation(portal) {
   document.querySelectorAll(".nav-item[data-view]").forEach(button => {
-    const viewId = button.getAttribute("data-view");
-    const allowed = (PORTAL_VIEW_ACCESS[portal] || []).includes(viewId);
-    button.hidden = !allowed;
-    button.style.display = allowed ? "" : "none";
+    const viewId=button.getAttribute("data-view");
+    const allowed=(PORTAL_VIEW_ACCESS[portal]||[]).includes(viewId);
+    button.hidden=!allowed;
+    button.style.display=allowed?"":"none";
+  });
+  document.querySelectorAll("[data-required-role]").forEach(item=>{
+    const allowed=item.getAttribute("data-required-role")===portal;
+    item.hidden=!allowed;
+    item.style.display=allowed?"":"none";
   });
 }
 
@@ -3140,13 +3060,14 @@ function openDashboardView(viewId) {
     "businessesView",
     "subsidiaryDashboardView",
     "structureView",
-    "departmentsView",
     "projectsView",
     "hrView",
     "reportsView",
     "auditView",
     "moreView",
-    "ceoOfficeView"
+    "ceoOfficeView",
+    "tradingView",
+    "settingsView"
   ];
 
   const portalAllowedViews = PORTAL_VIEW_ACCESS[activePortalRole] || [];
@@ -3166,9 +3087,9 @@ function openDashboardView(viewId) {
     selectedView.classList.add("active");
   }
 
-  const selectedButton = document.querySelector(
-    '.nav-item[data-view="' + (viewId === "auditView" ? "moreView" : viewId) + '"]'
-  );
+  const topLevelViews=["homeView","businessesView","reportsView","moreView"];
+  const navTarget=topLevelViews.includes(viewId)?viewId:(viewId==="subsidiaryDashboardView"?"businessesView":"moreView");
+  const selectedButton=document.querySelector('.nav-item[data-view="'+navTarget+'"]');
 
   if (selectedButton) {
     selectedButton.classList.add("active");
@@ -3358,99 +3279,6 @@ async function loadCorporateRegistry(user, portal = "ceo", membership = null) {
 
 /* DEPARTMENTS REGISTRY — READ ONLY */
 
-async function loadDepartments(user, membership = null) {
-  const grid = document.getElementById("departmentsGrid");
-  const status = document.getElementById("departmentsStatus");
-  const count = document.getElementById("departmentCount");
-  const countStatus = document.getElementById("departmentCountStatus");
-  const companyId = "6b643edf-ec87-49ef-aa30-07b698df8b95";
-
-  if (!client || !user || !user.id) return;
-
-  const safe = value => String(value ?? "").replace(/[&<>"']/g,c=>({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  }[c]));
-
-  try {
-    status.innerHTML = "<h3>Checking department registry…</h3><p>Loading records visible to this authorised account.</p>";
-    count.textContent = "…";
-    countStatus.textContent = "Database check in progress";
-
-    let departmentQuery = client
-      .from("departments")
-      .select("id,subsidiary_id,name,description,department_head,status")
-      .eq("company_id", companyId);
-    if (activePortalRole === "employee") {
-      if (!membership || !membership.subsidiary_id) throw new Error("Employee department access has no verified subsidiary scope.");
-      departmentQuery = departmentQuery.eq("subsidiary_id", membership.subsidiary_id);
-    }
-    const result = await departmentQuery.order("name", {ascending:true});
-
-    if (result.error) throw result.error;
-    const departments = result.data || [];
-
-    count.textContent = String(departments.length);
-    countStatus.textContent = "Supabase response · read-only";
-
-    if (departments.length === 0) {
-      status.innerHTML = "<h3>No department records registered</h3><p>The database returned zero department records visible to this account. No sample departments or staff have been added.</p>";
-      grid.innerHTML = '<article class="department-empty"><h3>Department registry is currently empty</h3><p>When approved department records are entered through the authorised governance process, they will appear here with their subsidiary assignment and leadership details.</p></article>';
-      return;
-    }
-
-    const subsidiaryIds = [...new Set(departments.map(d=>d.subsidiary_id).filter(Boolean))];
-    const headIds = [...new Set(departments.map(d=>d.department_head).filter(Boolean))];
-
-    const [subsidiaryResult, profileResult] = await Promise.all([
-      subsidiaryIds.length
-        ? client.from("subsidiaries").select("id,name").eq("company_id",companyId).in("id",subsidiaryIds)
-        : Promise.resolve({data:[],error:null}),
-      headIds.length
-        ? client.from("profiles").select("id,full_name,job_title").in("id",headIds)
-        : Promise.resolve({data:[],error:null})
-    ]);
-
-    if (subsidiaryResult.error) throw subsidiaryResult.error;
-    if (profileResult.error) throw profileResult.error;
-
-    const subsidiaryMap = new Map((subsidiaryResult.data || []).map(x=>[x.id,x]));
-    const profileMap = new Map((profileResult.data || []).map(x=>[x.id,x]));
-
-    grid.innerHTML = departments.map(d => {
-      const subsidiary = d.subsidiary_id
-        ? subsidiaryMap.get(d.subsidiary_id)
-        : null;
-      const head = d.department_head
-        ? profileMap.get(d.department_head)
-        : null;
-      const assignment = d.subsidiary_id
-        ? (subsidiary ? safe(subsidiary.name) : "Assignment not visible")
-        : "Group-level department";
-      const headName = d.department_head
-        ? (head && head.full_name ? safe(head.full_name) : "Profile not visible")
-        : "Not assigned";
-
-      return '<article class="department-card">' +
-        '<h3>' + safe(d.name) + '</h3>' +
-        '<p>' + safe(d.description || "No department description recorded.") + '</p>' +
-        '<p><strong>Business unit:</strong> ' + assignment + '</p>' +
-        '<p><strong>Department head:</strong> ' + headName + '</p>' +
-        (head && head.job_title ? '<p><strong>Position:</strong> ' + safe(head.job_title) + '</p>' : '') +
-        '<span class="department-tag">' + safe(d.status) + '</span>' +
-        '</article>';
-    }).join("");
-
-    status.innerHTML = "<h3>Department records loaded</h3><p>" +
-      departments.length + " department record(s) were returned by Supabase for this authorised account. Display is read-only.</p>";
-  } catch (error) {
-    count.textContent = "—";
-    countStatus.textContent = "Registry unavailable";
-    status.innerHTML = "<h3>Department registry unavailable</h3><p>The database request could not be completed. No sample or cached department data has been substituted.</p>";
-    grid.innerHTML = '<article class="department-empty"><h3>Unable to verify department records</h3><p>Refresh the dashboard and try again. If the problem continues, the database access rules and query permissions need review.</p></article>';
-    console.error("OGH department registry verification failed:", error);
-  }
-}
-
 /* PORTAL SELECTION — SELECTION NEVER GRANTS PERMISSION */
 document.addEventListener("click",event=>{
   const button=event.target.closest("[data-portal]");
@@ -3566,6 +3394,27 @@ async function loadCEOOfficeRecords(user) {
     status.innerHTML = "<h3>Executive registers checked</h3><p>All " + total + " register count requests returned successfully. A zero count means no visible records were returned for that register.</p>";
   }
 }
+
+document.getElementById("settingsPasswordForm")?.addEventListener("submit",async event=>{
+  event.preventDefault();
+  const password=document.getElementById("settingsNewPassword").value;
+  const confirmation=document.getElementById("settingsConfirmPassword").value;
+  const status=document.getElementById("settingsPasswordStatus");
+  const button=document.getElementById("settingsPasswordButton");
+  if(password.length<8){status.textContent="Use a password containing at least 8 characters.";return;}
+  if(password!==confirmation){status.textContent="The passwords do not match.";return;}
+  if(!client){status.textContent="The secure account connection is unavailable. Refresh and sign in again.";return;}
+  button.disabled=true;status.textContent="Updating your password securely…";
+  try{
+    const {data,error}=await client.auth.updateUser({password});
+    if(error)throw error;
+    if(!data||!data.user)throw new Error("The account provider did not confirm the password update.");
+    event.target.reset();
+    status.textContent="Password updated successfully for the currently authenticated account.";
+  }catch(error){
+    status.textContent="Password update failed: "+(error.message||"Please sign in again and retry.");
+  }finally{button.disabled=false;}
+});
 
 /* LOGIN */
 
@@ -3910,7 +3759,6 @@ async function activateVerifiedSession(user) {
     showDashboard(user,profileResult.data);
     if(selectedPortal==="ceo") {
       await loadCorporateRegistry(user,"ceo",membership);
-      await loadDepartments(user,membership);
       await loadProjects(user,membership);
       await loadAuditTrail(user);
       await loadHRDirectory(user);
@@ -3918,8 +3766,7 @@ async function activateVerifiedSession(user) {
       await loadCorporateRoadmap(user);
     } else if(selectedPortal==="employee") {
       await loadCorporateRegistry(user,"employee",membership);
-      await loadDepartments(user,membership);
-      await loadProjects(user,membership);
+        await loadProjects(user,membership);
       const hrStatus=document.getElementById("hrStatus");
       if(hrStatus) hrStatus.innerHTML="<h3>Employee self-service is not yet published</h3><p>Your employee portal is limited to your assigned subsidiary's approved corporate, department and project information. Private HR records remain unavailable until a dedicated self-service workflow is implemented.</p>";
     }
@@ -4470,18 +4317,75 @@ document.addEventListener("submit",async event=>{
   const buttonText=document.getElementById("heroPhotoButtonText");
   const status=document.getElementById("heroPhotoStatus");
   if(!hero||!choose||!input)return;
-  const storageKey="ogh.executiveHeroImage.v1";
-  function applyImage(dataUrl){
-    hero.style.setProperty("--executive-hero-image",'url("'+dataUrl+'")');
+  const databaseName="ogh-browser-assets";
+  const storeName="images";
+  const imageKey="executive-hero";
+  let currentObjectUrl=null;
+  let databasePromise=null;
+  function openImageDatabase(){
+    if(!("indexedDB" in window))return Promise.reject(new Error("IndexedDB is not available."));
+    if(databasePromise)return databasePromise;
+    databasePromise=new Promise((resolve,reject)=>{
+      const request=indexedDB.open(databaseName,1);
+      request.onupgradeneeded=()=>{
+        const db=request.result;
+        if(!db.objectStoreNames.contains(storeName))db.createObjectStore(storeName);
+      };
+      request.onsuccess=()=>resolve(request.result);
+      request.onerror=()=>reject(request.error||new Error("Could not open image storage."));
+      request.onblocked=()=>reject(new Error("Image storage is blocked by another browser tab."));
+    });
+    return databasePromise;
+  }
+  function applyBlob(blob,saved){
+    if(!(blob instanceof Blob)||!blob.type.startsWith("image/"))throw new Error("Stored photo is not a valid image.");
+    if(currentObjectUrl)URL.revokeObjectURL(currentObjectUrl);
+    currentObjectUrl=URL.createObjectURL(blob);
+    hero.style.setProperty("--executive-hero-image",'url("'+currentObjectUrl+'")');
     hero.classList.add("has-image");
     buttonText.textContent="Change photo";
-    status.textContent="Photograph saved on this device";
+    status.textContent=saved?"Photograph saved on this device":"Photograph applied for this session; browser storage is unavailable.";
   }
-  try{
-    const saved=localStorage.getItem(storageKey);
-    if(saved&&saved.startsWith("data:image/"))applyImage(saved);
-  }catch(error){
-    status.textContent="Photo storage is unavailable in this browser";
+  async function saveBlob(blob){
+    const db=await openImageDatabase();
+    return new Promise((resolve,reject)=>{
+      const transaction=db.transaction(storeName,"readwrite");
+      transaction.objectStore(storeName).put(blob,imageKey);
+      transaction.oncomplete=()=>resolve();
+      transaction.onerror=()=>reject(transaction.error||new Error("Could not save the photograph."));
+      transaction.onabort=()=>reject(transaction.error||new Error("Photograph storage was cancelled."));
+    });
+  }
+  async function loadSavedBlob(){
+    const db=await openImageDatabase();
+    return new Promise((resolve,reject)=>{
+      const transaction=db.transaction(storeName,"readonly");
+      const request=transaction.objectStore(storeName).get(imageKey);
+      request.onsuccess=()=>resolve(request.result||null);
+      request.onerror=()=>reject(request.error||new Error("Could not read the saved photograph."));
+    });
+  }
+  async function restorePhoto(){
+    try{
+      const saved=await loadSavedBlob();
+      if(saved){applyBlob(saved,true);return;}
+      // Migrate the older localStorage photo into IndexedDB when one exists.
+      try{
+        const legacy=localStorage.getItem("ogh.executiveHeroImage.v1");
+        if(legacy&&legacy.startsWith("data:image/")){
+          const response=await fetch(legacy);
+          const blob=await response.blob();
+          await saveBlob(blob);
+          localStorage.removeItem("ogh.executiveHeroImage.v1");
+          applyBlob(blob,true);
+          return;
+        }
+      }catch(migrationError){console.warn("OGH legacy photo migration was unavailable.",migrationError);}
+      status.textContent="Choose a photo from your device to personalise the executive dashboard.";
+    }catch(error){
+      status.textContent="Choose a photo; this browser may not support persistent image storage.";
+      console.warn("OGH executive photo restore:",error);
+    }
   }
   choose.addEventListener("click",()=>input.click());
   input.addEventListener("change",()=>{
@@ -4503,7 +4407,7 @@ document.addEventListener("submit",async event=>{
     reader.onload=()=>{
       const image=new Image();
       image.onerror=()=>{status.textContent="This image could not be opened. Try another photo.";};
-      image.onload=()=>{
+      image.onload=async()=>{
         const maxWidth=1800;
         const scale=Math.min(1,maxWidth/image.width);
         const canvas=document.createElement("canvas");
@@ -4512,18 +4416,22 @@ document.addEventListener("submit",async event=>{
         const context=canvas.getContext("2d");
         if(!context){status.textContent="Image processing is unavailable in this browser.";return;}
         context.drawImage(image,0,0,canvas.width,canvas.height);
-        const dataUrl=canvas.toDataURL("image/jpeg",0.82);
-        try{
-          localStorage.setItem(storageKey,dataUrl);
-          applyImage(dataUrl);
-        }catch(error){
-          status.textContent="Photo storage is full or blocked. Try a smaller image or clear browser site storage.";
-        }
+        canvas.toBlob(async blob=>{
+          if(!blob){status.textContent="The photograph could not be processed. Please try another image.";return;}
+          try{
+            await saveBlob(blob);
+            applyBlob(blob,true);
+          }catch(error){
+            applyBlob(blob,false);
+            console.warn("OGH executive photo could not be persisted:",error);
+          }
+        },"image/jpeg",0.82);
       };
       image.src=String(reader.result||"");
     };
     reader.readAsDataURL(file);
   });
+  restorePhoto();
 })();
 
 /* GitHub Pages branch-build fallback for the Executive background asset.
