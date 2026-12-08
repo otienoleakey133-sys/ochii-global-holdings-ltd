@@ -1,0 +1,151 @@
+name: OGH Main - Validate and Deploy
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ogh-main-pages
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate OGH application and assets
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the exact source commit
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Reassemble transferred image assets
+        run: bash scripts/restore-preview-assets.sh
+      - name: Validate HTML, portal gates and uploaded images
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+
+          page = Path("index.html")
+          assert page.is_file() and page.stat().st_size > 100000, "Main index.html is missing or unexpectedly small"
+          html = page.read_text(encoding="utf-8")
+
+          class CheckHTML(HTMLParser):
+              pass
+          CheckHTML().feed(html)
+
+          required = [
+              "portal-choice-grid", "Public Account", "Stakeholder Account",
+              "Employee Account", "CEO Account", "Access requirements:",
+              "ceoOfficeView", 'id="hrView"', "CEO Command Centre",
+              "heroPhotoChoose", "hrPhotoChoose", "ogh_listing_requirements",
+              "https://zkccbcyoomkyzktjpkfv.supabase.co",
+              "file_000000008fa88210a2e2bb579e36a595.png",
+              "file_00000000fca471fba5edec04a19f449c.png",
+          ]
+          for marker in required:
+              assert marker in html, f"Required OGH feature or reference missing: {marker}"
+
+          assets = [
+              "file_000000008fa88210a2e2bb579e36a595.png",
+              "file_00000000fca471fba5edec04a19f449c.png",
+              "ogh-preview-subsidiaries-q18.webp",
+          ]
+          for name in assets:
+              asset = Path(name)
+              assert asset.is_file() and asset.stat().st_size > 1000, f"Missing or empty asset: {name}"
+
+          assert "sb_secret_" not in html and "service_role" not in html.lower(), "Server credential marker found in browser HTML"
+
+          class ScriptExtractor(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.attrs = None
+                  self.parts = []
+                  self.count = 0
+              def handle_starttag(self, tag, attrs):
+                  if tag.lower() == "script":
+                      self.attrs = dict(attrs)
+                      self.parts = []
+              def handle_data(self, data):
+                  if self.attrs is not None:
+                      self.parts.append(data)
+              def handle_endtag(self, tag):
+                  if tag.lower() != "script" or self.attrs is None:
+                      return
+                  attrs = self.attrs
+                  script_type = (attrs.get("type") or "").lower()
+                  is_js = script_type in ("", "text/javascript", "application/javascript", "module")
+                  if not attrs.get("src") and is_js:
+                      self.count += 1
+                      Path(f"/tmp/ogh-main-inline-{self.count}.js").write_text("".join(self.parts), encoding="utf-8")
+                  self.attrs = None
+                  self.parts = []
+
+          parser = ScriptExtractor()
+          parser.feed(html)
+          assert parser.count > 0, "No inline JavaScript blocks were found"
+          print(f"HTML and required assets passed; extracted {parser.count} inline JavaScript block(s).")
+          PY
+      - name: Check inline JavaScript syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          scripts=(/tmp/ogh-main-inline-*.js)
+          test "${#scripts[@]}" -gt 0
+          for file in "${scripts[@]}"; do
+            echo "Checking $file"
+            node --check "$file"
+          done
+
+  deploy:
+    name: Deploy OGH Main to GitHub Pages
+    if: github.event_name != 'pull_request'
+    needs: validate
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - name: Check out the validated Main commit
+        uses: actions/checkout@v4
+      - name: Reassemble transferred image assets
+        run: bash scripts/restore-preview-assets.sh
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Assemble the production website
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf _site
+          mkdir -p _site
+          cp index.html _site/index.html
+          cp file_000000008fa88210a2e2bb579e36a595.png _site/
+          cp file_00000000fca471fba5edec04a19f449c.png _site/
+          cp ogh-preview-subsidiaries-q18.webp _site/
+          test -s _site/index.html
+          test -s _site/file_000000008fa88210a2e2bb579e36a595.png
+          test -s _site/file_00000000fca471fba5edec04a19f449c.png
+          test -s _site/ogh-preview-subsidiaries-q18.webp
+      - name: Upload the validated Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Deploy the Main website
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07111f"><title>Discover OGH | OGH</title>
+<style>
+:root{--bg:#07111f;--panel:#102238;--gold:#d8b46a;--blue:#398ef5;--text:#f2f5fa;--muted:#a5b5c9;--line:rgba(255,255,255,.11)}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,rgba(37,136,255,.16),transparent 42%),var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;min-height:100vh}header{padding:22px max(18px,calc((100% - 1080px)/2));border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:15px}.brand{font-weight:800}.brand small{display:block;color:var(--gold);font-size:10px;letter-spacing:2px;margin-top:5px}.back{color:#91bdff;text-decoration:none;font-size:12px}main{max-width:1080px;margin:auto;padding:48px 20px 70px}.eyebrow{color:var(--gold);font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:bold}h1{font-size:clamp(30px,5vw,48px);letter-spacing:-1.5px;margin:14px 0}.intro{color:var(--muted);max-width:720px;line-height:1.8;font-size:14px}.notice{margin:25px 0;padding:14px 16px;border:1px solid rgba(216,180,106,.35);border-radius:12px;color:#f0d9a7;background:rgba(216,180,106,.07);font-size:12px;line-height:1.7}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}.panel{padding:22px;border:1px solid var(--line);border-radius:15px;background:rgba(16,34,56,.88)}.panel h2{font-size:17px;margin:0 0 10px}.panel p,.panel li{color:var(--muted);font-size:13px;line-height:1.8}.panel ul{padding-left:18px}.foot{margin-top:35px;padding-top:18px;border-top:1px solid var(--line);color:#8093aa;font-size:11px;line-height:1.8}@media(max-width:650px){.grid{grid-template-columns:1fr}header{padding:18px 16px}main{padding:35px 16px 55px}}
+.access-box{margin-top:24px;padding:20px;border:1px solid rgba(216,180,106,.3);border-radius:14px;background:rgba(216,180,106,.055)}.access-box h2{margin:0 0 10px;color:#f4d58f;font-size:17px}.access-box p{margin:0 0 10px;color:var(--muted);font-size:13px;line-height:1.75}.access-box ol,.access-box ul{margin:8px 0 0;padding-left:21px;color:#d3deeb;font-size:13px;line-height:1.9}.access-box .small{font-size:11px;color:#91a3b9}
+
+:root{--bg:#f2f5f9;--panel:#fff;--gold:#d6ad58;--blue:#1769bd;--text:#14243a;--muted:#68788d;--line:#e4eaf1}*{box-sizing:border-box}body{background:#f2f5f9;color:#14243a;padding-bottom:88px}header{background:#071b33;color:#fff;border-bottom:0;box-shadow:0 7px 22px rgba(5,20,39,.14)}.brand strong,.brand{color:#fff}.brand small{color:#e1bd70}main{padding-top:34px}h1{color:#102744}.intro{color:#65768b}.grid{gap:14px}.panel,.card{background:#fff;color:#14243a;border:1px solid #e5ebf2;border-radius:18px;box-shadow:0 8px 24px rgba(18,42,72,.065)}.panel h2,.card h2{color:#122a48}.panel p,.panel li,.card p,.card li{color:#68788d}.card{position:relative;overflow:hidden}.card:before,.panel:before{content:"";display:block;height:4px;position:absolute;inset:0 0 auto;background:linear-gradient(90deg,#d7b66e,#2878c8)}.access-box{margin-top:24px;padding:20px;background:#fff;border:1px solid #e4eaf1;box-shadow:0 8px 24px rgba(18,42,72,.05);border-radius:18px}.access-box h2{margin:0 0 10px;color:#183b61;font-size:17px}.access-box p,.access-box ol,.access-box ul{color:#607187;font-size:13px;line-height:1.8}.access-box .small{font-size:11px;color:#91a3b9}.notice{background:#fff8e8;color:#73551c;border-color:#f0dfb8}.foot{color:#78889a;border-color:#dfe6ee}.ogh-bottom-nav{position:fixed;z-index:50;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding:7px 8px calc(7px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid #dfe6ee;box-shadow:0 -8px 28px rgba(14,36,61,.12);backdrop-filter:blur(16px)}.ogh-bottom-nav a{min-width:0;min-height:55px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-decoration:none;color:#718198;font-size:10px;font-weight:700;border-radius:11px}.ogh-bottom-nav a .nav-icon{font-size:20px;line-height:1;color:#183b61}.ogh-bottom-nav a[aria-current=page]{background:#edf4fb;color:#125da7}.ogh-bottom-nav a[aria-current=page] .nav-icon{color:#1769bd}@media(max-width:650px){header{padding:15px 16px}main{padding:26px 15px 38px}.grid{grid-template-columns:1fr}.panel{padding:19px}.access-box{padding:17px}.ogh-bottom-nav a{font-size:9px}}
+
+/* OGH DARK NAVY & GOLD THEME */
+:root{
+ --bg:#0b1422;--panel:#142235;--panel2:#192b40;
+ --navy:#0b1422;--ink:#edf3fa;--text:#f1f5fb;
+ --muted:#b5c2d2;--gold:#e0bd72;--blue:#5b9cf0;
+ --line:rgba(190,207,228,.18);--border:rgba(190,207,228,.18);
+ color-scheme:dark;
+}
+html{background:#0b1422;color-scheme:dark}
+body{background-color:#0b1422!important;color:#edf3fa}
+main{color:#edf3fa}
+h1,h2,h3,h4,h5,strong,label,legend,th{color:#f1f5fb}
+p,li,small,.intro,.small,.muted,.subtext{color:#b9c7d8}
+a{color:#8bbcff}
+header,.topbar,.main-navigation,.ogh-bottom-nav{
+ background:rgba(12,25,41,.97)!important;
+ border-color:rgba(190,207,228,.2)!important;
+}
+.panel,.card,.status,.notice,.auth-layout,.auth-panel,.brand-panel,
+.overview-card,.sub-card,.hr-record,.hr-assignment-card,
+.workspace-records section,.workspace-metric,.subsidiary-workspace,
+.subsidiary-tool-panel,.pnl-empty,.tool-panel-note{
+ background:linear-gradient(145deg,#192c42,#111f31)!important;
+ color:#edf3fa!important;
+ border-color:rgba(190,207,228,.2)!important;
+ box-shadow:0 8px 24px rgba(0,0,0,.18);
+}
+.notice{background:#302b20!important;color:#f2dfb5!important;border-color:rgba(224,189,114,.35)!important}
+.notice strong{color:#ffe2a1}
+input,select,textarea,.field input,.form input,.form textarea,
+.hr-form input,.hr-form select,.hr-search{
+ background:#0d1a2a!important;color:#f1f5fb!important;
+ border-color:rgba(190,207,228,.28)!important;
+}
+input::placeholder,textarea::placeholder{color:#91a2b7!important;opacity:1}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(91,156,240,.55);outline-offset:1px}
+button.tabs button,.tabs button,.secondary-btn,.hr-tab{
+ background:#24384f!important;color:#dce7f4!important;
+ border:1px solid rgba(190,207,228,.2)!important;
+}
+.tabs button.active,.hr-tab.active{background:#594626!important;color:#ffe4a5!important;border-color:#d8b46a!important}
+.action,.primary-btn,.hr-submit{background:linear-gradient(100deg,#a77b32,#e0bd72)!important;color:#172235!important}
+.ogh-bottom-nav a{color:#c0cede!important}
+.ogh-bottom-nav a[aria-current=page],.nav-item.active{
+ background:rgba(224,189,114,.16)!important;color:#f4d48e!important;border-color:rgba(224,189,114,.38)!important;
+}
+.metric-value,.workspace-metric strong{color:#fff!important}
+.metric-label,.metric-status,.sub-status,.workspace-records p,
+.workspace-records li,.hr-record p,.hr-panel-heading p{color:#b9c7d8!important}
+.section-heading h2,.workspace-heading h4,.tool-panel-content h4{color:#f4d48e!important}
+.message,.msg{color:#d8e4f2}
+.status p{color:#c0cede!important}
+hr{border-color:rgba(190,207,228,.18)}
+
+
+/* Unified OGH five-item bottom navigation */
+.ogh-bottom-nav{
+ position:fixed!important;z-index:1000!important;left:0!important;right:0!important;bottom:0!important;
+ display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:4px!important;
+ padding:7px 7px calc(7px + env(safe-area-inset-bottom))!important;
+ background:rgba(8,19,33,.98)!important;border-top:1px solid rgba(224,189,114,.28)!important;
+ box-shadow:0 -5px 18px rgba(0,0,0,.24)!important;backdrop-filter:blur(14px)!important;
+}
+.ogh-bottom-nav a{
+ min-width:0!important;min-height:48px!important;display:flex!important;flex-direction:column!important;
+ align-items:center!important;justify-content:center!important;gap:3px!important;
+ padding:5px 1px!important;border:1px solid transparent!important;border-radius:9px!important;
+ color:#c7d1df!important;text-decoration:none!important;font-size:clamp(9px,2.5vw,11px)!important;
+ font-weight:700!important;line-height:1.1!important;white-space:nowrap!important;
+}
+.ogh-bottom-nav a .nav-icon{display:block!important;font-size:17px!important;line-height:1!important;color:#e0bd72!important}
+.ogh-bottom-nav a[aria-current=page]{background:rgba(224,189,114,.12)!important;border-color:rgba(224,189,114,.3)!important;color:#ffe3a3!important}
+body{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
+@media(max-width:360px){.ogh-bottom-nav{gap:2px!important;padding-left:4px!important;padding-right:4px!important}.ogh-bottom-nav a{font-size:9px!important}.ogh-bottom-nav a .nav-icon{font-size:15px!important}}
+
+</style></head><body><header><div class="brand">Ochii Global Holdings Ltd.<small>PUBLIC WEBSITE</small></div><a class="back" href="../portal-preview.html">← All OGH portals</a></header><main><div class="eyebrow">Public Website</div><h1>Discover OGH</h1><p class="intro">A public-facing company information environment for visitors, prospective partners and anyone interested in learning about Ochii Global Holdings and its businesses.</p><div class="notice">Only information explicitly approved for public release will appear here. Internal financials, employee data, investor records and executive documents are excluded.</div><section class="access-box"><h2>Who can access this page?</h2><p><strong>Everyone.</strong> Visitors can read approved public information without creating an account, signing in, verifying an email or requesting approval.</p><ol><li>No account or registration is required.</li><li>No sign-in or email verification is required.</li><li>Only company and subsidiary information approved for public release is displayed.</li><li>Employee, stakeholder, financial and CEO records—and all private transactions—remain excluded.</li></ol><p class="small">Private investor records, employee information, internal financial data and executive documents are excluded.</p></section><section class="grid"><article class='panel'><h2>Corporate Profile</h2><p>Company overview, purpose, governance approach and corporate information approved for publication.</p></article><article class='panel'><h2>Our Subsidiaries</h2><p>Profiles of OGH businesses, their sectors, products and publicly approved updates.</p></article><article class='panel'><h2>Published Performance</h2><p>Selected reports, milestones and performance indicators after formal review and publication approval.</p></article><article class='panel'><h2>News & Announcements</h2><p>Official notices, project updates, press releases and public events.</p></article></section><div class="foot">PUBLIC ACCESS · No account required for approved public content. Restricted OGH information remains protected and is not published here.</div></main><nav class="ogh-bottom-nav" aria-label="OGH navigation">
+<a href="../portal-preview.html" data-nav="home"><span class="nav-icon">⌂</span><span>Home</span></a>
+<a href="public.html" data-nav="public" aria-current="page"><span class="nav-icon">◎</span><span>Public</span></a>
+<a href="stakeholder.html" data-nav="stakeholder"><span class="nav-icon">◇</span><span>Stakeholder</span></a>
+<a href="employee.html" data-nav="employee"><span class="nav-icon">▣</span><span>Employee</span></a>
+<a href="../executive.html" data-nav="ceo"><span class="nav-icon">♛</span><span>CEO</span></a>
+</nav>
+</body></html>
