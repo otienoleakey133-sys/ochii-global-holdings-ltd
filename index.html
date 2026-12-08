@@ -352,6 +352,18 @@ button {cursor:pointer;}
   padding-bottom:calc(var(--nav-height) + 40px);
 }
 
+/* GROUPED MORE DIRECTORY & SUBSIDIARY BLUEPRINTS */
+.more-category{margin:18px 0 24px}
+.more-category>h3{margin:0 0 12px;color:var(--gold);font-size:12px;letter-spacing:1px;text-transform:uppercase}
+.more-category .more-grid{margin:0}
+.more-card-button{text-align:left;width:100%;font:inherit;cursor:pointer}
+.more-card-button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.department-grid,.project-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.department-card,.project-card{min-width:0;padding:15px;border:1px solid var(--border);border-radius:12px;background:rgba(255,255,255,.025)}
+.department-card h3,.project-card h3{margin:0 0 8px;color:var(--text);font-size:14px}
+.department-card p,.project-card p{margin:0;color:var(--muted);font-size:11px;line-height:1.65}
+.department-tag,.project-status{display:inline-block;margin-top:11px;color:var(--gold);font-size:9px;font-weight:800;letter-spacing:.5px;text-transform:uppercase}
+
 /* BOTTOM NAVIGATION */
 
 .main-navigation {
@@ -2798,31 +2810,35 @@ button { font-size:12px; }
     <div class="foundation-note"><strong>Data protection boundary:</strong> Personal contact details, emergency contacts and identity-document data are stored in separately restricted tables and are not requested or displayed here. Attendance and leave workflows are being developed separately from payroll and compensation.</div>
   </section>
 
-  <!-- MORE -->
+  <!-- MORE: GROUPED CORPORATE FUNCTIONS -->
   <section id="moreView" class="dashboard-view">
-    <div class="section-heading"><h2>More</h2><span>Corporate workspace</span></div>
-    <section class="more-grid">
-      <button class="more-card more-card-button" type="button" data-open-view="ceoOfficeView" data-required-role="ceo">
-        <div class="more-icon">🏛️</div><h3>CEO Command Centre</h3>
-        <p>Board governance, capital structure, investor relations, listing readiness and corporate roadmap.</p>
-      </button>
-      <button class="more-card more-card-button" type="button" data-open-view="tradingView">
-        <div class="more-icon">📈</div><h3>Trading &amp; Investment</h3>
-        <p>Investment oversight, trading activity, asset allocation and portfolio performance.</p>
-      </button>
-      <button class="more-card more-card-button" type="button" data-open-view="auditView" data-required-role="ceo">
-        <div class="more-icon">🧾</div><h3>Audit Trail</h3>
-        <p>Review recorded corporate actions, affected record types, actors and timestamps.</p>
-      </button>
-      <button class="more-card more-card-button" type="button" data-open-view="hrView">
-        <div class="more-icon">👥</div><h3>HR</h3>
-        <p>Workforce records, employment history, reporting lines and HR administration within your assigned access.</p>
-      </button>
-      <button class="more-card more-card-button" type="button" data-open-view="settingsView">
-        <div class="more-icon">🔐</div><h3>Settings &amp; Security</h3>
-        <p>Account security, password management, sign-in session and help and support.</p>
-      </button>
-    </section>
+    <div class="section-heading"><h2>More Corporate Functions</h2><span>Management directory</span></div>
+    <p class="subtext">Additional management, operational and governance functions. Access is controlled by your assigned OGH role and subsidiary appointment.</p>
+    <div class="more-category"><h3>People & Organisation</h3><section class="more-grid">
+      <button class="more-card more-card-button" type="button" data-open-view="hrView"><div class="more-icon">👥</div><h3>HR Management</h3><p>Workforce records, employment history, reporting lines and authorised HR administration.</p></button>
+      <button class="more-card more-card-button" type="button" data-open-view="departmentsView"><div class="more-icon">🏛️</div><h3>Departments</h3><p>View subsidiary-specific departments, responsibilities and organisational structure.</p></button>
+    </section></div>
+    <div class="more-category"><h3>Business Operations</h3><section class="more-grid">
+      <button class="more-card more-card-button" type="button" data-open-view="projectsView"><div class="more-icon">📋</div><h3>Projects & Operations</h3><p>Review registered projects, operational initiatives and verified progress.</p></button>
+      <button class="more-card more-card-button" type="button" data-open-view="tradingView"><div class="more-icon">📈</div><h3>Trading &amp; Investment</h3><p>Investment oversight, trading activity, asset allocation and portfolio performance.</p></button>
+    </section></div>
+    <div class="more-category"><h3>Corporate Governance & Oversight</h3><section class="more-grid">
+      <button class="more-card more-card-button" type="button" data-open-view="ceoOfficeView" data-required-role="ceo"><div class="more-icon">🏛️</div><h3>CEO Command Centre</h3><p>Board governance, capital structure, investor relations, listing readiness and corporate roadmap.</p></button>
+      <button class="more-card more-card-button" type="button" data-open-view="auditView" data-required-role="ceo"><div class="more-icon">🧾</div><h3>Audit Trail</h3><p>Review recorded corporate actions, affected record types, actors and timestamps.</p></button>
+      <article class="more-card"><div class="more-icon">📁</div><h3>Documents & Compliance</h3><p>Corporate records, contracts and compliance evidence. Dedicated workflows will follow after their controls are ready.</p></article>
+    </section></div>
+    <div class="more-category"><h3>Administration & Security</h3><section class="more-grid">
+      <button class="more-card more-card-button" type="button" data-open-view="settingsView"><div class="more-icon">🔐</div><h3>Settings &amp; Security</h3><p>Account security, password management, sign-in sessions and support.</p></button>
+      <article class="more-card"><div class="more-icon">🛡️</div><h3>Access & Permissions</h3><p>Access remains governed by assigned portal roles, memberships and existing database policies.</p></article>
+    </section></div>
+    <div class="foundation-note"><strong>Access-control boundary:</strong> This directory does not grant permissions. Existing portal restrictions and Supabase row-level security remain authoritative. Group-level executive functions are restricted to authorised CEO accounts.</div>
+  </section>
+  <section id="departmentsView" class="dashboard-view" aria-live="polite">
+    <div class="section-heading"><h2>Departments</h2><span>Subsidiary organisational structure</span></div>
+    <p class="subtext">Department records are retrieved from the existing OGH database. Sector-specific recommendations are shown inside each subsidiary workspace and are clearly distinguished from registered departments.</p>
+    <div id="departmentsRegistryStatus" class="content-panel"><h3>Department registry pending</h3><p>Open a subsidiary workspace from Assets to view its registered departments and recommended operating structure.</p></div>
+    <section id="departmentsRegistryGrid" class="department-grid" aria-live="polite"></section>
+    <div class="foundation-note"><strong>Governance boundary:</strong> Recommended department structures are planning guidance only. They do not create database records, appoint department heads or assign employees.</div>
   </section>
 
   <section id="ceoOfficeView" class="dashboard-view" aria-live="polite">
@@ -2916,6 +2932,10 @@ button { font-size:12px; }
     </section>
     <div class="section-heading"><h2>Departments</h2><span>Operational structure</span></div><section class="content-panel"><div id="subsidiaryDepartments"><p>Loading department records…</p></div></section>
     <div class="section-heading"><h2>Projects &amp; Operations</h2><span>Current work</span></div><section class="content-panel"><div id="subsidiaryProjects"><p>Loading project records…</p></div></section>
+    <div class="section-heading"><h2>Recommended Department Structure</h2><span>Industry operating model</span></div>
+    <section class="content-panel"><p class="subtext">These are industry-specific recommendations for this subsidiary, not registered departments. They do not appoint staff or create database records.</p><div id="subsidiaryDepartmentBlueprint" class="department-grid"><p>Preparing subsidiary-specific recommendations…</p></div></section>
+    <div class="section-heading"><h2>Recommended Projects & Initiatives</h2><span>Strategic development pipeline</span></div>
+    <section class="content-panel"><p class="subtext">These are possible initiatives tailored to this subsidiary. They are not approved, funded or active projects unless separately registered and authorised.</p><div id="subsidiaryProjectBlueprint" class="project-grid"><p>Preparing subsidiary-specific recommendations…</p></div></section>
     <div class="section-heading"><h2>Your OGH Access</h2><span>Personal appointment visible to this account</span></div><section class="content-panel"><div id="subsidiaryWorkforce"><p>Loading workforce records…</p></div></section>
     <div class="section-heading"><h2>Investments &amp; Performance</h2><span>Financial systems readiness</span></div><section class="content-panel"><h3>Not yet connected</h3><p>Investment execution, shareholder records, verified revenue, expenses, budgets and profit-and-loss reporting will appear when their data models and controls are implemented. No trades, balances or performance figures are simulated.</p></section>
     <div class="section-heading"><h2>Help &amp; Support</h2><span>Subsidiary contacts</span></div><section class="content-panel"><h3>Support channels not yet assigned</h3><p>Email, phone, WhatsApp and SMS contact details will be displayed after authorised contacts are appointed.</p></section>
@@ -3013,8 +3033,8 @@ let activePortalMembership = null;
 let activePortalRole = null;
 
 const PORTAL_VIEW_ACCESS = {
-  ceo: ["homeView","businessesView","subsidiaryDashboardView","structureView","projectsView","hrView","reportsView","auditView","moreView","ceoOfficeView","tradingView","settingsView"],
-  employee: ["homeView","businessesView","subsidiaryDashboardView","projectsView","hrView","reportsView","moreView","tradingView","settingsView"]
+  ceo: ["homeView","businessesView","subsidiaryDashboardView","structureView","departmentsView","projectsView","hrView","reportsView","auditView","moreView","ceoOfficeView","tradingView","settingsView"],
+  employee: ["homeView","businessesView","subsidiaryDashboardView","departmentsView","projectsView","hrView","reportsView","moreView","tradingView","settingsView"]
 };
 
 function applyPortalNavigation(portal) {
@@ -3070,6 +3090,7 @@ function openDashboardView(viewId) {
     "businessesView",
     "subsidiaryDashboardView",
     "structureView",
+    "departmentsView",
     "projectsView",
     "hrView",
     "reportsView",
@@ -3112,6 +3133,69 @@ function openDashboardView(viewId) {
 }
 
 
+const OGH_SUBSIDIARY_BLUEPRINTS = {
+ AGRI_VENTURES:{
+  departments:[["Crop Production","Crop planning, cultivation, harvesting and yield management."],["Livestock Management","Animal husbandry, welfare, breeding and production systems."],["Agribusiness Research","Agricultural research, innovation, trials and productivity improvement."],["Supply Chain & Distribution","Storage, logistics, aggregation, market access and distribution."]],
+  projects:[["Commercial Crop Production","Develop scalable crop production aligned to selected markets and seasonal plans."],["Greenhouse Development","Develop controlled-environment growing capacity and supporting systems."],["Irrigation Infrastructure","Improve water access, irrigation efficiency and climate resilience."],["Agricultural Processing","Develop post-harvest handling, value addition, packaging and processing capacity."]]
+ },
+ CAPITAL_MARKETS:{
+  departments:[["Investment Research","Market, issuer and investment opportunity analysis."],["Trading Operations","Trade execution oversight, controls and operational processing."],["Risk Management","Market, liquidity, counterparty and operational risk oversight."],["Compliance & Legal","Regulatory obligations, conduct controls and legal review."],["Portfolio Management","Portfolio construction, monitoring and investment mandates."]],
+  projects:[["Investment Research Platform","Build a documented research and investment-screening process."],["Portfolio Development Programme","Establish approved portfolio mandates, limits and monitoring."],["Trading Operations Framework","Develop controlled trade lifecycle and reconciliation processes."],["Market Data & Analytics","Build reliable market information and reporting capabilities."]]
+ },
+ FINANCIAL_SERVICES:{
+  departments:[["Banking & Client Services","Client onboarding, service delivery and account support."],["Credit & Lending","Credit assessment, underwriting and loan administration."],["Risk & Compliance","Financial risk, regulatory compliance and internal controls."],["Finance & Treasury","Liquidity, cash management, accounting and financial control."]],
+  projects:[["Digital Financial Services","Develop secure digital channels for approved financial services."],["Credit Assessment Framework","Establish documented credit policies, scoring and review controls."],["Customer Service Platform","Improve client servicing, case management and service reporting."],["Financial Controls Programme","Strengthen reconciliation, reporting and internal financial controls."]]
+ },
+ HEALTHCARE:{
+  departments:[["Clinical Services","Clinical delivery, care pathways and professional practice."],["Nursing & Patient Care","Patient support, nursing operations and care coordination."],["Diagnostics & Laboratory","Diagnostic services, laboratory operations and quality assurance."],["Pharmacy & Medicines","Medicines management, dispensing controls and pharmaceutical services."],["Quality & Patient Safety","Clinical governance, safety, audit and service improvement."]],
+  projects:[["Healthcare Facility Development","Plan and develop appropriately licensed healthcare facilities."],["Diagnostic Capacity Expansion","Improve diagnostic equipment, laboratory capacity and service access."],["Digital Health Records","Develop secure, compliant patient information workflows."],["Community Health Programme","Design prevention, outreach and community health initiatives."]]
+ },
+ INFRASTRUCTURE:{
+  departments:[["Engineering & Design","Technical design, engineering standards and feasibility."],["Project Delivery","Construction planning, delivery coordination and contractor oversight."],["Procurement & Contracts","Tendering, sourcing, contract administration and supplier management."],["Health, Safety & Environment","Site safety, environmental controls and regulatory compliance."]],
+  projects:[["Infrastructure Development Pipeline","Identify, assess and prioritise viable infrastructure opportunities."],["Transport & Logistics Assets","Develop transport-related infrastructure and logistics capacity."],["Utilities & Civil Works","Plan civil works and essential utility infrastructure."],["Project Delivery Systems","Establish project controls, quality assurance and progress reporting."]]
+ },
+ TECHNOLOGIES:{
+  departments:[["Software Engineering","Application architecture, development and maintenance."],["Product & Innovation","Product strategy, user research and innovation delivery."],["Cybersecurity","Security engineering, risk assessment and incident readiness."],["Data & Artificial Intelligence","Data platforms, analytics and responsible AI development."],["IT Operations","Cloud infrastructure, support and service reliability."]],
+  projects:[["Enterprise Digital Platform","Develop secure digital platforms for OGH business operations."],["Cybersecurity Programme","Strengthen identity, access, monitoring and response capabilities."],["Data & Analytics Platform","Build governed data pipelines and management reporting."],["Product Innovation Lab","Prototype and validate technology products and services."]]
+ },
+ ENERGY:{
+  departments:[["Energy Generation","Generation assets, operations and performance."],["Renewables Development","Renewable energy feasibility, design and delivery."],["Engineering & Maintenance","Asset integrity, maintenance and technical reliability."],["Health, Safety & Environment","Operational safety, environmental and regulatory management."],["Commercial & Trading","Energy procurement, sales, contracts and market operations."]],
+  projects:[["Renewable Energy Development","Assess and develop viable renewable energy projects."],["Energy Storage Solutions","Evaluate storage technologies and integration opportunities."],["Grid & Distribution Infrastructure","Develop reliable energy transmission and distribution capacity."],["Energy Efficiency Programme","Identify and implement measurable energy-efficiency improvements."]]
+ },
+ MEDIA:{
+  departments:[["Content Production","Editorial planning, production and content quality."],["Broadcast & Digital Distribution","Channel operations, publishing and distribution."],["Creative & Design","Brand identity, visual design and creative services."],["Audience & Partnerships","Audience development, partnerships and commercial relationships."]],
+  projects:[["Digital Media Platform","Develop a scalable digital publishing and audience platform."],["Original Content Production","Create and manage an original content development pipeline."],["Media Distribution Network","Expand controlled distribution and syndication channels."],["Brand & Commercial Partnerships","Develop structured sponsorship and partnership opportunities."]]
+ }
+};
+function renderSubsidiaryBlueprint(code){
+ const blueprint=OGH_SUBSIDIARY_BLUEPRINTS[code]||{departments:[["Operations","Coordinate the subsidiary's core operating activities."],["Finance & Administration","Manage financial administration and business support."],["Risk & Compliance","Oversee risk controls and applicable obligations."]],projects:[["Business Development Programme","Identify and assess opportunities aligned to the subsidiary's mandate."],["Operational Readiness","Establish processes, resources and performance controls."],["Digital Enablement","Assess technology needs and improve operational systems."]]};
+ const safe=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const d=document.getElementById("subsidiaryDepartmentBlueprint"),p=document.getElementById("subsidiaryProjectBlueprint");
+ if(d)d.innerHTML=blueprint.departments.map(([name,description])=>'<article class="department-card"><h3>'+safe(name)+'</h3><p>'+safe(description)+'</p><span class="department-tag">Suggested · not registered</span></article>').join("");
+ if(p)p.innerHTML=blueprint.projects.map(([name,description])=>'<article class="project-card"><h3>'+safe(name)+'</h3><p>'+safe(description)+'</p><span class="project-status">Suggested · not approved</span></article>').join("");
+}
+async function loadDepartmentsRegistry(){
+ const status=document.getElementById("departmentsRegistryStatus"),grid=document.getElementById("departmentsRegistryGrid");
+ if(!status||!grid||!client)return;
+ status.innerHTML="<h3>Checking authorised department records…</h3><p>Only records visible to this account will be displayed.</p>";
+ grid.innerHTML="";
+ try{
+  const companyId="6b643edf-ec87-49ef-aa30-07b698df8b95";
+  const [subs,departments]=await Promise.all([
+   client.from("subsidiaries").select("id,code,name").eq("company_id",companyId),
+   client.from("departments").select("id,name,description,status,subsidiary_id").eq("company_id",companyId).order("name")
+  ]);
+  if(subs.error)throw subs.error;if(departments.error)throw departments.error;
+  const names=new Map((subs.data||[]).map(x=>[x.id,x.name])),rows=departments.data||[];
+  const safe=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  status.innerHTML="<h3>"+rows.length+" registered department records visible</h3><p>Database-backed records only. Recommended operating models are shown inside each subsidiary workspace.</p>";
+  grid.innerHTML=rows.length?rows.map(x=>'<article class="department-card"><h3>'+safe(x.name)+'</h3><p><strong>Subsidiary:</strong> '+safe(names.get(x.subsidiary_id)||"Subsidiary details unavailable")+'</p><p>'+safe(x.description||"No description recorded.")+'</p><span class="department-tag">'+safe(x.status||"Status not recorded")+'</span></article>').join(""):'<article class="content-panel"><h3>No department records are currently visible</h3><p>Open a subsidiary workspace to review its suggested industry-specific departments. Suggestions are not registered records.</p></article>';
+ }catch(error){
+  status.innerHTML="<h3>Department records unavailable</h3><p>The current account could not retrieve the authorised department registry. No sample records have been substituted.</p>";
+  console.error("OGH department registry:",error);
+ }
+}
+
 let activeSubsidiaryDashboardId = null;
 function openGroupDashboard(){activeSubsidiaryDashboardId=null;openDashboardView("businessesView");}
 document.getElementById("backToGroupDashboard")?.addEventListener("click",openGroupDashboard);
@@ -3121,7 +3205,7 @@ document.addEventListener("click",async event=>{
  const id=card.dataset.subsidiaryId,code=card.dataset.subsidiaryCode;
  const name=card.querySelector("h3")?.textContent||"OGH Subsidiary";
  const description=card.querySelector(".sub-card-content > p")?.textContent||"Dedicated subsidiary workspace.";
- if(!id)return;activeSubsidiaryDashboardId=id;
+ if(!id)return;activeSubsidiaryDashboardId=id;renderSubsidiaryBlueprint(code);
  document.getElementById("subsidiaryDashboardName").textContent=name;
  document.getElementById("subsidiaryDashboardDescription").textContent=description;
  document.getElementById("subsidiaryDashboardCode").textContent="Registry code: "+code;
@@ -3165,6 +3249,7 @@ document.querySelectorAll(".nav-item[data-view]").forEach(button => {
 });
 
 document.querySelectorAll("[data-open-view]").forEach(button => {
+  if(button.getAttribute("data-open-view")==="departmentsView") loadDepartmentsRegistry();
   button.addEventListener("click",function() {
     openDashboardView(this.getAttribute("data-open-view"));
   });
