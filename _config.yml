@@ -1,0 +1,10 @@
+exclude:
+  - .github
+  - archive
+  - docs
+  - scripts
+  - README.md
+  - Ochii_Global_Holdings_Version_20_Executive_Dashboard.html
+  - Ochii_Global_Holdings_Version_21_Executive_Dashboard.html
+  - Ochii_Global_Holdings_Version_25_Validated_Foundation.html
+  - ochii_global_holdings_command_centre_updated.html
