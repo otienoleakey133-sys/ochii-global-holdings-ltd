@@ -2078,16 +2078,11 @@ button { font-size:12px; }
     </section>
 
     <section id="executiveHero" class="executive-hero" aria-label="Ochii Global Holdings executive command centre">
-      <div class="hero-photo-actions">
-        <button id="heroPhotoChoose" class="hero-photo-button" type="button" aria-label="Add or change executive dashboard photograph"><span class="plus" aria-hidden="true">+</span><span id="heroPhotoButtonText">Add photo</span></button>
-        <input id="heroPhotoInput" class="hero-photo-input" type="file" accept="image/jpeg,image/png,image/webp,image/avif" aria-label="Choose an executive dashboard photograph">
-      </div>
       <div class="executive-hero-content">
         <p class="executive-hero-kicker">Strategic Capital &amp; Innovation</p>
         <h2>Global Vision. Lasting Impact.</h2>
         <p>One group. Eight business units. A connected platform for governance, performance and responsible growth.</p>
       </div>
-      <span id="heroPhotoStatus" class="hero-photo-status" role="status">Add a photograph from your phone</span>
     </section>
 
     <div class="section-heading">
@@ -4425,63 +4420,49 @@ document.addEventListener("submit",async event=>{
  }finally{submit.disabled=false;}
 });
 
-/* SHARED HR + EXECUTIVE PHOTO PICKER — CONSISTENT DEVICE-SAVED IMAGE WORKFLOW */
-(function setupDashboardPhotoPickers(){
-  const configs=[
-    {bannerId:"hrVisualBanner",buttonId:"hrPhotoChoose",inputId:"hrPhotoInput",labelId:"hrPhotoButtonText",statusId:"hrPhotoStatus",storageKey:"ogh.hrDashboardBackground.v1",cssVariable:"--hr-background-image",savedMessage:"HR background saved on this device."},
-    {bannerId:"executiveHero",buttonId:"heroPhotoChoose",inputId:"heroPhotoInput",labelId:"heroPhotoButtonText",statusId:"heroPhotoStatus",storageKey:"ogh.executiveDashboardBackground.v1",cssVariable:"--executive-hero-image",savedMessage:"Executive background saved on this device."}
-  ];
-  configs.forEach(config=>{
-    const banner=document.getElementById(config.bannerId);
-    const button=document.getElementById(config.buttonId);
-    const input=document.getElementById(config.inputId);
-    const label=document.getElementById(config.labelId);
-    const status=document.getElementById(config.statusId);
-    if(!banner||!button||!input||!label||!status)return;
-    const applyImage=dataUrl=>{
-      banner.style.setProperty(config.cssVariable,'url("'+dataUrl+'")');
-      if(config.bannerId==="executiveHero")banner.classList.add("has-image");
-      label.textContent="Change photo";
-      status.textContent=config.savedMessage;
-    };
-    try{
-      const saved=localStorage.getItem(config.storageKey);
-      if(saved&&saved.startsWith("data:image/"))applyImage(saved);
-    }catch(error){status.textContent="Local photo storage is unavailable in this browser.";}
-    button.addEventListener("click",()=>input.click());
-    input.addEventListener("change",()=>{
-      const file=input.files&&input.files[0];
-      if(!file)return;
-      if(!/^image\/(jpeg|png|webp|avif)$/.test(file.type)){
-        status.textContent="Choose a JPG, PNG, WebP or AVIF image.";input.value="";return;
-      }
-      if(file.size>12*1024*1024){
-        status.textContent="This image is over 12 MB. Choose a smaller photo.";input.value="";return;
-      }
-      status.textContent="Preparing your background photo…";
-      const reader=new FileReader();
-      reader.onerror=()=>{status.textContent="The photo could not be read. Please try again.";};
-      reader.onload=()=>{
-        const image=new Image();
-        image.onerror=()=>{status.textContent="This image could not be opened. Try another photo.";};
-        image.onload=()=>{
-          const scale=Math.min(1,1500/image.width);
-          const canvas=document.createElement("canvas");
-          canvas.width=Math.max(1,Math.round(image.width*scale));
-          canvas.height=Math.max(1,Math.round(image.height*scale));
-          const context=canvas.getContext("2d");
-          if(!context){status.textContent="Image processing is unavailable in this browser.";return;}
-          context.drawImage(image,0,0,canvas.width,canvas.height);
-          try{
-            const dataUrl=canvas.toDataURL("image/jpeg",0.76);
-            localStorage.setItem(config.storageKey,dataUrl);
-            applyImage(dataUrl);
-          }catch(error){status.textContent="Browser photo storage is full or blocked. Try a smaller image.";}
-        };
-        image.src=String(reader.result||"");
+/* HR DASHBOARD PHOTO PICKER */
+(function setupHRDashboardPhotoPicker(){
+  const banner=document.getElementById("hrVisualBanner");
+  const button=document.getElementById("hrPhotoChoose");
+  const input=document.getElementById("hrPhotoInput");
+  const label=document.getElementById("hrPhotoButtonText");
+  const status=document.getElementById("hrPhotoStatus");
+  if(!banner||!button||!input||!label||!status)return;
+  const storageKey="ogh.hrDashboardBackground.v1";
+  const applyImage=dataUrl=>{
+    banner.style.setProperty("--hr-background-image",'url("'+dataUrl+'")');
+    label.textContent="Change photo";
+    status.textContent="HR background saved on this device.";
+  };
+  try{
+    const saved=localStorage.getItem(storageKey);
+    if(saved&&saved.startsWith("data:image/"))applyImage(saved);
+  }catch(error){status.textContent="Local photo storage is unavailable in this browser.";}
+  button.addEventListener("click",()=>input.click());
+  input.addEventListener("change",()=>{
+    const file=input.files&&input.files[0];if(!file)return;
+    if(!/^image\\/(jpeg|png|webp|avif)$/.test(file.type)){status.textContent="Choose a JPG, PNG, WebP or AVIF image.";input.value="";return;}
+    if(file.size>12*1024*1024){status.textContent="This image is over 12 MB. Choose a smaller photo.";input.value="";return;}
+    status.textContent="Preparing your HR background photo…";
+    const reader=new FileReader();
+    reader.onerror=()=>{status.textContent="The photo could not be read. Please try again.";};
+    reader.onload=()=>{
+      const image=new Image();
+      image.onerror=()=>{status.textContent="This image could not be opened. Try another photo.";};
+      image.onload=()=>{
+        const scale=Math.min(1,1500/image.width);
+        const canvas=document.createElement("canvas");
+        canvas.width=Math.max(1,Math.round(image.width*scale));
+        canvas.height=Math.max(1,Math.round(image.height*scale));
+        const context=canvas.getContext("2d");
+        if(!context){status.textContent="Image processing is unavailable in this browser.";return;}
+        context.drawImage(image,0,0,canvas.width,canvas.height);
+        try{const dataUrl=canvas.toDataURL("image/jpeg",0.76);localStorage.setItem(storageKey,dataUrl);applyImage(dataUrl);}
+        catch(error){status.textContent="Browser photo storage is full or blocked. Try a smaller image.";}
       };
-      reader.readAsDataURL(file);
-    });
+      image.src=String(reader.result||"");
+    };
+    reader.readAsDataURL(file);
   });
 })();
 
