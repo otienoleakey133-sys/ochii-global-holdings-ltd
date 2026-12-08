@@ -4422,7 +4422,7 @@ document.addEventListener("submit",async event=>{
  }finally{submit.disabled=false;}
 });
 
-/* EXECUTIVE HERO PHOTO — LOCAL TO THIS BROWSER; NO DATABASE OR CLOUD UPLOAD */
+/* EXECUTIVE COMMAND CENTRE PHOTO — SAME DEVICE-STORAGE PATTERN AS HR */
 (function setupExecutiveHeroPhoto(){
   const hero=document.getElementById("executiveHero");
   const choose=document.getElementById("heroPhotoChoose");
@@ -4430,216 +4430,44 @@ document.addEventListener("submit",async event=>{
   const buttonText=document.getElementById("heroPhotoButtonText");
   const status=document.getElementById("heroPhotoStatus");
   if(!hero||!choose||!input)return;
-  const databaseName="ogh-browser-assets";
-  const storeName="images";
-  const imageKey="executive-hero";
-  let currentObjectUrl=null;
-  let databasePromise=null;
-  function openImageDatabase(){
-    if(!("indexedDB" in window))return Promise.reject(new Error("IndexedDB is not available."));
-    if(databasePromise)return databasePromise;
-    databasePromise=new Promise((resolve,reject)=>{
-      const request=indexedDB.open(databaseName,1);
-      request.onupgradeneeded=()=>{
-        const db=request.result;
-        if(!db.objectStoreNames.contains(storeName))db.createObjectStore(storeName);
-      };
-      request.onsuccess=()=>resolve(request.result);
-      request.onerror=()=>reject(request.error||new Error("Could not open image storage."));
-      request.onblocked=()=>reject(new Error("Image storage is blocked by another browser tab."));
-    });
-    return databasePromise;
-  }
-  function applyBlob(blob,saved){
-    if(!(blob instanceof Blob)||!blob.type.startsWith("image/"))throw new Error("Stored photo is not a valid image.");
-    if(currentObjectUrl)URL.revokeObjectURL(currentObjectUrl);
-    currentObjectUrl=URL.createObjectURL(blob);
-    hero.style.setProperty("--executive-hero-image",'url("'+currentObjectUrl+'")');
-    hero.classList.add("has-image");
-    buttonText.textContent="Change photo";
-    status.textContent=saved?"Photograph saved on this device":"Photograph applied for this session; browser storage is unavailable.";
-  }
-  async function saveBlob(blob){
-    const db=await openImageDatabase();
-    return new Promise((resolve,reject)=>{
-      const transaction=db.transaction(storeName,"readwrite");
-      transaction.objectStore(storeName).put(blob,imageKey);
-      transaction.oncomplete=()=>resolve();
-      transaction.onerror=()=>reject(transaction.error||new Error("Could not save the photograph."));
-      transaction.onabort=()=>reject(transaction.error||new Error("Photograph storage was cancelled."));
-    });
-  }
-  async function loadSavedBlob(){
-    const db=await openImageDatabase();
-    return new Promise((resolve,reject)=>{
-      const transaction=db.transaction(storeName,"readonly");
-      const request=transaction.objectStore(storeName).get(imageKey);
-      request.onsuccess=()=>resolve(request.result||null);
-      request.onerror=()=>reject(request.error||new Error("Could not read the saved photograph."));
-    });
-  }
-  async function restorePhoto(){
-    try{
-      const saved=await loadSavedBlob();
-      if(saved){applyBlob(saved,true);return;}
-      // Migrate the older localStorage photo into IndexedDB when one exists.
-      try{
-        const legacy=localStorage.getItem("ogh.executiveHeroImage.v1");
-        if(legacy&&legacy.startsWith("data:image/")){
-          const response=await fetch(legacy);
-          const blob=await response.blob();
-          await saveBlob(blob);
-          localStorage.removeItem("ogh.executiveHeroImage.v1");
-          applyBlob(blob,true);
-          return;
-        }
-      }catch(migrationError){console.warn("OGH legacy photo migration was unavailable.",migrationError);}
-      status.textContent="Choose a photo from your device to personalise the executive dashboard.";
-    }catch(error){
-      status.textContent="Choose a photo; this browser may not support persistent image storage.";
-      console.warn("OGH executive photo restore:",error);
-    }
-  }
-  choose.addEventListener("click",()=>input.click());
-  input.addEventListener("change",()=>{
-    const file=input.files&&input.files[0];
-    if(!file)return;
-    if(!/^image\/(jpeg|png|webp|avif)$/.test(file.type)){
-      status.textContent="Choose a JPG, PNG, WebP or AVIF image.";
-      input.value="";
-      return;
-    }
-    if(file.size>15*1024*1024){
-      status.textContent="That image is over 15 MB. Choose a smaller photo.";
-      input.value="";
-      return;
-    }
-    status.textContent="Preparing your photograph…";
-    const reader=new FileReader();
-    reader.onerror=()=>{status.textContent="The photo could not be read. Please try again.";};
-    reader.onload=()=>{
-      const image=new Image();
-      image.onerror=()=>{status.textContent="This image could not be opened. Try another photo.";};
-      image.onload=async()=>{
-        const maxWidth=1800;
-        const scale=Math.min(1,maxWidth/image.width);
-        const canvas=document.createElement("canvas");
-        canvas.width=Math.max(1,Math.round(image.width*scale));
-        canvas.height=Math.max(1,Math.round(image.height*scale));
-        const context=canvas.getContext("2d");
-        if(!context){status.textContent="Image processing is unavailable in this browser.";return;}
-        context.drawImage(image,0,0,canvas.width,canvas.height);
-        canvas.toBlob(async blob=>{
-          if(!blob){status.textContent="The photograph could not be processed. Please try another image.";return;}
-          try{
-            await saveBlob(blob);
-            applyBlob(blob,true);
-          }catch(error){
-            applyBlob(blob,false);
-            console.warn("OGH executive photo could not be persisted:",error);
-          }
-        },"image/jpeg",0.82);
-      };
-      image.src=String(reader.result||"");
-    };
-    reader.readAsDataURL(file);
-  });
-  restorePhoto();
-})();
-
-/* GitHub Pages branch-build fallback for the Executive background asset.
-   The Actions deployment restores the PNG before publishing. If a branch-based
-   Jekyll build is also active, reconstruct the same uploaded image from the
-   preserved static base64 chunks without replacing a photo selected locally. */
-(function restoreExecutiveBackgroundIfAssetMissing(){
-  const hero=document.getElementById("executiveHero");
-  if(!hero)return;
-  const probe=new Image();
-  probe.onload=()=>{};
-  probe.onerror=async()=>{
-    if(hero.classList.contains("has-image"))return;
-    try{
-      const paths=Array.from({length:12},(_,index)=>
-        "./assets-source/executive-background.png.b64.part"+String(index+1).padStart(3,"0")
-      );
-      const responses=await Promise.all(paths.map(path=>fetch(path,{cache:"force-cache"})));
-      if(responses.some(response=>!response.ok))throw new Error("One or more image source parts are unavailable.");
-      const chunks=await Promise.all(responses.map(response=>response.text()));
-      const encoded=chunks.join("");
-      if(encoded.length<1000000)throw new Error("The reconstructed image data is incomplete.");
-      if(hero.classList.contains("has-image"))return;
-      hero.style.setProperty("--executive-hero-image",'url("data:image/png;base64,'+encoded+'")');
-      hero.classList.add("has-image");
-    }catch(error){
-      console.warn("OGH Executive background could not be reconstructed from the static image source.",error);
-    }
-  };
-  probe.src="./file_00000000fca471fba5edec04a19f449c.png";
-})();
-
-/* HR DASHBOARD BACKGROUND PHOTO — SAVED LOCALLY IN THIS BROWSER ONLY */
-(function setupHRBackgroundPhoto(){
-  const banner=document.getElementById("hrVisualBanner");
-  const choose=document.getElementById("hrPhotoChoose");
-  const input=document.getElementById("hrPhotoInput");
-  const buttonText=document.getElementById("hrPhotoButtonText");
-  const status=document.getElementById("hrPhotoStatus");
-  if(!banner||!choose||!input)return;
   const storageKey="ogh.hrDashboardBackground.v1";
   function applyImage(dataUrl){
-    banner.style.setProperty("--hr-background-image",'url("'+dataUrl+'")');
-    buttonText.textContent="Change HR Background Photo";
-    status.textContent="HR background saved on this device.";
+    hero.style.setProperty("--executive-hero-image",'url("'+dataUrl+'")');
+    hero.classList.add("has-image");
+    buttonText.textContent="Change photo";
+    status.textContent="Executive background saved on this device.";
   }
   try{
     const saved=localStorage.getItem(storageKey);
     if(saved&&saved.startsWith("data:image/"))applyImage(saved);
-  }catch(error){
-    status.textContent="Local photo storage is unavailable in this browser.";
-  }
+  }catch(error){status.textContent="Local photo storage is unavailable in this browser.";}
   choose.addEventListener("click",()=>input.click());
   input.addEventListener("change",()=>{
-    const file=input.files&&input.files[0];
-    if(!file)return;
-    if(!/^image\/(jpeg|png|webp|avif)$/.test(file.type)){
-      status.textContent="Choose a JPG, PNG, WebP or AVIF image.";
-      input.value="";
-      return;
-    }
-    if(file.size>12*1024*1024){
-      status.textContent="This image is over 12 MB. Please choose a smaller photo.";
-      input.value="";
-      return;
-    }
-    status.textContent="Preparing your HR background…";
+    const file=input.files&&input.files[0];if(!file)return;
+    if(!/^image\\/(jpeg|png|webp|avif)$/.test(file.type)){status.textContent="Choose a JPG, PNG, WebP or AVIF image.";input.value="";return;}
+    if(file.size>12*1024*1024){status.textContent="This image is over 12 MB. Choose a smaller photo.";input.value="";return;}
+    status.textContent="Preparing your executive background…";
     const reader=new FileReader();
     reader.onerror=()=>{status.textContent="The photo could not be read. Please try again.";};
     reader.onload=()=>{
       const image=new Image();
       image.onerror=()=>{status.textContent="This image could not be opened. Try another photo.";};
       image.onload=()=>{
-        const maxWidth=1500;
-        const scale=Math.min(1,maxWidth/image.width);
+        const scale=Math.min(1,1500/image.width);
         const canvas=document.createElement("canvas");
         canvas.width=Math.max(1,Math.round(image.width*scale));
         canvas.height=Math.max(1,Math.round(image.height*scale));
         const context=canvas.getContext("2d");
         if(!context){status.textContent="Image processing is unavailable in this browser.";return;}
         context.drawImage(image,0,0,canvas.width,canvas.height);
-        const dataUrl=canvas.toDataURL("image/jpeg",0.76);
-        try{
-          localStorage.setItem(storageKey,dataUrl);
-          applyImage(dataUrl);
-        }catch(error){
-          status.textContent="Browser photo storage is full or blocked. Try a smaller image.";
-        }
+        try{const dataUrl=canvas.toDataURL("image/jpeg",0.76);localStorage.setItem(storageKey,dataUrl);applyImage(dataUrl);}
+        catch(error){status.textContent="Browser photo storage is full or blocked. Try a smaller image.";}
       };
       image.src=String(reader.result||"");
     };
     reader.readAsDataURL(file);
   });
 })();
-
 
 /* AUTHENTICATION SESSION LISTENER */
 
