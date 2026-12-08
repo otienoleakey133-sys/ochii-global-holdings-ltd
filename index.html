@@ -352,7 +352,7 @@ button {cursor:pointer;}
   width:min(100%,850px);
   min-height:var(--nav-height);
   display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
+  grid-template-columns:repeat(5,minmax(0,1fr));
   gap:6px;
   padding:9px 14px calc(9px + env(safe-area-inset-bottom));
   background:rgba(9,22,37,.97);
@@ -521,6 +521,26 @@ button {cursor:pointer;}
   line-height:1.6;
   margin:0;
 }
+
+
+/* CEO COMMAND CENTRE */
+.ceo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:16px 0 22px}
+.ceo-card{background:linear-gradient(145deg,#172b43,#0b1929);border:1px solid var(--border);border-radius:13px;padding:17px;min-width:0}
+.ceo-card .metric-value{font-size:23px}
+.ceo-card h3{font-size:13px;margin:0 0 9px}
+.ceo-card p{color:var(--muted);font-size:11px;line-height:1.65;margin:7px 0 0}
+.ceo-status{color:var(--gold);font-size:10px;margin-top:9px}
+.ceo-table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px;margin-top:12px}
+.ceo-table{width:100%;border-collapse:collapse;min-width:540px;font-size:11px}
+.ceo-table th,.ceo-table td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
+.ceo-table th{color:var(--gold);font-size:10px;text-transform:uppercase;letter-spacing:.6px;background:#0a1726}
+.ceo-table td{color:#dce5f0}
+.ceo-table tr:last-child td{border-bottom:0}
+.ceo-muted{color:var(--muted);font-size:11px;line-height:1.7}
+.ceo-alert{padding:13px 15px;border-radius:10px;border:1px solid rgba(216,180,106,.25);background:rgba(216,180,106,.06);color:#d6deea;font-size:11px;line-height:1.7;margin:12px 0}
+.ceo-loading{color:var(--muted);font-size:12px;padding:18px 0}
+@media(max-width:850px){.ceo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.ceo-grid{gap:9px}.ceo-card{padding:13px}.ceo-card .metric-value{font-size:20px}}
 
 /* REPORTS AND MORE */
 
@@ -1042,6 +1062,44 @@ button {cursor:pointer;}
 
   </section>
 
+  <!-- CEO COMMAND CENTRE -->
+  <section id="ceoOfficeView" class="dashboard-view">
+    <div class="section-heading">
+      <h2>CEO Command Centre</h2>
+      <span>Restricted executive workspace</span>
+    </div>
+    <p class="ceo-muted">Governance, capital structure, shareholder administration, investor relations and listing-readiness oversight for Ochii Global Holdings Ltd.</p>
+    <div id="ceoAccessMessage" class="ceo-alert">Verifying group-administrator access…</div>
+    <div id="ceoOfficeContent" class="hidden">
+      <div class="ceo-grid">
+        <article class="ceo-card"><h3>Board Members</h3><div id="ceoBoardCount" class="metric-value">—</div><p>Registered board appointments</p></article>
+        <article class="ceo-card"><h3>Board Meetings</h3><div id="ceoMeetingCount" class="metric-value">—</div><p>Governance meeting records</p></article>
+        <article class="ceo-card"><h3>Share Classes</h3><div id="ceoShareClassCount" class="metric-value">—</div><p>Approved capital classes on record</p></article>
+        <article class="ceo-card"><h3>Shareholder Records</h3><div id="ceoShareholderCount" class="metric-value">—</div><p>Confidential register entries</p></article>
+        <article class="ceo-card"><h3>Investor Relations</h3><div id="ceoInvestorCount" class="metric-value">—</div><p>Recorded investor interactions</p></article>
+        <article class="ceo-card"><h3>Listing Readiness</h3><div id="ceoListingProgress" class="metric-value">—</div><p id="ceoListingCaption">Checklist assessment status</p></article>
+      </div>
+
+      <div class="section-heading"><h2>IPO & Listing Readiness</h2><span>Assessment register</span></div>
+      <div class="ceo-alert">These are internal planning checks. They are not confirmation of CMA or NSE compliance. Each item must be verified against current official rules and professional advice before being treated as a legal requirement.</div>
+      <div id="ceoListingTable" class="ceo-table-wrap"><div class="ceo-loading">Loading listing register…</div></div>
+
+      <div class="section-heading"><h2>Corporate Foundation Roadmap</h2><span>Programme tracking</span></div>
+      <div class="ceo-grid">
+        <article class="ceo-card"><h3>Strategic Phases</h3><div id="ceoPhaseCount" class="metric-value">—</div><p>Corporate development phases</p></article>
+        <article class="ceo-card"><h3>Workstreams</h3><div id="ceoWorkstreamCount" class="metric-value">—</div><p>Tracked implementation workstreams</p></article>
+        <article class="ceo-card"><h3>Evidence Records</h3><div id="ceoEvidenceCount" class="metric-value">—</div><p>Documents and supporting evidence registered</p></article>
+      </div>
+
+      <div class="section-heading"><h2>Executive Control Areas</h2><span>Database-connected modules</span></div>
+      <div class="ceo-grid">
+        <article class="ceo-card"><h3>🏛 Board Governance</h3><p>Board appointments, meetings, resolutions, committees and committee membership.</p><div class="ceo-status">Register connected · data entry stage pending</div></article>
+        <article class="ceo-card"><h3>📊 Capital & Shareholders</h3><p>Share classes, capital events and the confidential shareholder register. No ownership figures have been assumed.</p><div class="ceo-status">Register connected · data entry stage pending</div></article>
+        <article class="ceo-card"><h3>🤝 Investor Relations</h3><p>Controlled records for investor communications, enquiries, follow-ups and supporting evidence.</p><div class="ceo-status">Register connected · data entry stage pending</div></article>
+      </div>
+    </div>
+  </section>
+
   <!-- REPORTS -->
 
   <section id="reportsView" class="dashboard-view">
@@ -1148,6 +1206,11 @@ button {cursor:pointer;}
   <button class="nav-item active" type="button" data-view="homeView">
     <span>⌂</span>
     Home
+  </button>
+
+  <button class="nav-item" type="button" data-view="ceoOfficeView">
+    <span>♛</span>
+    CEO Office
   </button>
 
   <button class="nav-item" type="button" data-view="businessesView">
@@ -1268,6 +1331,7 @@ function openDashboardView(viewId) {
   const allowedViews = [
     "homeView",
     "businessesView",
+    "ceoOfficeView",
     "reportsView",
     "moreView"
   ];
@@ -1304,9 +1368,115 @@ function openDashboardView(viewId) {
 
 document.querySelectorAll(".nav-item[data-view]").forEach(button => {
   button.addEventListener("click",function() {
-    openDashboardView(this.getAttribute("data-view"));
+    const viewId = this.getAttribute("data-view");
+    if (viewId === "ceoOfficeView") {
+      openCeoOffice();
+    } else {
+      openDashboardView(viewId);
+    }
   });
 });
+
+const OGH_COMPANY_ID = "6b643edf-ec87-49ef-aa30-07b698df8b95";
+
+function setCeoText(id,value) {
+  const node = document.getElementById(id);
+  if (node) node.textContent = value;
+}
+
+function showCeoTable(items) {
+  const host = document.getElementById("ceoListingTable");
+  if (!host) return;
+  if (!items || !items.length) {
+    host.innerHTML = '<div class="ceo-loading">No listing checklist records were returned.</div>';
+    return;
+  }
+  const esc = value => String(value ?? "").replace(/[&<>"']/g, ch => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[ch]));
+  const rows = items.map(item => `
+    <tr>
+      <td>${esc(item.requirement_code)}</td>
+      <td>${esc(item.requirement_title)}</td>
+      <td>${esc(item.authority_name)}</td>
+      <td>${esc(item.verification_status)}</td>
+      <td>${esc(item.assessment_status || "not_assessed")}</td>
+    </tr>`).join("");
+  host.innerHTML = `<table class="ceo-table">
+    <thead><tr><th>Reference</th><th>Planning topic</th><th>Authority</th><th>Source verification</th><th>Assessment</th></tr></thead>
+    <tbody>${rows}</tbody></table>`;
+}
+
+async function getCompanyCount(tableName) {
+  const {count,error} = await client.from(tableName)
+    .select("id",{count:"exact",head:true})
+    .eq("company_id",OGH_COMPANY_ID);
+  if (error) throw error;
+  return count ?? 0;
+}
+
+async function openCeoOffice() {
+  openDashboardView("ceoOfficeView");
+  const message = document.getElementById("ceoAccessMessage");
+  const content = document.getElementById("ceoOfficeContent");
+  content.classList.add("hidden");
+  message.textContent = "Verifying group-administrator access…";
+  try {
+    const {data:allowed,error:accessError} = await client.rpc(
+      "is_group_admin",{p_company_id:OGH_COMPANY_ID}
+    );
+    if (accessError) throw accessError;
+    if (allowed !== true) {
+      message.textContent = "Access restricted. This workspace is available only to an active OGH parent-level owner or group administrator. Your signed-in account has not been verified for CEO access.";
+      return;
+    }
+    message.textContent = "CEO access verified for Ochii Global Holdings Ltd. Confidential records remain restricted by database row-level security.";
+    content.classList.remove("hidden");
+
+    const [board,meetings,classes,shareholders,investors,requirements,assessments,phases,workstreams,evidence] =
+      await Promise.all([
+        getCompanyCount("ogh_board_members"),
+        getCompanyCount("ogh_board_meetings"),
+        getCompanyCount("ogh_share_capital_classes"),
+        getCompanyCount("ogh_shareholder_register"),
+        getCompanyCount("ogh_investor_relations_records"),
+        getCompanyCount("ogh_listing_requirements"),
+        getCompanyCount("ogh_listing_readiness_assessments"),
+        getCompanyCount("ogh_corporate_phases"),
+        getCompanyCount("ogh_corporate_workstreams"),
+        getCompanyCount("ogh_corporate_evidence")
+      ]);
+
+    setCeoText("ceoBoardCount",board);
+    setCeoText("ceoMeetingCount",meetings);
+    setCeoText("ceoShareClassCount",classes);
+    setCeoText("ceoShareholderCount",shareholders);
+    setCeoText("ceoInvestorCount",investors);
+    setCeoText("ceoListingProgress",assessments + " / " + requirements);
+    setCeoText("ceoListingCaption","Assessment records / planning checklist topics");
+    setCeoText("ceoPhaseCount",phases);
+    setCeoText("ceoWorkstreamCount",workstreams);
+    setCeoText("ceoEvidenceCount",evidence);
+
+    const [{data:reqData,error:reqError},{data:assessData,error:assessError}] = await Promise.all([
+      client.from("ogh_listing_requirements")
+        .select("id,requirement_code,requirement_title,authority_name,verification_status")
+        .eq("company_id",OGH_COMPANY_ID).order("requirement_code"),
+      client.from("ogh_listing_readiness_assessments")
+        .select("requirement_id,assessment_status")
+        .eq("company_id",OGH_COMPANY_ID)
+    ]);
+    if (reqError) throw reqError;
+    if (assessError) throw assessError;
+    const statusByRequirement = new Map((assessData || []).map(row => [row.requirement_id,row.assessment_status]));
+    showCeoTable((reqData || []).map(row => ({
+      ...row,assessment_status:statusByRequirement.get(row.id) || "not_assessed"
+    })));
+  } catch(error) {
+    content.classList.add("hidden");
+    message.textContent = "CEO workspace could not load: " + getErrorMessage(error) + " Check the signed-in account's parent-level membership and the Supabase Data API exposure settings.";
+  }
+}
 
 /* INITIALIZE SUPABASE */
 
