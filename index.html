@@ -2155,6 +2155,7 @@ button { font-size:12px; }
     </p>
 
     <section id="subsidiaryGrid" class="subsidiary-grid" aria-live="polite"></section>
+    <section id="addSubsidiaryPanel" class="content-panel" hidden><h3>Expand OGH business portfolio</h3><p>Add a future subsidiary or business unit. The database will verify your group-level management authority before saving.</p><button type="button" class="workspace-add-button" id="openAddSubsidiary">＋ Add Asset / Business</button><form id="addSubsidiaryForm" class="workspace-create-form" hidden><label>Business name<input name="name" maxlength="160" required placeholder="e.g. OGH Insurance"></label><label>Unique registry code<input name="code" maxlength="40" required pattern="[A-Za-z0-9_-]+" placeholder="e.g. INSURANCE"></label><label>Description<textarea name="description" rows="3" maxlength="1000" placeholder="Business purpose and scope"></textarea></label><button type="submit">Save new business</button><p data-form-message role="status" aria-live="polite"></p></form></section>
     <div id="registryStatus" class="foundation-note registry-status" role="status" aria-live="polite">Corporate registry: waiting for authenticated database access.</div>
 
     <div class="content-panel asset-workspace-shortcut">
@@ -2945,8 +2946,8 @@ button { font-size:12px; }
       <article class="overview-card"><div class="metric-icon">👥</div><div class="metric-value" id="subsidiaryMemberCount">—</div><div class="metric-label">Your active appointment</div><div class="metric-status">Access-controlled records</div></article>
       <article class="overview-card"><div class="metric-icon">📈</div><div class="metric-value">Not connected</div><div class="metric-label">Financial performance</div><div class="metric-status">No figures fabricated</div></article>
     </section>
-    <div class="section-heading"><h2>Departments</h2><span>Operational structure</span></div><section class="content-panel"><div id="subsidiaryDepartments"><p>Loading department records…</p></div></section>
-    <div class="section-heading"><h2>Projects &amp; Operations</h2><span>Current work</span></div><section class="content-panel"><div id="subsidiaryProjects"><p>Loading project records…</p></div></section>
+    <div class="section-heading"><h2>Departments</h2><span>Operational structure</span></div><section class="content-panel"><div id="subsidiaryDepartments"><p>Loading department records…</p></div><button type="button" class="workspace-add-button" data-open-unit-form="department">＋ Add Department</button><form id="addUnitDepartmentForm" class="workspace-create-form" data-unit-create="department" hidden><label>Department name<input name="name" maxlength="160" required></label><label>Description<textarea name="description" rows="3" maxlength="1000"></textarea></label><button type="submit">Save department</button><p data-form-message role="status" aria-live="polite"></p></form></section>
+    <div class="section-heading"><h2>Projects &amp; Operations</h2><span>Current work</span></div><section class="content-panel"><div id="subsidiaryProjects"><p>Loading project records…</p></div><button type="button" class="workspace-add-button" data-open-unit-form="project">＋ Add Project</button><form id="addUnitProjectForm" class="workspace-create-form" data-unit-create="project" hidden><label>Project name<input name="project_name" maxlength="200" required></label><label>Description<textarea name="description" rows="3" maxlength="2000"></textarea></label><div class="workspace-form-row"><label>Start date<input name="start_date" type="date"></label><label>Target date<input name="target_date" type="date"></label></div><button type="submit">Save project</button><p data-form-message role="status" aria-live="polite"></p></form></section>
     <div class="section-heading"><h2>Recommended Department Structure</h2><span>Industry operating model</span></div>
     <section class="content-panel"><p class="subtext">These are industry-specific recommendations for this subsidiary, not registered departments. They do not appoint staff or create database records.</p><div id="subsidiaryDepartmentBlueprint" class="department-grid"><p>Preparing subsidiary-specific recommendations…</p></div></section>
     <div class="section-heading"><h2>Recommended Projects & Initiatives</h2><span>Strategic development pipeline</span></div>
@@ -3334,8 +3335,8 @@ async function loadCorporateRegistry(user, portal = "ceo", membership = null) {
     const returnedCodes = items.map(item => item.code);
     const expectedCodesPresent = order.every(code => returnedCodes.includes(code));
     const noDuplicateCodes = new Set(returnedCodes).size === returnedCodes.length;
-    if (portal === "ceo" && (items.length !== 8 || !expectedCodesPresent || !noDuplicateCodes || items.some(item => item.status !== "active"))) {
-      throw new Error("The CEO corporate registry did not match the approved baseline of eight distinct active OGH subsidiaries.");
+    if (portal === "ceo" && (items.length < 8 || !expectedCodesPresent || !noDuplicateCodes || items.some(item => order.includes(item.code) && item.status !== "active"))) {
+      throw new Error("The CEO corporate registry is missing one or more approved baseline subsidiaries, contains duplicate codes, or has an inactive baseline subsidiary.");
     }
     if (portal === "employee" && (items.length !== 1 || items[0].id !== membership.subsidiary_id || items[0].status !== "active" || !order.includes(items[0].code))) {
       throw new Error("Your assigned subsidiary could not be verified as one active OGH business unit.");
@@ -4686,6 +4687,90 @@ function startApplication() {
 }
 
 startApplication();
+
+
+/* OGH EXPANDABLE BUSINESS / PROJECT / DEPARTMENT REGISTRY — SUPABASE RLS ENFORCED */
+(function(){
+ const companyId="6b643edf-ec87-49ef-aa30-07b698df8b95";
+ const panel=document.getElementById("addSubsidiaryPanel");
+ const openAsset=document.getElementById("openAddSubsidiary");
+ const assetForm=document.getElementById("addSubsidiaryForm");
+ if(panel && openAsset && assetForm){
+   openAsset.addEventListener("click",()=>assetForm.hidden=!assetForm.hidden);
+   assetForm.addEventListener("submit",async event=>{
+     event.preventDefault();
+     const msg=assetForm.querySelector("[data-form-message]");
+     const btn=assetForm.querySelector('button[type="submit"]');
+     const values=Object.fromEntries(new FormData(assetForm).entries());
+     const name=String(values.name||"").trim();
+     const code=String(values.code||"").trim().toUpperCase();
+     if(!name||!code){msg.textContent="Business name and unique registry code are required.";return;}
+     btn.disabled=true;msg.textContent="Verifying group-level authority and saving…";
+     try{
+       const auth=await client.auth.getUser();
+       if(auth.error||!auth.data?.user)throw new Error("Sign in again to continue.");
+       const result=await client.from("subsidiaries").insert({company_id:companyId,name,code,description:String(values.description||"").trim()||null,status:"active"}).select("id").single();
+       if(result.error)throw result.error;
+       assetForm.reset();assetForm.hidden=true;msg.textContent="Business registered. Refreshing the verified portfolio…";
+       await loadCorporateRegistry(auth.data.user,"ceo");
+     }catch(error){
+       const raw=String(error?.message||"Save failed.");
+       msg.textContent=/row-level security|permission denied|42501/i.test(raw)?"Supabase blocked this insert: this account must have authorised group-level management rights. No record was created.":raw;
+     }finally{btn.disabled=false;}
+   });
+ }
+ if(panel)panel.hidden=activePortalRole!=="ceo";
+ document.addEventListener("click",event=>{
+   const button=event.target.closest("[data-open-unit-form]");
+   if(!button)return;
+   const kind=button.dataset.openUnitForm;
+   const form=document.querySelector('[data-unit-create="'+kind+'"]');
+   if(form)form.hidden=!form.hidden;
+ });
+ async function refreshUnitRecords(id){
+   const [d,p]=await Promise.all([
+     client.from("departments").select("id,name,description,status").eq("company_id",companyId).eq("subsidiary_id",id).order("name"),
+     client.from("projects").select("id,project_name,description,status,start_date,target_date").eq("company_id",companyId).eq("subsidiary_id",id).order("created_at",{ascending:false})
+   ]);
+   if(d.error)throw d.error;if(p.error)throw p.error;
+   const safe=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+   const ds=d.data||[],ps=p.data||[];
+   document.getElementById("subsidiaryDepartments").innerHTML=ds.length?'<ul>'+ds.map(x=>'<li><strong>'+safe(x.name)+'</strong> · '+safe(x.status)+(x.description?' — '+safe(x.description):"")+'</li>').join("")+'</ul>':"<p>No department records are currently visible for this subsidiary.</p>";
+   document.getElementById("subsidiaryProjects").innerHTML=ps.length?'<ul>'+ps.map(x=>'<li><strong>'+safe(x.project_name)+'</strong> · '+safe(x.status)+(x.target_date?' · Target '+safe(x.target_date):"")+(x.description?' — '+safe(x.description):"")+'</li>').join("")+'</ul>':"<p>No project records are currently visible for this subsidiary.</p>";
+   document.getElementById("subsidiaryDepartmentCount").textContent=ds.length;
+   document.getElementById("subsidiaryProjectCount").textContent=ps.length;
+ }
+ document.addEventListener("submit",async event=>{
+   const form=event.target.closest("[data-unit-create]");
+   if(!form)return;
+   event.preventDefault();
+   const msg=form.querySelector("[data-form-message]");
+   const btn=form.querySelector('button[type="submit"]');
+   const kind=form.dataset.unitCreate;
+   const id=activeSubsidiaryDashboardId;
+   if(!client||!id){msg.textContent="The active subsidiary context is unavailable.";return;}
+   const values=Object.fromEntries(new FormData(form).entries());
+   const name=String(kind==="department"?values.name:values.project_name||"").trim();
+   if(!name){msg.textContent="Enter a name before saving.";return;}
+   if(kind==="project"&&values.start_date&&values.target_date&&values.target_date<values.start_date){msg.textContent="Target date cannot be earlier than the start date.";return;}
+   btn.disabled=true;msg.textContent="Verifying your account and saving to Supabase…";
+   try{
+     const auth=await client.auth.getUser();
+     if(auth.error||!auth.data?.user)throw new Error("Your authenticated session could not be verified. Sign in again.");
+     const payload=kind==="department"
+       ?{company_id:companyId,subsidiary_id:id,name,description:String(values.description||"").trim()||null,status:"active"}
+       :{company_id:companyId,subsidiary_id:id,project_name:name,description:String(values.description||"").trim()||null,start_date:values.start_date||null,target_date:values.target_date||null,status:"planning",created_by:auth.data.user.id};
+     const result=await client.from(kind==="department"?"departments":"projects").insert(payload);
+     if(result.error)throw result.error;
+     form.reset();form.hidden=true;msg.textContent=(kind==="department"?"Department":"Project")+" saved. Refreshing this subsidiary’s records…";
+     await refreshUnitRecords(id);
+     msg.textContent=(kind==="department"?"Department":"Project")+" saved and verified in Supabase.";
+   }catch(error){
+     const raw=String(error?.message||"Save failed.");
+     msg.textContent=/row-level security|permission denied|42501/i.test(raw)?"Supabase denied this action under the current subsidiary permissions. No record was created.":raw;
+   }finally{btn.disabled=false;}
+ });
+})();
 
 </script>
 
