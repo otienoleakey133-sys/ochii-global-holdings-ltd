@@ -1817,6 +1817,10 @@ button { font-size:12px; }
 .structure-shortcut{margin:16px 0}
 .structure-shortcut h3{margin:0 0 7px}
 .structure-shortcut p{color:var(--muted);font-size:11px;line-height:1.6}
+
+.asset-workspace-shortcut{margin:16px 0}
+.asset-workspace-shortcut h3{margin:0 0 7px}
+.asset-workspace-shortcut p{color:var(--muted);font-size:11px;line-height:1.6}
 </style>
 </head>
 
@@ -2130,6 +2134,12 @@ button { font-size:12px; }
 
     <section id="subsidiaryGrid" class="subsidiary-grid" aria-live="polite"></section>
     <div id="registryStatus" class="foundation-note registry-status" role="status" aria-live="polite">Corporate registry: waiting for authenticated database access.</div>
+
+    <div class="content-panel asset-workspace-shortcut">
+      <h3>Projects &amp; Operations</h3>
+      <p>Open the group project register and review authorised project status, timelines and delivery records.</p>
+      <button class="secondary-btn" type="button" data-open-view="projectsView">Open Projects &amp; Operations</button>
+    </div>
 
     <div class="foundation-note">
       <strong>Group structure:</strong>
@@ -3004,7 +3014,7 @@ let activePortalRole = null;
 
 const PORTAL_VIEW_ACCESS = {
   ceo: ["homeView","businessesView","subsidiaryDashboardView","structureView","projectsView","hrView","reportsView","auditView","moreView","ceoOfficeView","tradingView","settingsView"],
-  employee: ["businessesView","subsidiaryDashboardView","projectsView","hrView","reportsView","moreView","tradingView","settingsView"]
+  employee: ["homeView","businessesView","subsidiaryDashboardView","projectsView","hrView","reportsView","moreView","tradingView","settingsView"]
 };
 
 function applyPortalNavigation(portal) {
@@ -3030,7 +3040,7 @@ function showDashboard(user, profile) {
   const roleLabel = activePortalRole === "ceo" ? "Verified OGH CEO / Parent Owner" : "Verified OGH Employee";
   document.getElementById("welcomeUser").textContent = name + " · " + title + " · " + roleLabel + " · " + emailStatus;
   applyPortalNavigation(activePortalRole);
-  openDashboardView(activePortalRole === "employee" ? "businessesView" : "homeView");
+  openDashboardView("homeView");
 }
 
 function showAuthentication() {
