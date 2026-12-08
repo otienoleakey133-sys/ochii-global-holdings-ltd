@@ -1,0 +1,113 @@
+name: Deploy OGH Preview release
+
+on:
+  push:
+    branches:
+      - codex/ogh-preview-release-repair
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ogh-preview-pages
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the exact Preview release commit
+        uses: actions/checkout@v4
+
+      - name: Validate page, portal gates and required visual assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          import re
+
+          page = Path("index.html")
+          assert page.is_file() and page.stat().st_size > 100000, "Preview index.html missing or unexpectedly small"
+          html = page.read_text(encoding="utf-8")
+          class CheckHTML(HTMLParser):
+              pass
+          CheckHTML().feed(html)
+
+          required = [
+              "ceoOfficeView",
+              "CEO Command Centre",
+              'id="hrView"',
+              "#hrView .hr-tab.active",
+              "file_000000008fa88210a2e2bb579e36a595.png",
+              "ogh-preview-subsidiaries-q18.webp",
+          ]
+          for marker in required:
+              assert marker in html, f"Required Preview feature/asset reference missing: {marker}"
+
+          assets = [
+              "file_000000008fa88210a2e2bb579e36a595.png",
+              "file_00000000fca471fba5edec04a19f449c.png",
+              "ogh-preview-subsidiaries-q18.webp",
+          ]
+          for name in assets:
+              path = Path(name)
+              assert path.is_file() and path.stat().st_size > 1000, f"Required asset missing or empty: {name}"
+
+          assert "sb_secret_" not in html and "service_role" not in html.lower(), "Secret-like server credential found in browser HTML"
+          scripts = re.findall(r"<script(?![^>]*\bsrc=)[^>]*>(.*?)</script\s*>", html, re.I | re.S)
+          for index, script in enumerate(scripts):
+              if script.strip():
+                  Path(f"/tmp/ogh-preview-{index}.js").write_text(script, encoding="utf-8")
+          print("OGH Preview HTML, CEO/HR markers and assets passed.")
+          PY
+
+      - name: Check inline JavaScript syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          for file in /tmp/ogh-preview-*.js; do
+            [ -f "$file" ] || continue
+            node --check "$file"
+          done
+
+  deploy:
+    needs: validate
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - name: Check out the validated Preview commit
+        uses: actions/checkout@v4
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Assemble the Preview site
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf _site
+          mkdir -p _site
+          cp index.html _site/index.html
+          cp file_000000008fa88210a2e2bb579e36a595.png _site/
+          cp file_00000000fca471fba5edec04a19f449c.png _site/
+          cp ogh-preview-subsidiaries-q18.webp _site/
+          test -s _site/index.html
+          test -s _site/file_000000008fa88210a2e2bb579e36a595.png
+          test -s _site/ogh-preview-subsidiaries-q18.webp
+
+      - name: Upload the validated Preview artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy OGH Preview only
+        id: deployment
+        uses: actions/deploy-pages@v4

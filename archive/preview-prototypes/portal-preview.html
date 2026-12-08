@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111f">
+<title>Ochii Global Holdings Ltd. | Home & Secure Portals</title>
+<style>
+:root{--bg:#07111f;--panel:#102238;--panel2:#142c46;--gold:#d8b46a;--blue:#398ef5;--text:#f2f5fa;--muted:#a5b5c9;--line:rgba(255,255,255,.11)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,rgba(37,136,255,.18),transparent 40%),radial-gradient(ellipse at 90% 90%,rgba(216,180,106,.10),transparent 35%),var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;min-height:100vh}
+header{max-width:1180px;margin:auto;padding:26px 22px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{display:flex;gap:13px;align-items:center}.logo{width:48px;height:48px;border-radius:13px;background:linear-gradient(145deg,#e7c77f,#a77b32);color:#101827;display:grid;place-items:center;font-weight:900;font-size:19px}.brand strong{display:block;font-size:15px}.brand small{display:block;color:var(--gold);font-size:10px;letter-spacing:2px;margin-top:5px}
+.status{font-size:10px;letter-spacing:1.2px;color:#f4d58f;border:1px solid rgba(216,180,106,.35);padding:8px 11px;border-radius:20px}
+main{max-width:1180px;margin:auto;padding:54px 22px 70px}.eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:bold}
+h1{font-size:clamp(34px,6vw,58px);letter-spacing:-2px;line-height:1.04;max-width:760px;margin:15px 0}.intro{max-width:700px;color:var(--muted);font-size:15px;line-height:1.8;margin-bottom:36px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}.card{background:linear-gradient(145deg,rgba(20,44,70,.95),rgba(12,27,45,.97));border:1px solid var(--line);border-radius:18px;padding:25px;min-height:245px;display:flex;flex-direction:column}
+.icon{width:43px;height:43px;border-radius:12px;background:rgba(57,142,245,.13);display:grid;place-items:center;font-size:21px;margin-bottom:18px}
+.card h2{font-size:21px;margin:0 0 9px}.card p{color:var(--muted);font-size:13px;line-height:1.7;margin:0 0 17px}.card ul{padding-left:18px;color:#d3deeb;font-size:12px;line-height:1.9;margin:0 0 18px}
+.label{margin-top:auto;color:#9fb1c7;font-size:10px;letter-spacing:1.1px;text-transform:uppercase}
+.foot{border-top:1px solid var(--line);margin-top:38px;padding-top:20px;color:#8295ad;font-size:11px;line-height:1.8}
+@media(max-width:680px){header{padding:18px 16px}.status{font-size:9px}main{padding:38px 16px 50px}.grid{grid-template-columns:1fr}.card{min-height:unset}h1{letter-spacing:-1.2px}}
+.access-box{margin-top:24px;padding:20px;border:1px solid rgba(216,180,106,.3);border-radius:14px;background:rgba(216,180,106,.055)}.access-box h2{margin:0 0 10px;color:#f4d58f;font-size:17px}.access-box p{margin:0 0 10px;color:var(--muted);font-size:13px;line-height:1.75}.access-box ol,.access-box ul{margin:8px 0 0;padding-left:21px;color:#d3deeb;font-size:13px;line-height:1.9}.access-box .small{font-size:11px;color:#91a3b9}
+
+/* OGH DARK NAVY & GOLD THEME */
+:root{
+ --bg:#0b1422;--panel:#142235;--panel2:#192b40;
+ --navy:#0b1422;--ink:#edf3fa;--text:#f1f5fb;
+ --muted:#b5c2d2;--gold:#e0bd72;--blue:#5b9cf0;
+ --line:rgba(190,207,228,.18);--border:rgba(190,207,228,.18);
+ color-scheme:dark;
+}
+html{background:#0b1422;color-scheme:dark}
+body{background-color:#0b1422!important;color:#edf3fa}
+main{color:#edf3fa}
+h1,h2,h3,h4,h5,strong,label,legend,th{color:#f1f5fb}
+p,li,small,.intro,.small,.muted,.subtext{color:#b9c7d8}
+a{color:#8bbcff}
+header,.topbar,.main-navigation,.ogh-bottom-nav{
+ background:rgba(12,25,41,.97)!important;
+ border-color:rgba(190,207,228,.2)!important;
+}
+.panel,.card,.status,.notice,.auth-layout,.auth-panel,.brand-panel,
+.overview-card,.sub-card,.hr-record,.hr-assignment-card,
+.workspace-records section,.workspace-metric,.subsidiary-workspace,
+.subsidiary-tool-panel,.pnl-empty,.tool-panel-note{
+ background:linear-gradient(145deg,#192c42,#111f31)!important;
+ color:#edf3fa!important;
+ border-color:rgba(190,207,228,.2)!important;
+ box-shadow:0 8px 24px rgba(0,0,0,.18);
+}
+.notice{background:#302b20!important;color:#f2dfb5!important;border-color:rgba(224,189,114,.35)!important}
+.notice strong{color:#ffe2a1}
+input,select,textarea,.field input,.form input,.form textarea,
+.hr-form input,.hr-form select,.hr-search{
+ background:#0d1a2a!important;color:#f1f5fb!important;
+ border-color:rgba(190,207,228,.28)!important;
+}
+input::placeholder,textarea::placeholder{color:#91a2b7!important;opacity:1}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(91,156,240,.55);outline-offset:1px}
+button.tabs button,.tabs button,.secondary-btn,.hr-tab{
+ background:#24384f!important;color:#e6d4aa!important;
+ border:1px solid rgba(190,207,228,.2)!important;
+}
+.tabs button.active,.hr-tab.active{background:#294d75!important;color:#fff!important;border-color:#76adf2!important}
+.action,.primary-btn,.hr-submit{background:linear-gradient(100deg,#a77b32,#e0bd72)!important;color:#172235!important}
+.ogh-bottom-nav a{color:#c0cede!important}
+.ogh-bottom-nav a[aria-current=page],.nav-item.active{
+ background:rgba(224,189,114,.16)!important;color:#f4d48e!important;border-color:rgba(224,189,114,.38)!important;
+}
+.metric-value,.workspace-metric strong{color:#fff!important}
+.metric-label,.metric-status,.sub-status,.workspace-records p,
+.workspace-records li,.hr-record p,.hr-panel-heading p{color:#b9c7d8!important}
+.section-heading h2,.workspace-heading h4,.tool-panel-content h4{color:#f4d48e!important}
+.message,.msg{color:#d8e4f2}
+.status p{color:#c0cede!important}
+hr{border-color:rgba(190,207,228,.18)}
+
+
+/* Unified OGH five-item bottom navigation */
+.ogh-bottom-nav{
+ position:fixed!important;z-index:1000!important;left:0!important;right:0!important;bottom:0!important;
+ display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:4px!important;
+ padding:7px 7px calc(7px + env(safe-area-inset-bottom))!important;
+ background:rgba(8,19,33,.98)!important;border-top:1px solid rgba(224,189,114,.28)!important;
+ box-shadow:0 -5px 18px rgba(0,0,0,.24)!important;backdrop-filter:blur(14px)!important;
+}
+.ogh-bottom-nav a{
+ min-width:0!important;min-height:48px!important;display:flex!important;flex-direction:column!important;
+ align-items:center!important;justify-content:center!important;gap:3px!important;
+ padding:5px 1px!important;border:1px solid transparent!important;border-radius:9px!important;
+ color:#c7d1df!important;text-decoration:none!important;font-size:clamp(9px,2.5vw,11px)!important;
+ font-weight:700!important;line-height:1.1!important;white-space:nowrap!important;
+}
+.ogh-bottom-nav a .nav-icon{display:block!important;font-size:17px!important;line-height:1!important;color:#e0bd72!important}
+.ogh-bottom-nav a[aria-current=page]{background:rgba(224,189,114,.12)!important;border-color:rgba(224,189,114,.3)!important;color:#ffe3a3!important}
+body{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
+@media(max-width:360px){.ogh-bottom-nav{gap:2px!important;padding-left:4px!important;padding-right:4px!important}.ogh-bottom-nav a{font-size:9px!important}.ogh-bottom-nav a .nav-icon{font-size:15px!important}}
+
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">OG</div><div><strong>Ochii Global Holdings Ltd.</strong><small>DIGITAL PLATFORM</small></div></div><span class="status">DEVELOPMENT PREVIEW</span></header>
+<main>
+<div class="eyebrow">One group · Four account portals</div>
+<h1>One group. Four secure ways to connect.</h1>
+<p class="intro">OGH is being structured as a connected digital platform for the public, external stakeholders, employees and authorised leadership. Each environment has its own purpose and access boundaries.</p>
+<section class="grid" aria-label="OGH digital portals">
+<a class="card" href="portals/public.html" style="text-decoration:none;color:inherit"><div class="icon">◎</div><h2>Public Account</h2><p>Discover OGH, its subsidiaries, corporate profile, published announcements and approved performance updates.</p><ul><li>Approved company and subsidiary information</li><li>No registration, sign-in or approval required</li><li>Restricted records are not public</li></ul><div class="label">Open public website · No account</div></a>
+<a class="card" href="portals/stakeholder.html" style="text-decoration:none;color:inherit"><div class="icon">↗</div><h2>Stakeholder Account</h2><p>A private account environment for verified external stakeholders and eligible investors.</p><ul><li>Individual account and confirmed email</li><li>Identity and contact checks where required</li><li>OGH approval before private/investor access</li></ul><div class="label">Open stakeholder portal · Account required</div></a>
+<a class="card" href="portals/employee.html" style="text-decoration:none;color:inherit"><div class="icon">▣</div><h2>Employee Account · Self-Service</h2><p>A dedicated employee workspace connected to HR-issued invitations and verified employment records.</p><ul><li>HR-issued, time-limited invitation</li><li>Verified official work email and password setup</li><li>Linked employee record; no public signup</li></ul><div class="label">Open employee portal · HR invitation</div></a>
+<a class="card" href="executive.html" style="text-decoration:none;color:inherit"><div class="icon">◇</div><h2>CEO Account · Executive Command Centre</h2><p>The restricted management environment for owners and authorised executives.</p><ul><li>Confirmed sign-in email and matching profile</li><li>Active parent-level OGH owner appointment</li><li>Role-based permissions for restricted functions</li></ul><div class="label">Open CEO account · Designated owner only</div></a>
+</section>
+<section class="access-box"><h2>Four account access rules</h2><ol><li><strong>Public Account:</strong> open access with no registration; visitors see approved public information only.</li><li><strong>Stakeholder Account:</strong> individual registration, confirmed email and OGH review; private or investment-related access requires separate approval and eligibility checks.</li><li><strong>Employee Account:</strong> invitation from authorised HR, verified official work email, password setup and an active linked employee record; access is limited to permitted employee information.</li><li><strong>CEO Account:</strong> confirmed sign-in email matching the OGH profile and an active parent-level owner membership with no subsidiary assignment. Ordinary registration cannot grant CEO access.</li></ol><p class="small">The four accounts use separate access rules. Registration is not approval, and signing in is not proof of authorisation. Investment transactions and payment collection are not enabled.</p></section><div class="foot"><strong>Security principle:</strong> Signing in does not automatically grant access. Only verified, approved and appropriately authorised users may enter restricted areas. This is a development preview. Investor registration, HR invitations and executive sign-in are available through their respective secure flows.</div>
+</main>
+<nav class="ogh-bottom-nav" aria-label="OGH navigation">
+<a href="portal-preview.html" data-nav="home" aria-current="page"><span class="nav-icon">⌂</span><span>Home</span></a>
+<a href="portals/public.html" data-nav="public"><span class="nav-icon">◎</span><span>Public</span></a>
+<a href="portals/stakeholder.html" data-nav="stakeholder"><span class="nav-icon">◇</span><span>Stakeholder</span></a>
+<a href="portals/employee.html" data-nav="employee"><span class="nav-icon">▣</span><span>Employee</span></a>
+<a href="executive.html" data-nav="ceo"><span class="nav-icon">♛</span><span>CEO</span></a>
+</nav>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071b33"><title>Employee Portal | Ochii Global Holdings Ltd.</title>
+<style>
+:root{--navy:#071b33;--gold:#d6ad58;--blue:#1769bd;--ink:#14243a;--muted:#68788d;--line:#e4eaf1}*{box-sizing:border-box}body{margin:0;background:#f2f5f9;color:var(--ink);font-family:Arial,Helvetica,sans-serif;padding-bottom:82px}header{background:var(--navy);color:#fff;padding:17px max(16px,calc((100% - 980px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:800}.brand small{display:block;color:#e1bd70;font-size:10px;letter-spacing:2px;margin-top:5px}.back{color:#c8dcf4;text-decoration:none;font-size:12px}main{max-width:980px;margin:auto;padding:34px 17px}.eyebrow{font-size:10px;letter-spacing:2px;color:#a27a2f;font-weight:bold;text-transform:uppercase}h1{font-size:clamp(30px,5vw,45px);margin:12px 0;color:#102744}.intro{color:var(--muted);line-height:1.7;font-size:14px;max-width:720px}.notice{padding:13px 15px;border:1px solid #efdfbb;background:#fff8e8;border-radius:13px;color:#70531b;font-size:12px;line-height:1.7;margin:20px 0}.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:21px;box-shadow:0 8px 24px rgba(18,42,72,.06);margin-top:16px}.form{display:grid;gap:12px;margin-top:17px}.form label{font-size:12px;font-weight:700;color:#344b65}.form input{display:block;width:100%;margin-top:6px;padding:13px;border:1px solid #d9e1eb;border-radius:10px;font:inherit;font-size:14px;color:#14243a;background:#fff}.action{border:0;border-radius:10px;padding:13px 16px;font-weight:700;cursor:pointer;background:#1769bd;color:white;width:100%}.msg{font-size:13px;line-height:1.65;color:#42566e;white-space:pre-wrap}.status{padding:14px;background:#f5f8fc;border:1px solid #e1e9f2;border-radius:12px;margin-top:14px}.status h2{margin:0 0 10px;font-size:18px}.status p{font-size:13px;line-height:1.7;color:#52657c}.small{font-size:11px;color:#78889a;line-height:1.7}.ogh-bottom-nav{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border-top:1px solid #dfe6ee;padding:7px 8px calc(7px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px #10274418}.ogh-bottom-nav a{text-align:center;text-decoration:none;color:#65768b;font-size:10px;font-weight:700;padding:9px 2px}.ogh-bottom-nav a[aria-current=page]{color:#1769bd;background:#edf4fb;border-radius:10px}.hidden{display:none!important}@media(max-width:600px){header{padding:15px 16px}main{padding:27px 14px}.panel{padding:17px}}
+
+/* OGH DARK NAVY & GOLD THEME */
+:root{
+ --bg:#0b1422;--panel:#142235;--panel2:#192b40;
+ --navy:#0b1422;--ink:#edf3fa;--text:#f1f5fb;
+ --muted:#b5c2d2;--gold:#e0bd72;--blue:#5b9cf0;
+ --line:rgba(190,207,228,.18);--border:rgba(190,207,228,.18);
+ color-scheme:dark;
+}
+html{background:#0b1422;color-scheme:dark}
+body{background-color:#0b1422!important;color:#edf3fa}
+main{color:#edf3fa}
+h1,h2,h3,h4,h5,strong,label,legend,th{color:#f1f5fb}
+p,li,small,.intro,.small,.muted,.subtext{color:#b9c7d8}
+a{color:#8bbcff}
+header,.topbar,.main-navigation,.ogh-bottom-nav{
+ background:rgba(12,25,41,.97)!important;
+ border-color:rgba(190,207,228,.2)!important;
+}
+.panel,.card,.status,.notice,.auth-layout,.auth-panel,.brand-panel,
+.overview-card,.sub-card,.hr-record,.hr-assignment-card,
+.workspace-records section,.workspace-metric,.subsidiary-workspace,
+.subsidiary-tool-panel,.pnl-empty,.tool-panel-note{
+ background:linear-gradient(145deg,#192c42,#111f31)!important;
+ color:#edf3fa!important;
+ border-color:rgba(190,207,228,.2)!important;
+ box-shadow:0 8px 24px rgba(0,0,0,.18);
+}
+.notice{background:#302b20!important;color:#f2dfb5!important;border-color:rgba(224,189,114,.35)!important}
+.notice strong{color:#ffe2a1}
+input,select,textarea,.field input,.form input,.form textarea,
+.hr-form input,.hr-form select,.hr-search{
+ background:#0d1a2a!important;color:#f1f5fb!important;
+ border-color:rgba(190,207,228,.28)!important;
+}
+input::placeholder,textarea::placeholder{color:#91a2b7!important;opacity:1}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(91,156,240,.55);outline-offset:1px}
+button.tabs button,.tabs button,.secondary-btn,.hr-tab{
+ background:#24384f!important;color:#dce7f4!important;
+ border:1px solid rgba(190,207,228,.2)!important;
+}
+.tabs button.active,.hr-tab.active{background:#594626!important;color:#ffe4a5!important;border-color:#d8b46a!important}
+.action,.primary-btn,.hr-submit{background:linear-gradient(100deg,#a77b32,#e0bd72)!important;color:#172235!important}
+.ogh-bottom-nav a{color:#c0cede!important}
+.ogh-bottom-nav a[aria-current=page],.nav-item.active{
+ background:rgba(224,189,114,.16)!important;color:#f4d48e!important;border-color:rgba(224,189,114,.38)!important;
+}
+.metric-value,.workspace-metric strong{color:#fff!important}
+.metric-label,.metric-status,.sub-status,.workspace-records p,
+.workspace-records li,.hr-record p,.hr-panel-heading p{color:#b9c7d8!important}
+.section-heading h2,.workspace-heading h4,.tool-panel-content h4{color:#f4d48e!important}
+.message,.msg{color:#d8e4f2}
+.status p{color:#c0cede!important}
+hr{border-color:rgba(190,207,228,.18)}
+
+
+/* Unified OGH five-item bottom navigation */
+.ogh-bottom-nav{
+ position:fixed!important;z-index:1000!important;left:0!important;right:0!important;bottom:0!important;
+ display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:4px!important;
+ padding:7px 7px calc(7px + env(safe-area-inset-bottom))!important;
+ background:rgba(8,19,33,.98)!important;border-top:1px solid rgba(224,189,114,.28)!important;
+ box-shadow:0 -5px 18px rgba(0,0,0,.24)!important;backdrop-filter:blur(14px)!important;
+}
+.ogh-bottom-nav a{
+ min-width:0!important;min-height:48px!important;display:flex!important;flex-direction:column!important;
+ align-items:center!important;justify-content:center!important;gap:3px!important;
+ padding:5px 1px!important;border:1px solid transparent!important;border-radius:9px!important;
+ color:#c7d1df!important;text-decoration:none!important;font-size:clamp(9px,2.5vw,11px)!important;
+ font-weight:700!important;line-height:1.1!important;white-space:nowrap!important;
+}
+.ogh-bottom-nav a .nav-icon{display:block!important;font-size:17px!important;line-height:1!important;color:#e0bd72!important}
+.ogh-bottom-nav a[aria-current=page]{background:rgba(224,189,114,.12)!important;border-color:rgba(224,189,114,.3)!important;color:#ffe3a3!important}
+body{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
+@media(max-width:360px){.ogh-bottom-nav{gap:2px!important;padding-left:4px!important;padding-right:4px!important}.ogh-bottom-nav a{font-size:9px!important}.ogh-bottom-nav a .nav-icon{font-size:15px!important}}
+
+
+/* OGH GROUP-WIDE DARK NAVY, MUTED GOLD AND HIGH-LEGIBILITY TEXT */
+:root{
+ --navy:#0b1524;--gold:#d8b66f;--blue:#668fb9;
+ --ink:#edf2f8;--muted:#b4c0ce;--line:rgba(205,216,228,.17);
+ color-scheme:dark;
+}
+html,body{background:#0b1524!important;color:#edf2f8!important}
+body{
+ background:
+  radial-gradient(ellipse at 12% 0%,rgba(75,111,151,.16),transparent 42%),
+  radial-gradient(ellipse at 90% 100%,rgba(216,182,111,.07),transparent 36%),
+  #0b1524!important;
+}
+header{background:rgba(9,21,36,.97)!important;color:#f1f4f8!important;border-bottom:1px solid rgba(205,216,228,.16)!important}
+.brand small,.eyebrow{color:#d8b66f!important}
+.back,a{color:#a9c4e1}
+h1,h2,h3,h4,strong,label{color:#f1f4f8}
+.intro,p,li,.small{color:#b7c3d1}
+.panel,.status{
+ background:linear-gradient(145deg,#192c42,#111f31)!important;
+ color:#edf2f8!important;border:1px solid rgba(205,216,228,.18)!important;
+ box-shadow:0 9px 26px rgba(0,0,0,.2)!important;
+}
+.notice{
+ background:rgba(216,182,111,.09)!important;
+ color:#e8d6ad!important;border:1px solid rgba(216,182,111,.32)!important;
+}
+.notice strong{color:#f1d99f!important}
+.tabs button{
+ background:#24384f!important;color:#d6dfeb!important;
+ border:1px solid rgba(205,216,228,.2)!important;
+}
+.tabs button.active{
+ background:rgba(216,182,111,.16)!important;color:#f2d99f!important;
+ border-color:rgba(216,182,111,.48)!important;
+}
+.form label{color:#dce5ef!important}
+.form input,.form textarea,.form select,
+input,textarea,select{
+ background:#0b1a2b!important;color:#f1f4f8!important;
+ border:1px solid rgba(205,216,228,.24)!important;
+}
+input::placeholder,textarea::placeholder{color:#91a1b4!important}
+.form input:focus,.form textarea:focus,.form select:focus{
+ outline:2px solid rgba(216,182,111,.3)!important;border-color:#b99555!important;
+}
+.action{
+ background:linear-gradient(110deg,#98743d,#d8b66f)!important;
+ color:#172235!important;border:1px solid rgba(216,182,111,.42)!important;
+ box-shadow:0 7px 19px rgba(216,182,111,.12)!important;
+}
+button.small{color:#d8b66f!important}
+.msg{color:#dce6f1!important}
+.status{color:#dce6f1!important}
+.status p{color:#b7c3d1!important}
+.foot{color:#92a2b5!important;border-color:rgba(205,216,228,.16)!important}
+hr{border-color:rgba(205,216,228,.16)!important}
+
+.access-box{margin:18px 0;padding:18px;border:1px solid rgba(216,182,111,.32);border-radius:14px;background:rgba(216,182,111,.07)}.access-box h2{margin:0 0 10px;color:#f2d99f;font-size:16px}.access-box ol{padding-left:20px;color:#d8e3ef;font-size:12px;line-height:1.85}.access-box p{color:#b7c3d1}</style></head><body>
+<header><div class="brand">Ochii Global Holdings Ltd.<small>EMPLOYEE SELF-SERVICE</small></div><a class="back" href="../portal-preview.html">← All portals</a></header>
+<main><div class="eyebrow">Private employee access</div><h1>Employee Account</h1><p class="intro">A secure workspace for current OGH and subsidiary employees. Your account must be issued by authorised HR and linked to your verified employee record.</p>
+<div class="notice"><strong>Invitation only:</strong> There is no public employee registration. If you have not received an invitation, contact your HR department. Employee accounts do not create OGH memberships or executive access.</div>
+<section class="access-box"><h2>Four employee account requirements</h2><ol><li>An invitation must be issued by an authorised OGH HR officer or owner.</li><li>Your official work email must match the email recorded on your active HR employee record.</li><li>Accept the invitation and complete secure password setup before signing in.</li><li>Your login must be linked to one active employee record; access is limited to permitted self-service information and does not grant executive or group-wide membership.</li></ol><p class="small">If any requirement is not met, contact authorised OGH HR. Do not create a second employee account.</p></section><section class="panel"><form id="loginForm" class="form">
+<label>Official work email<input id="email" type="email" autocomplete="username" required></label>
+<label>Password<input id="password" type="password" autocomplete="current-password" required></label>
+<button class="action" type="submit">Sign in to employee portal</button>
+<button id="reset" type="button" class="small" style="background:none;border:0;text-decoration:underline">Forgot password?</button>
+</form><div id="message" class="msg" aria-live="polite"></div><div id="employeeRecord" class="status hidden"></div>
+<p class="small">After sign-in, the portal checks your linked HR record. It will display only your own permitted employment details. Private identity, home address, payroll and emergency-contact records remain separately protected.</p>
+<section class="status"><h2>Restricted HR invitation console</h2><p>Authorised OGH owners and HR officers can issue a secure invitation to an active employee record. The server verifies your role, the employee number and the official work email before sending anything.</p>
+<form id="inviteForm" class="form"><label>Employee number<input id="employeeNumber" required maxlength="40" autocomplete="off"></label><button class="action" type="submit">Send HR invitation</button></form><div id="inviteMessage" class="msg" aria-live="polite"></div></section></section>
+</main>
+<nav class="ogh-bottom-nav" aria-label="OGH navigation">
+<a href="../portal-preview.html" data-nav="home"><span class="nav-icon">⌂</span><span>Home</span></a>
+<a href="public.html" data-nav="public"><span class="nav-icon">◎</span><span>Public</span></a>
+<a href="stakeholder.html" data-nav="stakeholder"><span class="nav-icon">◇</span><span>Stakeholder</span></a>
+<a href="employee.html" data-nav="employee" aria-current="page"><span class="nav-icon">▣</span><span>Employee</span></a>
+<a href="../executive.html" data-nav="ceo"><span class="nav-icon">♛</span><span>CEO</span></a>
+</nav>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script>
+const db=window.supabase.createClient("https://zkccbcyoomkyzktjpkfv.supabase.co","sb_publishable_aoQ5TUEOZC81WAX6OHuU9w_Zh2QsOwF");
+const $=id=>document.getElementById(id);function say(t){$("message").textContent=t}
+async function loadEmployee(user){
+ const box=$("employeeRecord");box.classList.remove("hidden");box.textContent="Verifying your employee record…";
+ const {data,error}=await db.from("hr_employees").select("employee_number_display,legal_full_name,preferred_name,job_title,employment_status,start_date,subsidiary_id,department_id").eq("linked_user_id",user.id).maybeSingle();
+ if(error){box.textContent="Your sign-in succeeded, but your HR record could not be verified: "+error.message;return}
+ if(!data){box.textContent="No linked employee record was found for this account. Please contact authorised OGH HR. No executive or general company access has been granted.";return}
+ if(data.employment_status!=="active"){box.textContent="Your employee record is not currently active. Please contact HR.";return}
+ box.innerHTML="<h2>Welcome, "+escapeText(data.preferred_name||data.legal_full_name)+"</h2><p><strong>Employee number:</strong> "+escapeText(data.employee_number_display||"On file")+"<br><strong>Position:</strong> "+escapeText(data.job_title)+"<br><strong>Status:</strong> Active<br><strong>Start date:</strong> "+escapeText(data.start_date||"On file")+"</p><button id='logout' class='action' type='button'>Sign out</button>";
+ $("logout").onclick=async()=>{await db.auth.signOut();box.classList.add("hidden");say("You have signed out.")};
+}
+function escapeText(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("loginForm").addEventListener("submit",async e=>{e.preventDefault();say("Signing in…");const {data,error}=await db.auth.signInWithPassword({email:$("email").value.trim().toLowerCase(),password:$("password").value});if(error){say(error.message);return}say("Sign-in successful.");await loadEmployee(data.user)});
+$("inviteForm").addEventListener("submit",async e=>{e.preventDefault();$("inviteMessage").textContent="Checking HR authority and employee record…";const {data:{session}}=await db.auth.getSession();if(!session){$("inviteMessage").textContent="Sign in with an authorised OGH owner or HR account first.";return}try{const response=await fetch("https://zkccbcyoomkyzktjpkfv.supabase.co/functions/v1/ogh-invite-employee",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+session.access_token,"apikey":"sb_publishable_aoQ5TUEOZC81WAX6OHuU9w_Zh2QsOwF"},body:JSON.stringify({employee_number:$("employeeNumber").value.trim()})});const result=await response.json();$("inviteMessage").textContent=result.message||result.error||"The invitation request could not be completed."}catch(err){$("inviteMessage").textContent="Invitation request failed. Please try again or contact the OGH administrator."}});
+$("reset").onclick=async()=>{const email=$("email").value.trim();if(!email){say("Enter your official work email first.");return}const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.href.split("#")[0]});say(error?error.message:"Password reset instructions sent if the account exists.")};
+db.auth.getSession().then(({data})=>{if(data.session)loadEmployee(data.session.user)});
+</script></body></html>

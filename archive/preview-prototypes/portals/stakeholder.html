@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071b33"><title>Stakeholder Portal | Ochii Global Holdings Ltd.</title>
+<style>
+:root{--navy:#071b33;--gold:#d6ad58;--blue:#1769bd;--ink:#14243a;--muted:#68788d;--line:#e4eaf1}*{box-sizing:border-box}body{margin:0;background:#f2f5f9;color:var(--ink);font-family:Arial,Helvetica,sans-serif;padding-bottom:82px}header{background:var(--navy);color:#fff;padding:17px max(16px,calc((100% - 980px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:800}.brand small{display:block;color:#e1bd70;font-size:10px;letter-spacing:2px;margin-top:5px}.back{color:#c8dcf4;text-decoration:none;font-size:12px}main{max-width:980px;margin:auto;padding:34px 17px}.eyebrow{font-size:10px;letter-spacing:2px;color:#a27a2f;font-weight:bold;text-transform:uppercase}h1{font-size:clamp(30px,5vw,45px);margin:12px 0;color:#102744}.intro{color:var(--muted);line-height:1.7;font-size:14px;max-width:720px}.notice{padding:13px 15px;border:1px solid #efdfbb;background:#fff8e8;border-radius:13px;color:#70531b;font-size:12px;line-height:1.7;margin:20px 0}.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:21px;box-shadow:0 8px 24px rgba(18,42,72,.06);margin-top:16px}.tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs button,.action{border:0;border-radius:10px;padding:12px 16px;font-weight:700;cursor:pointer}.tabs button{background:#edf2f8;color:#29415d}.tabs button.active,.action{background:#1769bd;color:white}.form{display:grid;gap:12px;margin-top:17px}.form label{font-size:12px;font-weight:700;color:#344b65}.form input,.form textarea{display:block;width:100%;margin-top:6px;padding:13px;border:1px solid #d9e1eb;border-radius:10px;font:inherit;font-size:14px;color:#14243a;background:#fff}.form textarea{min-height:84px;resize:vertical}.action{width:100%;margin-top:5px}.msg{font-size:13px;line-height:1.65;color:#42566e;white-space:pre-wrap}.status{padding:14px;background:#f5f8fc;border:1px solid #e1e9f2;border-radius:12px;margin-top:14px}.small{font-size:11px;color:#78889a;line-height:1.7}.hidden{display:none!important}.ogh-bottom-nav{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border-top:1px solid #dfe6ee;padding:7px 8px calc(7px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px #10274418}.ogh-bottom-nav a{text-align:center;text-decoration:none;color:#65768b;font-size:10px;font-weight:700;padding:9px 2px}.ogh-bottom-nav a[aria-current=page]{color:#1769bd;background:#edf4fb;border-radius:10px}@media(max-width:600px){header{padding:15px 16px}main{padding:27px 14px}.panel{padding:17px}}
+
+/* OGH DARK NAVY & GOLD THEME */
+:root{
+ --bg:#0b1422;--panel:#142235;--panel2:#192b40;
+ --navy:#0b1422;--ink:#edf3fa;--text:#f1f5fb;
+ --muted:#b5c2d2;--gold:#e0bd72;--blue:#5b9cf0;
+ --line:rgba(190,207,228,.18);--border:rgba(190,207,228,.18);
+ color-scheme:dark;
+}
+html{background:#0b1422;color-scheme:dark}
+body{background-color:#0b1422!important;color:#edf3fa}
+main{color:#edf3fa}
+h1,h2,h3,h4,h5,strong,label,legend,th{color:#f1f5fb}
+p,li,small,.intro,.small,.muted,.subtext{color:#b9c7d8}
+a{color:#8bbcff}
+header,.topbar,.main-navigation,.ogh-bottom-nav{
+ background:rgba(12,25,41,.97)!important;
+ border-color:rgba(190,207,228,.2)!important;
+}
+.panel,.card,.status,.notice,.auth-layout,.auth-panel,.brand-panel,
+.overview-card,.sub-card,.hr-record,.hr-assignment-card,
+.workspace-records section,.workspace-metric,.subsidiary-workspace,
+.subsidiary-tool-panel,.pnl-empty,.tool-panel-note{
+ background:linear-gradient(145deg,#192c42,#111f31)!important;
+ color:#edf3fa!important;
+ border-color:rgba(190,207,228,.2)!important;
+ box-shadow:0 8px 24px rgba(0,0,0,.18);
+}
+.notice{background:#302b20!important;color:#f2dfb5!important;border-color:rgba(224,189,114,.35)!important}
+.notice strong{color:#ffe2a1}
+input,select,textarea,.field input,.form input,.form textarea,
+.hr-form input,.hr-form select,.hr-search{
+ background:#0d1a2a!important;color:#f1f5fb!important;
+ border-color:rgba(190,207,228,.28)!important;
+}
+input::placeholder,textarea::placeholder{color:#91a2b7!important;opacity:1}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(91,156,240,.55);outline-offset:1px}
+button.tabs button,.tabs button,.secondary-btn,.hr-tab{
+ background:#24384f!important;color:#dce7f4!important;
+ border:1px solid rgba(190,207,228,.2)!important;
+}
+.tabs button.active,.hr-tab.active{background:#594626!important;color:#ffe4a5!important;border-color:#d8b46a!important}
+.action,.primary-btn,.hr-submit{background:linear-gradient(100deg,#a77b32,#e0bd72)!important;color:#172235!important}
+.ogh-bottom-nav a{color:#c0cede!important}
+.ogh-bottom-nav a[aria-current=page],.nav-item.active{
+ background:rgba(224,189,114,.16)!important;color:#f4d48e!important;border-color:rgba(224,189,114,.38)!important;
+}
+.metric-value,.workspace-metric strong{color:#fff!important}
+.metric-label,.metric-status,.sub-status,.workspace-records p,
+.workspace-records li,.hr-record p,.hr-panel-heading p{color:#b9c7d8!important}
+.section-heading h2,.workspace-heading h4,.tool-panel-content h4{color:#f4d48e!important}
+.message,.msg{color:#d8e4f2}
+.status p{color:#c0cede!important}
+hr{border-color:rgba(190,207,228,.18)}
+
+
+/* Unified OGH five-item bottom navigation */
+.ogh-bottom-nav{
+ position:fixed!important;z-index:1000!important;left:0!important;right:0!important;bottom:0!important;
+ display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:4px!important;
+ padding:7px 7px calc(7px + env(safe-area-inset-bottom))!important;
+ background:rgba(8,19,33,.98)!important;border-top:1px solid rgba(224,189,114,.28)!important;
+ box-shadow:0 -5px 18px rgba(0,0,0,.24)!important;backdrop-filter:blur(14px)!important;
+}
+.ogh-bottom-nav a{
+ min-width:0!important;min-height:48px!important;display:flex!important;flex-direction:column!important;
+ align-items:center!important;justify-content:center!important;gap:3px!important;
+ padding:5px 1px!important;border:1px solid transparent!important;border-radius:9px!important;
+ color:#c7d1df!important;text-decoration:none!important;font-size:clamp(9px,2.5vw,11px)!important;
+ font-weight:700!important;line-height:1.1!important;white-space:nowrap!important;
+}
+.ogh-bottom-nav a .nav-icon{display:block!important;font-size:17px!important;line-height:1!important;color:#e0bd72!important}
+.ogh-bottom-nav a[aria-current=page]{background:rgba(224,189,114,.12)!important;border-color:rgba(224,189,114,.3)!important;color:#ffe3a3!important}
+body{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
+@media(max-width:360px){.ogh-bottom-nav{gap:2px!important;padding-left:4px!important;padding-right:4px!important}.ogh-bottom-nav a{font-size:9px!important}.ogh-bottom-nav a .nav-icon{font-size:15px!important}}
+
+
+/* OGH GROUP-WIDE DARK NAVY, MUTED GOLD AND HIGH-LEGIBILITY TEXT */
+:root{
+ --navy:#0b1524;--gold:#d8b66f;--blue:#668fb9;
+ --ink:#edf2f8;--muted:#b4c0ce;--line:rgba(205,216,228,.17);
+ color-scheme:dark;
+}
+html,body{background:#0b1524!important;color:#edf2f8!important}
+body{
+ background:
+  radial-gradient(ellipse at 12% 0%,rgba(75,111,151,.16),transparent 42%),
+  radial-gradient(ellipse at 90% 100%,rgba(216,182,111,.07),transparent 36%),
+  #0b1524!important;
+}
+header{background:rgba(9,21,36,.97)!important;color:#f1f4f8!important;border-bottom:1px solid rgba(205,216,228,.16)!important}
+.brand small,.eyebrow{color:#d8b66f!important}
+.back,a{color:#a9c4e1}
+h1,h2,h3,h4,strong,label{color:#f1f4f8}
+.intro,p,li,.small{color:#b7c3d1}
+.panel,.status{
+ background:linear-gradient(145deg,#192c42,#111f31)!important;
+ color:#edf2f8!important;border:1px solid rgba(205,216,228,.18)!important;
+ box-shadow:0 9px 26px rgba(0,0,0,.2)!important;
+}
+.notice{
+ background:rgba(216,182,111,.09)!important;
+ color:#e8d6ad!important;border:1px solid rgba(216,182,111,.32)!important;
+}
+.notice strong{color:#f1d99f!important}
+.tabs button{
+ background:#24384f!important;color:#d6dfeb!important;
+ border:1px solid rgba(205,216,228,.2)!important;
+}
+.tabs button.active{
+ background:rgba(216,182,111,.16)!important;color:#f2d99f!important;
+ border-color:rgba(216,182,111,.48)!important;
+}
+.form label{color:#dce5ef!important}
+.form input,.form textarea,.form select,
+input,textarea,select{
+ background:#0b1a2b!important;color:#f1f4f8!important;
+ border:1px solid rgba(205,216,228,.24)!important;
+}
+input::placeholder,textarea::placeholder{color:#91a1b4!important}
+.form input:focus,.form textarea:focus,.form select:focus{
+ outline:2px solid rgba(216,182,111,.3)!important;border-color:#b99555!important;
+}
+.action{
+ background:linear-gradient(110deg,#98743d,#d8b66f)!important;
+ color:#172235!important;border:1px solid rgba(216,182,111,.42)!important;
+ box-shadow:0 7px 19px rgba(216,182,111,.12)!important;
+}
+button.small{color:#d8b66f!important}
+.msg{color:#dce6f1!important}
+.status{color:#dce6f1!important}
+.status p{color:#b7c3d1!important}
+.foot{color:#92a2b5!important;border-color:rgba(205,216,228,.16)!important}
+hr{border-color:rgba(205,216,228,.16)!important}
+
+.access-box{margin:18px 0;padding:18px;border:1px solid rgba(216,182,111,.32);border-radius:14px;background:rgba(216,182,111,.07)}.access-box h2{margin:0 0 10px;color:#f2d99f;font-size:16px}.access-box ol{padding-left:20px;color:#d8e3ef;font-size:12px;line-height:1.85}.access-box p{color:#b7c3d1}</style></head><body>
+<header><div class="brand">Ochii Global Holdings Ltd.<small>STAKEHOLDER PORTAL</small></div><a class="back" href="../portal-preview.html">← All portals</a></header>
+<main><div class="eyebrow">External stakeholder access</div><h1>Stakeholder Account</h1><p class="intro">Create an individual stakeholder account to register your interest in OGH opportunities and follow the review of your application. Investor interest is one stakeholder pathway; registration does not make you an investor or guarantee access to an offering.</p>
+<div class="notice"><strong>Important:</strong> This portal does not accept deposits, sell shares or process investments. Any opportunity will require separate OGH approval, eligibility checks, risk disclosures and formal transaction documents.</div>
+<section class="access-box"><h2>Four stakeholder account requirements</h2><ol><li>Register an individual account using your own valid email address.</li><li>Confirm your email and use a secure password to sign in.</li><li>Provide accurate contact details and any identity information OGH requests during verification.</li><li>Wait for OGH review and approval before using restricted stakeholder or investor features; registration alone grants no investment entitlement.</li></ol><p class="small">You can check the status of your own application here. Other applicants' records are not available to your account.</p></section><section class="panel"><div class="tabs"><button id="showRegister" class="active" type="button">Create account</button><button id="showLogin" type="button">Sign in</button></div>
+<form id="registerForm" class="form">
+<label>Full name<input id="fullName" autocomplete="name" required maxlength="120"></label>
+<label>Email address<input id="email" type="email" autocomplete="email" required maxlength="254"></label>
+<label>Phone number (optional)<input id="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+<label>What are you interested in?<textarea id="interest" maxlength="1000" placeholder="Briefly describe the type of OGH opportunity you would like to learn about."></textarea></label>
+<label>Password<input id="password" type="password" autocomplete="new-password" minlength="8" required></label>
+<button class="action" type="submit">Create stakeholder account</button>
+</form>
+<form id="loginForm" class="form hidden">
+<label>Email address<input id="loginEmail" type="email" autocomplete="email" required></label>
+<label>Password<input id="loginPassword" type="password" autocomplete="current-password" required></label>
+<button class="action" type="submit">Sign in securely</button>
+<button id="resetPassword" type="button" class="small" style="background:none;border:0;text-decoration:underline">Forgot password?</button>
+</form>
+<div id="message" class="msg" aria-live="polite"></div><div id="accountStatus" class="status hidden"></div>
+<p class="small">Your application is private to your account and authorised OGH reviewers. Investor accounts do not create employee or executive memberships.</p>
+</section></main>
+<nav class="ogh-bottom-nav" aria-label="OGH navigation">
+<a href="../portal-preview.html" data-nav="home"><span class="nav-icon">⌂</span><span>Home</span></a>
+<a href="public.html" data-nav="public"><span class="nav-icon">◎</span><span>Public</span></a>
+<a href="stakeholder.html" data-nav="stakeholder" aria-current="page"><span class="nav-icon">◇</span><span>Stakeholder</span></a>
+<a href="employee.html" data-nav="employee"><span class="nav-icon">▣</span><span>Employee</span></a>
+<a href="../executive.html" data-nav="ceo"><span class="nav-icon">♛</span><span>CEO</span></a>
+</nav>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script>
+const OGH_URL="https://zkccbcyoomkyzktjpkfv.supabase.co";
+const OGH_KEY="sb_publishable_aoQ5TUEOZC81WAX6OHuU9w_Zh2QsOwF";
+const COMPANY_ID="6b643edf-ec87-49ef-aa30-07b698df8b95";
+const db=window.supabase.createClient(OGH_URL,OGH_KEY);
+const $=id=>document.getElementById(id);
+function message(t){$("message").textContent=t}
+function escapeHtml(value){
+ return String(value??"").replace(/[&<>"']/g,char=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[char]));
+}
+function tab(which){$("registerForm").classList.toggle("hidden",which!=="register");$("loginForm").classList.toggle("hidden",which!=="login");$("showRegister").classList.toggle("active",which==="register");$("showLogin").classList.toggle("active",which==="login");$("accountStatus").classList.add("hidden");message("")}
+$("showRegister").onclick=()=>tab("register");$("showLogin").onclick=()=>tab("login");
+async function showApplication(user){
+ const box=$("accountStatus");box.classList.remove("hidden");box.textContent="Checking your investor application…";
+ const {data:row,error}=await db.from("investor_applications").select("full_name,applicant_email,status,created_at").eq("user_id",user.id).maybeSingle();
+ if(error){box.textContent="Your account is signed in, but the application status could not be loaded: "+error.message;return}
+ if(!row && user.user_metadata?.ogh_portal==="investor" && user.user_metadata?.full_name){
+  const meta=user.user_metadata;
+  const {error:insertError}=await db.from("investor_applications").insert({
+    company_id:COMPANY_ID,user_id:user.id,full_name:String(meta.full_name).slice(0,120),
+    applicant_email:String(user.email||"").toLowerCase(),phone:meta.phone||null,
+    investment_interest:meta.investment_interest||null,status:"pending"
+  });
+  if(insertError){box.textContent="Your account is signed in, but your application could not be submitted: "+insertError.message;return}
+  return showApplication(user);
+ }
+ if(!row){box.textContent="You are signed in, but no investor application is linked to this account. Sign out and create an investor account, or contact OGH support.";return}
+ const labels={pending:"Pending OGH review",under_review:"Under review by OGH",approved:"Approved for the access stated by OGH",declined:"Application not approved"};
+ box.innerHTML="<strong>"+(labels[row.status]||"Application status unavailable")+"</strong><br>"+escapeHtml(row.full_name)+" · "+escapeHtml(row.applicant_email)+"<br><span class='small'>Registration date: "+new Date(row.created_at).toLocaleDateString()+"</span><br><button id='logout' class='action' type='button'>Sign out</button>";
+ $("logout").onclick=async()=>{await db.auth.signOut();box.classList.add("hidden");message("You have signed out.")};
+}
+$("registerForm").addEventListener("submit",async e=>{
+ e.preventDefault();message("Creating your account…");
+ const full_name=$("fullName").value.trim(), email=$("email").value.trim().toLowerCase(), phone=$("phone").value.trim(), investment_interest=$("interest").value.trim(), password=$("password").value;
+ const {data,error}=await db.auth.signUp({email,password,options:{data:{full_name,phone,investment_interest,ogh_portal:"investor"},emailRedirectTo:location.href.split("#")[0]}});
+ if(error){message(error.message);return}
+ if(data.session&&data.user){const {error:appError}=await db.from("investor_applications").insert({company_id:COMPANY_ID,user_id:data.user.id,full_name,applicant_email:email,phone:phone||null,investment_interest:investment_interest||null,status:"pending"});if(appError){message("Account created, but the application could not be saved: "+appError.message);return}message("Account created successfully.");await showApplication(data.user)}
+ else message("Account created. Check your email and confirm your address. Then return here and sign in to complete your investor application.");
+});
+$("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();message("Signing in…");
+ const {data,error}=await db.auth.signInWithPassword({email:$("loginEmail").value.trim().toLowerCase(),password:$("loginPassword").value});
+ if(error){message(error.message);return}
+ message("Signed in successfully.");await showApplication(data.user);
+});
+$("resetPassword").onclick=async()=>{const email=$("loginEmail").value.trim();if(!email){message("Enter your email address first.");return}const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.href.split("#")[0]});message(error?error.message:"Password reset instructions sent if the account exists.")};
+db.auth.getSession().then(({data})=>{if(data.session)showApplication(data.session.user)});
+</script></body></html>
