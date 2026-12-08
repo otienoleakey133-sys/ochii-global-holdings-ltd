@@ -1788,14 +1788,33 @@ button { font-size:12px; }
   .section-heading h2 { font-size:15px; }
 }
 
+
+/* OGH CORPORATE ROADMAP — PRODUCTION DASHBOARD */
+.roadmap-phase-list{display:grid;gap:14px;margin:16px 0 24px}
+.roadmap-phase-card{padding:17px;border:1px solid rgba(223,189,120,.25);border-radius:13px;background:linear-gradient(145deg,#142943,#0b1929)}
+.roadmap-phase-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.roadmap-phase-head h3{margin:4px 0 7px;color:#f5f7fb;font-size:16px}
+.roadmap-phase-head p{margin:0;color:#b8c7d9;font-size:11px;line-height:1.65}
+.roadmap-phase-number{color:var(--gold);font-size:10px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase}
+.roadmap-status{display:inline-flex;align-items:center;padding:6px 9px;border:1px solid rgba(223,189,120,.25);border-radius:999px;background:rgba(223,189,120,.08);color:#f0d69d;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap}
+.roadmap-workstreams{display:grid;gap:8px;margin-top:14px}
+.roadmap-workstream{padding:11px 12px;border:1px solid rgba(255,255,255,.08);border-radius:9px;background:rgba(3,12,23,.38)}
+.roadmap-workstream-top{display:flex;justify-content:space-between;align-items:flex-start;gap:9px}
+.roadmap-workstream h4{margin:0;color:#edf2f8;font-size:12px;line-height:1.5}
+.roadmap-workstream p{margin:6px 0 0;color:#b3c1d2;font-size:10px;line-height:1.6}
+.roadmap-workstream-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:7px;color:#d8c28f;font-size:9px}
+.roadmap-listing-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 24px}
+.roadmap-listing-item{padding:13px;border:1px solid rgba(223,189,120,.18);border-radius:10px;background:linear-gradient(145deg,#14263b,#0b1929)}
+.roadmap-listing-item h4{margin:7px 0;color:#f2f5fa;font-size:12px;line-height:1.5}
+.roadmap-listing-item p{margin:5px 0;color:#b8c7d9;font-size:10px;line-height:1.6}
+.roadmap-listing-meta{display:flex;gap:7px;flex-wrap:wrap;color:#dfbd78;font-size:9px}
+.roadmap-support-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0 24px}
+@media(max-width:650px){.roadmap-listing-grid,.roadmap-support-grid{grid-template-columns:1fr}.roadmap-phase-card{padding:14px}.roadmap-workstream-top{display:block}.roadmap-workstream-top .roadmap-status{margin-top:7px}}
+
 </style>
 </head>
 
 <body>
-
-<div id="previewNotice" role="status" style="position:sticky;top:0;z-index:9999;padding:9px 14px;text-align:center;background:#8b6a2b;color:#fff;font:700 12px Arial,sans-serif;letter-spacing:.4px;">
-  OGH PREVIEW ENVIRONMENT — TESTING ONLY · NOT THE PRODUCTION SITE
-</div>
 
   <!-- AUTHENTICATION -->
 
@@ -2797,9 +2816,9 @@ button { font-size:12px; }
       </div>
       <div class="content-panel">
         <div class="hr-panel-heading"><div><h3>Location change approval queue</h3><p>Pending, approved and rejected requests will appear here after the secure approval workflow is implemented.</p></div></div>
-        <div id="hrLocationApprovalQueue" class="hr-approval-state" aria-live="polite">Approval queue is not connected. No requests are being accepted or approved by this preview.</div>
+        <div id="hrLocationApprovalQueue" class="hr-approval-state" aria-live="polite">Approval queue is not connected. OGH Main is not yet accepting or approving these requests.</div>
       </div>
-      <div class="foundation-note"><strong>Approval and security boundary:</strong> This preview does not write to the assignment table. The final workflow will enforce HR scope in Supabase, prevent self-approval, record the decision and approver, and create the effective-dated assignment only after approval.</div>
+      <div class="foundation-note"><strong>Approval and security boundary:</strong> This workflow does not yet write to the assignment table. The final workflow will enforce HR scope in Supabase, prevent self-approval, record the decision and approver, and create the effective-dated assignment only after approval.</div>
     </section>
     <div class="foundation-note"><strong>Data protection boundary:</strong> Personal contact details, emergency contacts and identity-document data are stored in separately restricted tables and are not requested or displayed here. Attendance and leave workflows are being developed separately from payroll and compensation.</div>
   </section>
@@ -2841,6 +2860,12 @@ button { font-size:12px; }
           workforce structure and internal operations.
         </p>
       </article>
+
+      <button class="more-card more-card-button" type="button" data-open-view="ceoOfficeView">
+        <div class="more-icon">🧭</div>
+        <h3>Corporate Roadmap & Listing Readiness</h3>
+        <p>Four strategic phases, 27 workstreams, milestones, evidence and the ten-item Kenya listing checklist, connected to the OGH corporate registers.</p>
+      </button>
 
       <button class="more-card more-card-button" type="button" data-open-view="ceoOfficeView">
         <div class="more-icon">🏛️</div>
@@ -2894,6 +2919,24 @@ button { font-size:12px; }
       <h3>Executive registers pending</h3>
       <p>Sign in through the CEO portal to verify access and load the OGH corporate registers.</p>
     </div>
+    <div class="section-heading"><h2>Corporate Roadmap</h2><span>Four strategic phases · Supabase records</span></div>
+    <section class="overview-grid roadmap-metrics">
+      <article class="overview-card"><div class="metric-icon">🧭</div><div class="metric-value" id="roadmapPhaseCount">—</div><div class="metric-label">Strategic phases</div><div class="metric-status" id="roadmapPhaseStatus">Awaiting database check</div></article>
+      <article class="overview-card"><div class="metric-icon">📋</div><div class="metric-value" id="roadmapWorkstreamCount">—</div><div class="metric-label">Workstreams</div><div class="metric-status" id="roadmapWorkstreamStatus">Awaiting database check</div></article>
+      <article class="overview-card"><div class="metric-icon">🎯</div><div class="metric-value" id="roadmapMilestoneCount">—</div><div class="metric-label">Milestones</div><div class="metric-status" id="roadmapMilestoneStatus">Awaiting database check</div></article>
+      <article class="overview-card"><div class="metric-icon">📁</div><div class="metric-value" id="roadmapEvidenceCount">—</div><div class="metric-label">Evidence records</div><div class="metric-status" id="roadmapEvidenceStatus">Awaiting database check</div></article>
+    </section>
+    <div id="roadmapLoadStatus" class="content-panel" role="status" aria-live="polite"><h3>Corporate roadmap pending</h3><p>Sign in through the CEO portal to load the strategic programme from Supabase.</p></div>
+    <section id="roadmapPhases" class="roadmap-phase-list"><article class="content-panel"><p>Waiting for OGH corporate records…</p></article></section>
+    <div class="section-heading"><h2>Listing Readiness Checklist</h2><span>Kenya · ten registered requirements</span></div>
+    <p class="subtext">Each requirement and assessment is displayed from the OGH database. “To verify” means the current regulatory or exchange source still needs confirmation; it is not a statement of listing eligibility or approval.</p>
+    <section id="roadmapListing" class="roadmap-listing-grid"><article class="content-panel"><p>Waiting for listing-readiness records…</p></article></section>
+    <div class="section-heading"><h2>Milestones & Evidence</h2><span>Execution tracking</span></div>
+    <section class="roadmap-support-grid">
+      <div id="roadmapMilestonePanel" class="content-panel"><h3>Milestones</h3><p>Awaiting database check.</p></div>
+      <div id="roadmapEvidencePanel" class="content-panel"><h3>Evidence register</h3><p>Awaiting database check.</p></div>
+    </section>
+    <div class="foundation-note"><strong>Record integrity:</strong> The roadmap displays the actual Supabase records and statuses. No milestones, evidence, dates or completion claims are invented. Updates will be added through separately authorised workflows.</div>
     <div class="foundation-note"><strong>Control boundary:</strong> This module is display-only. It does not create or change board appointments, resolutions, share ownership, investor applications, listing assessments, milestones, memberships or governance settings. Formal records must be entered only through separately authorised workflows.</div>
   </section>
 
@@ -2983,12 +3026,12 @@ const SUPABASE_URL =
 const SUPABASE_PUBLISHABLE_KEY =
   "sb_publishable_aoQ5TUEOZC81WAX6OHuU9w_Zh2QsOwF";
 
-// Preview and Main share one Supabase database. Keep Preview database writes
-// locked until an isolated test database or an explicitly approved release exists.
-const PREVIEW_DATABASE_WRITES_ENABLED = false;
+// OGH Main is the production application. Sensitive writes remain disabled
+// until each production workflow has passed its own permission and validation review.
+const OGH_PRODUCTION_WORKFLOWS_ENABLED = false;
 
 const SITE_URL =
-  "https://otienoleakey133-sys.github.io/ogh-preview/";
+  "https://otienoleakey133-sys.github.io/ochii-global-holdings-ltd/";
 
 let client = null;
 let recoveryMode = false;
@@ -3425,6 +3468,65 @@ document.getElementById("signupLink")?.addEventListener("click",event=>{
 });
 
 
+/* OGH CORPORATE ROADMAP — LIVE PRODUCTION DATABASE READS */
+async function loadCorporateRoadmap(user) {
+  const companyId="6b643edf-ec87-49ef-aa30-07b698df8b95";
+  const status=document.getElementById("roadmapLoadStatus");
+  if(!client||!user||!user.id||activePortalRole!=="ceo"||!status)return;
+  const nodes={
+    phases:document.getElementById("roadmapPhaseCount"),
+    workstreams:document.getElementById("roadmapWorkstreamCount"),
+    milestones:document.getElementById("roadmapMilestoneCount"),
+    evidence:document.getElementById("roadmapEvidenceCount")
+  };
+  const safe=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const label=value=>String(value||"not_recorded").replace(/_/g," ");
+  status.innerHTML="<h3>Loading the OGH corporate roadmap…</h3><p>Retrieving the registered phases, workstreams and listing requirements.</p>";
+  Object.values(nodes).forEach(node=>node.textContent="…");
+  try{
+    const [phaseResult,workstreamResult,milestoneResult,evidenceResult,requirementResult,assessmentResult]=await Promise.all([
+      client.from("ogh_corporate_phases").select("id,phase_number,phase_code,title,objective,status,sequence_no").eq("company_id",companyId).order("sequence_no"),
+      client.from("ogh_corporate_workstreams").select("id,phase_id,workstream_code,title,description,responsible_department,status,priority,start_date,target_date").eq("company_id",companyId).order("workstream_code"),
+      client.from("ogh_corporate_milestones").select("id,workstream_id,milestone_code,title,description,status,due_date,evidence_required").eq("company_id",companyId).order("due_date"),
+      client.from("ogh_corporate_evidence").select("id,workstream_id,milestone_id,evidence_type,title,description,review_status,created_at").eq("company_id",companyId).order("created_at",{ascending:false}),
+      client.from("ogh_listing_requirements").select("id,requirement_code,jurisdiction_code,authority_name,listing_route,requirement_category,requirement_title,description,source_url,source_checked_at,verification_status").eq("company_id",companyId).order("requirement_code"),
+      client.from("ogh_listing_readiness_assessments").select("id,requirement_id,assessment_status,assessment_notes,gap_owner_department,target_resolution_date,evidence_id,assessed_at").eq("company_id",companyId)
+    ]);
+    for(const result of [phaseResult,workstreamResult,milestoneResult,evidenceResult,requirementResult,assessmentResult])if(result.error)throw result.error;
+    const phases=phaseResult.data||[],workstreams=workstreamResult.data||[],milestones=milestoneResult.data||[],evidence=evidenceResult.data||[],requirements=requirementResult.data||[],assessments=assessmentResult.data||[];
+    nodes.phases.textContent=String(phases.length);
+    nodes.workstreams.textContent=String(workstreams.length);
+    nodes.milestones.textContent=String(milestones.length);
+    nodes.evidence.textContent=String(evidence.length);
+    document.getElementById("roadmapPhaseStatus").textContent="Registered in Supabase";
+    document.getElementById("roadmapWorkstreamStatus").textContent="Registered in Supabase";
+    document.getElementById("roadmapMilestoneStatus").textContent=milestones.length?"Execution records":"No milestones recorded yet";
+    document.getElementById("roadmapEvidenceStatus").textContent=evidence.length?"Evidence records":"No evidence uploaded yet";
+    const phaseGrid=document.getElementById("roadmapPhases");
+    phaseGrid.innerHTML=phases.length?phases.map(phase=>{
+      const items=workstreams.filter(item=>item.phase_id===phase.id);
+      const completed=items.filter(item=>item.status==="completed").length;
+      const priorityRank={critical:0,high:1,medium:2,low:3};
+      items.sort((a,b)=>(priorityRank[a.priority]??4)-(priorityRank[b.priority]??4)||String(a.workstream_code).localeCompare(String(b.workstream_code)));
+      return '<article class="roadmap-phase-card"><div class="roadmap-phase-head"><div><div class="roadmap-phase-number">Phase '+safe(phase.phase_number)+' · '+safe(phase.phase_code)+'</div><h3>'+safe(phase.title)+'</h3><p>'+safe(phase.objective)+'</p></div><span class="roadmap-status">'+safe(label(phase.status))+'</span></div><div class="roadmap-workstream-meta"><span>'+items.length+' workstreams</span><span>'+completed+' completed</span></div><div class="roadmap-workstreams">'+(items.length?items.map(item=>'<article class="roadmap-workstream"><div class="roadmap-workstream-top"><h4>'+safe(item.workstream_code)+' — '+safe(item.title)+'</h4><span class="roadmap-status">'+safe(label(item.status))+'</span></div><p>'+safe(item.description)+'</p><div class="roadmap-workstream-meta"><span>Priority: '+safe(label(item.priority))+'</span><span>Responsible: '+safe(item.responsible_department||"Not assigned")+'</span><span>Start: '+safe(item.start_date||"Not set")+'</span><span>Target: '+safe(item.target_date||"Not set")+'</span></div></article>').join(""):'<p>No workstreams are linked to this phase.</p>')+'</div></article>';
+    }).join(""):'<article class="content-panel"><h3>No phases returned</h3><p>No roadmap phases were returned for the OGH parent company under this account.</p></article>';
+    const assessmentMap=new Map(assessments.map(item=>[item.requirement_id,item]));
+    document.getElementById("roadmapListing").innerHTML=requirements.length?requirements.map(item=>{
+      const assessment=assessmentMap.get(item.id);
+      const source=item.source_url&&/^https?:\/\//i.test(item.source_url)?'<a href="'+safe(item.source_url)+'" target="_blank" rel="noopener noreferrer">Open source</a>':"Source not recorded";
+      return '<article class="roadmap-listing-item"><div class="roadmap-listing-meta"><span>'+safe(item.requirement_code)+'</span><span>'+safe(item.jurisdiction_code)+'</span></div><h4>'+safe(item.requirement_title)+'</h4><p>'+safe(item.description)+'</p><div class="roadmap-listing-meta"><span>Authority: '+safe(item.authority_name)+'</span><span>Route: '+safe(label(item.listing_route))+'</span></div><div class="roadmap-listing-meta"><span>Source status: '+safe(label(item.verification_status))+'</span><span>Assessment: '+safe(label(assessment?.assessment_status||"not_assessed"))+'</span></div><p>'+(assessment?.assessment_notes?safe(assessment.assessment_notes):"No assessment notes recorded.")+'</p><div class="roadmap-listing-meta"><span>Gap owner: '+safe(assessment?.gap_owner_department||"Not assigned")+'</span><span>Target: '+safe(assessment?.target_resolution_date||"Not set")+'</span><span>'+source+'</span></div></article>';
+    }).join(""):'<article class="content-panel"><h3>No listing requirements returned</h3><p>The listing requirements register returned no records.</p></article>';
+    document.getElementById("roadmapMilestonePanel").innerHTML=milestones.length?'<h3>Milestones ('+milestones.length+')</h3>'+milestones.map(item=>'<article class="roadmap-workstream"><h4>'+safe(item.milestone_code)+' — '+safe(item.title)+'</h4><p>'+safe(item.description)+'</p><div class="roadmap-workstream-meta"><span>'+safe(label(item.status))+'</span><span>Due: '+safe(item.due_date||"Not set")+'</span></div></article>').join(""):'<h3>Milestones (0)</h3><p>No milestones have been entered yet. The database returned an empty milestone register.</p>';
+    document.getElementById("roadmapEvidencePanel").innerHTML=evidence.length?'<h3>Evidence records ('+evidence.length+')</h3>'+evidence.map(item=>'<article class="roadmap-workstream"><h4>'+safe(item.title)+'</h4><p>'+safe(item.description||item.evidence_type)+'</p><div class="roadmap-workstream-meta"><span>Review: '+safe(label(item.review_status))+'</span><span>Added: '+safe(item.created_at||"Not recorded")+'</span></div></article>').join(""):'<h3>Evidence register (0)</h3><p>No evidence files or records have been submitted yet. The database returned an empty evidence register.</p>';
+    status.innerHTML="<h3>Corporate roadmap connected</h3><p>OGH Main retrieved "+phases.length+" strategic phases, "+workstreams.length+" workstreams, "+milestones.length+" milestones, "+evidence.length+" evidence records, "+requirements.length+" listing requirements and "+assessments.length+" readiness assessments from Supabase.</p>";
+  }catch(error){
+    Object.values(nodes).forEach(node=>node.textContent="—");
+    ["roadmapPhaseStatus","roadmapWorkstreamStatus","roadmapMilestoneStatus","roadmapEvidenceStatus"].forEach(id=>document.getElementById(id).textContent="Database request failed");
+    status.innerHTML="<h3>Corporate roadmap could not be loaded</h3><p>OGH Main could not retrieve one or more corporate registers under the current CEO account. No sample data has been substituted. Database error: "+safe(error.message||"Request failed")+"</p>";
+    console.error("OGH Main corporate roadmap:",error);
+  }
+}
+
 /* CEO COMMAND CENTRE — READ-ONLY REGISTER COUNTS */
 async function loadCEOOfficeRecords(user) {
   const companyId = "6b643edf-ec87-49ef-aa30-07b698df8b95";
@@ -3813,6 +3915,7 @@ async function activateVerifiedSession(user) {
       await loadAuditTrail(user);
       await loadHRDirectory(user);
       await loadCEOOfficeRecords(user);
+      await loadCorporateRoadmap(user);
     } else if(selectedPortal==="employee") {
       await loadCorporateRegistry(user,"employee",membership);
       await loadDepartments(user,membership);
@@ -4151,7 +4254,7 @@ document.getElementById("hrLocationChangeRequestForm")?.addEventListener("submit
 });
 document.getElementById("hrWorkLocationForm")?.addEventListener("submit",async event=>{
   event.preventDefault();
-  if(!PREVIEW_DATABASE_WRITES_ENABLED){const message=document.getElementById("hrWorkLocationMessage");if(message)message.textContent="Preview safety lock: database writes are disabled because Preview shares the OGH Main database. No work location was created.";return;}
+  if(!OGH_PRODUCTION_WORKFLOWS_ENABLED){const message=document.getElementById("hrWorkLocationMessage");if(message)message.textContent="OGH Main safety control: this work-location workflow is not enabled yet. No record was created.";return;}
   const form=event.currentTarget;
   const message=document.getElementById("hrWorkLocationMessage");
   const button=document.getElementById("hrWorkLocationSubmit");
@@ -4198,7 +4301,7 @@ document.getElementById("hrEmployeeProfileContent")?.addEventListener("click",ev
 document.getElementById("hrEmployeeProfileDialog")?.addEventListener("click",event=>{if(event.target===event.currentTarget)event.currentTarget.close();});
 document.getElementById("hrEmployeeForm")?.addEventListener("submit",async event=>{
   event.preventDefault();
-  if(!PREVIEW_DATABASE_WRITES_ENABLED){const message=document.getElementById("hrEmployeeFormMessage");if(message)message.textContent="Preview safety lock: database writes are disabled because Preview shares the OGH Main database. No employee record was created.";return;}
+  if(!OGH_PRODUCTION_WORKFLOWS_ENABLED){const message=document.getElementById("hrEmployeeFormMessage");if(message)message.textContent="OGH Main safety control: this employee workflow is not enabled yet. No record was created.";return;}
   const form=event.currentTarget;
   const button=document.getElementById("hrEmployeeSubmit");
   const message=document.getElementById("hrEmployeeFormMessage");
@@ -4324,7 +4427,7 @@ document.addEventListener("submit",async event=>{
  const form=event.target.closest(".workspace-create-form");
  if(!form)return;
  event.preventDefault();
- if(!PREVIEW_DATABASE_WRITES_ENABLED){const message=form.querySelector("[data-form-message]");if(message)message.textContent="Preview safety lock: database writes are disabled because Preview shares the OGH Main database. No department or project was created.";return;}
+ if(!OGH_PRODUCTION_WORKFLOWS_ENABLED){const message=form.querySelector("[data-form-message]");if(message)message.textContent="OGH Main safety control: this department/project workflow is not enabled yet. No record was created.";return;}
  const card=form.closest(".sub-card");
  const message=form.querySelector("[data-form-message]");
  const submit=form.querySelector('button[type="submit"]');
