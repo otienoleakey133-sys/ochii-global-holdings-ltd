@@ -4444,7 +4444,7 @@ document.addEventListener("submit",async event=>{
   choose.addEventListener("click",()=>input.click());
   input.addEventListener("change",()=>{
     const file=input.files&&input.files[0];if(!file)return;
-    if(!/^image\\/(jpeg|png|webp|avif)$/.test(file.type)){status.textContent="Choose a JPG, PNG, WebP or AVIF image.";input.value="";return;}
+    if(!/^image\/(jpeg|png|webp|avif)$/.test(file.type)){status.textContent="Choose a JPG, PNG, WebP or AVIF image.";input.value="";return;}
     if(file.size>12*1024*1024){status.textContent="This image is over 12 MB. Choose a smaller photo.";input.value="";return;}
     status.textContent="Preparing your executive background…";
     const reader=new FileReader();
