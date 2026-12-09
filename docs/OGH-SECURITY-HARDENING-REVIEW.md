@@ -159,3 +159,31 @@ This hardening step did not:
 - Change the OGH application UI.
 
 The OGH audit register currently has zero events. The interface must continue to describe it as empty; it must not imply that a complete authoritative audit trail is already operating.
+
+## 5. Investor-application RLS performance optimisation — applied and verified
+
+Migrations applied to the existing OGH Supabase project:
+
+- `optimize_investor_application_rls_auth_uid`
+- `optimize_investor_application_insert_jwt`
+- `optimize_investor_application_insert_jwt_initplan`
+
+The SELECT and INSERT policies on `public.investor_applications` now wrap stable Auth context lookups in scalar SELECT expressions so PostgreSQL can evaluate them as initplans rather than repeatedly per row:
+
+- `auth.uid()` is referenced as `(SELECT auth.uid())`.
+- The INSERT policy's email comparison uses `(SELECT auth.jwt()) ->> 'email'`.
+- Existing company restriction, applicant identity/email match, pending-only insert state, and review-field restrictions were preserved.
+- The SELECT policy's group-admin branch remains `ogh_private.is_group_admin(company_id)`.
+- The UPDATE policy was not changed.
+
+Post-change Supabase Advisor verification:
+
+| Check | Result |
+|---|---|
+| Investor application SELECT policy initplan warning | Cleared |
+| Investor application INSERT policy initplan warning | Cleared |
+| Remaining warning-level findings | 1 |
+| Remaining finding | Auth leaked-password protection disabled |
+| Security, performance and health checks | Complete |
+
+No investor applications or other business records were inserted, updated or deleted by these migrations. The policy definitions were re-read from `pg_policies` after deployment. The remaining leaked-password protection item is a project Auth Dashboard setting and was not changed through SQL.
