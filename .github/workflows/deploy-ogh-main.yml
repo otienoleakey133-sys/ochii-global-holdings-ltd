@@ -59,6 +59,12 @@ jobs:
               "ogh.hrDashboardBackground.v1",
               "var(--executive-hero-image",
               "setupSharedDashboardPhotoPicker",
+              "PHASE 1 — STABLE EXECUTIVE NAVIGATION",
+              "position: fixed !important",
+              "left: 50%",
+              "bottom: calc(10px + env(safe-area-inset-bottom))",
+              "padding-bottom: calc(var(--nav-height) + 64px + env(safe-area-inset-bottom))",
+              "const OGH_PRODUCTION_WORKFLOWS_ENABLED = false",
           ]
           for marker in required:
               assert marker in html, f"Required OGH feature or reference missing: {marker}"
@@ -80,6 +86,9 @@ jobs:
               assert asset.is_file() and asset.stat().st_size > 1000, f"Missing or empty asset: {name}"
 
           assert "sb_secret_" not in html and "service_role" not in html.lower(), "Server credential marker found in browser HTML"
+          assert "position: fixed !important" in html and "left: 50%" in html, "Primary dashboard navigation must remain fixed and horizontally centred"
+          assert "safe-area-inset-bottom" in html and "padding-bottom: calc(var(--nav-height) + 64px" in html, "Dashboard content must clear the fixed navigation and device safe area"
+          assert "const OGH_PRODUCTION_WORKFLOWS_ENABLED = false" in html, "Production write workflows must remain disabled during Phase 1"
 
           class ScriptExtractor(HTMLParser):
               def __init__(self):
