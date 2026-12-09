@@ -490,7 +490,7 @@ button {cursor:pointer;}
 .executive-hero-kicker{margin:0 0 8px;color:var(--gold);font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
 .executive-hero h2{margin:0;color:#fff;font-size:clamp(22px,4vw,36px);line-height:1.15;letter-spacing:-.7px}
 .executive-hero p{max-width:480px;margin:10px 0 0;color:#e0e8f2;font-size:12px;line-height:1.7}
-@media(max-width:520px){.executive-hero{min-height:190px;background-position:center;background-image:linear-gradient(90deg,rgba(4,13,25,.91),rgba(4,13,25,.48)),linear-gradient(0deg,rgba(4,13,25,.48),transparent 75%),url('./ogh-preview-subsidiaries-q18.webp')}}
+@media(max-width:520px){.executive-hero{min-height:220px;background-position:center;background-image:linear-gradient(90deg,rgba(4,13,25,.91),rgba(4,13,25,.48)),linear-gradient(0deg,rgba(4,13,25,.58),transparent 75%),var(--executive-hero-image,url('./file_00000000fca471fba5edec04a19f449c.png'));background-size:cover}.executive-hero-content{padding-right:0;padding-top:48px}.hero-photo-actions{top:10px;right:10px}.hero-photo-button{min-height:40px;padding:8px 11px}.hero-photo-status{bottom:10px;right:12px}}
 
 .overview-grid {
   display:grid;
@@ -2124,13 +2124,17 @@ button { font-size:12px; }
       <p id="welcomeUser"></p>
     </section>
 
-    <!-- heroPhotoChoose control intentionally retired: the Executive banner image is fixed in the repository. -->
     <section id="executiveHero" class="executive-hero" aria-label="Ochii Global Holdings executive command centre">
+      <div class="hero-photo-actions">
+        <button id="heroPhotoChoose" class="hero-photo-button" type="button" aria-label="Choose or change Executive dashboard background"><span class="plus" aria-hidden="true">＋</span> Change photo</button>
+        <span id="heroPhotoStatus" class="hero-photo-status" role="status">Photo changes are saved on this device.</span>
+      </div>
       <div class="executive-hero-content">
         <p class="executive-hero-kicker">Strategic Capital &amp; Innovation</p>
         <h2>Global Vision. Lasting Impact.</h2>
         <p>One group. Eight business units. A connected platform for governance, performance and responsible growth.</p>
       </div>
+      <input id="hrPhotoInput" class="hero-photo-input" type="file" accept="image/jpeg,image/png,image/webp,image/avif" aria-label="Choose an OGH dashboard background photo">
     </section>
 
     <div class="section-heading">
@@ -2754,7 +2758,6 @@ button { font-size:12px; }
       <p>OGH Human Resources workspace — manage workforce records, employment history and reporting lines.</p>
       <div class="hr-photo-actions">
         <button id="hrPhotoChoose" class="hr-photo-button" type="button" aria-label="Choose or change HR dashboard background"><span aria-hidden="true">＋</span><span id="hrPhotoButtonText">Choose HR Background Photo</span></button>
-        <input id="hrPhotoInput" class="hr-photo-input" type="file" accept="image/jpeg,image/png,image/webp,image/avif" aria-label="Choose an HR dashboard background photo">
         <span id="hrPhotoStatus" class="hr-photo-status" role="status">Choose a photo from your phone to change this banner.</span>
       </div>
     </section>
@@ -4536,47 +4539,59 @@ document.addEventListener("submit",async event=>{
  }finally{submit.disabled=false;}
 });
 
-/* HR DASHBOARD PHOTO PICKER */
-(function setupHRDashboardPhotoPicker(){
-  const banner=document.getElementById("hrVisualBanner");
-  const button=document.getElementById("hrPhotoChoose");
+/* SHARED EXECUTIVE + HR DASHBOARD PHOTO PICKER */
+(function setupSharedDashboardPhotoPicker(){
+  const executiveHero=document.getElementById("executiveHero");
+  const hrBanner=document.getElementById("hrVisualBanner");
+  const homeButton=document.getElementById("heroPhotoChoose");
+  const hrButton=document.getElementById("hrPhotoChoose");
   const input=document.getElementById("hrPhotoInput");
-  const label=document.getElementById("hrPhotoButtonText");
-  const status=document.getElementById("hrPhotoStatus");
-  if(!banner||!button||!input||!label||!status)return;
-  const storageKey="ogh.hrDashboardBackground.v1";
+  const hrLabel=document.getElementById("hrPhotoButtonText");
+  const homeStatus=document.getElementById("heroPhotoStatus");
+  const hrStatus=document.getElementById("hrPhotoStatus");
+  if(!executiveHero||!input||(!homeButton&&!hrButton))return;
+  const storageKey="ogh.dashboardBackground.v2";
+  const setStatus=message=>{
+    if(homeStatus)homeStatus.textContent=message;
+    if(hrStatus)hrStatus.textContent=message;
+  };
   const applyImage=dataUrl=>{
-    banner.style.setProperty("--hr-background-image",'url("'+dataUrl+'")');
-    const executiveHero=document.getElementById("executiveHero");
-    if(executiveHero)executiveHero.style.setProperty("--executive-hero-image",'url("'+dataUrl+'")');
-    label.textContent="Change photo";
-    status.textContent="HR background saved on this device and shared with the Home banner.";
+    const imageValue='url("'+dataUrl+'")';
+    executiveHero.style.setProperty("--executive-hero-image",imageValue);
+    executiveHero.classList.add("has-image");
+    if(hrBanner)hrBanner.style.setProperty("--hr-background-image",imageValue);
+    if(hrLabel)hrLabel.textContent="Change photo";
+    setStatus("Background photo saved on this device and applied to Home and HR.");
   };
   try{
     const saved=localStorage.getItem(storageKey);
     if(saved&&saved.startsWith("data:image/"))applyImage(saved);
-  }catch(error){status.textContent="Local photo storage is unavailable in this browser.";}
-  button.addEventListener("click",()=>input.click());
+  }catch(error){setStatus("Local photo storage is unavailable in this browser.");}
+  [homeButton,hrButton].filter(Boolean).forEach(button=>button.addEventListener("click",()=>input.click()));
   input.addEventListener("change",()=>{
     const file=input.files&&input.files[0];if(!file)return;
-    if(!/^image\/(jpeg|png|webp|avif)$/.test(file.type)){status.textContent="Choose a JPG, PNG, WebP or AVIF image.";input.value="";return;}
-    if(file.size>12*1024*1024){status.textContent="This image is over 12 MB. Choose a smaller photo.";input.value="";return;}
-    status.textContent="Preparing your HR background photo…";
+    if(!/^image\/(jpeg|png|webp|avif)$/.test(file.type)){setStatus("Choose a JPG, PNG, WebP or AVIF image.");input.value="";return;}
+    if(file.size>12*1024*1024){setStatus("This image is over 12 MB. Choose a smaller photo.");input.value="";return;}
+    setStatus("Preparing your dashboard background photo…");
     const reader=new FileReader();
-    reader.onerror=()=>{status.textContent="The photo could not be read. Please try again.";};
+    reader.onerror=()=>{setStatus("The photo could not be read. Please try again.");};
     reader.onload=()=>{
       const image=new Image();
-      image.onerror=()=>{status.textContent="This image could not be opened. Try another photo.";};
+      image.onerror=()=>{setStatus("This image could not be opened. Try another photo.");};
       image.onload=()=>{
         const scale=Math.min(1,1500/image.width);
         const canvas=document.createElement("canvas");
         canvas.width=Math.max(1,Math.round(image.width*scale));
         canvas.height=Math.max(1,Math.round(image.height*scale));
         const context=canvas.getContext("2d");
-        if(!context){status.textContent="Image processing is unavailable in this browser.";return;}
+        if(!context){setStatus("Image processing is unavailable in this browser.");return;}
         context.drawImage(image,0,0,canvas.width,canvas.height);
-        try{const dataUrl=canvas.toDataURL("image/jpeg",0.76);localStorage.setItem(storageKey,dataUrl);applyImage(dataUrl);}
-        catch(error){status.textContent="Browser photo storage is full or blocked. Try a smaller image.";}
+        try{
+          const dataUrl=canvas.toDataURL("image/jpeg",0.76);
+          localStorage.setItem(storageKey,dataUrl);
+          applyImage(dataUrl);
+          input.value="";
+        }catch(error){setStatus("Browser photo storage is full or blocked. Try a smaller image.");}
       };
       image.src=String(reader.result||"");
     };
@@ -4585,6 +4600,8 @@ document.addEventListener("submit",async event=>{
 })();
 
 /* AUTHENTICATION SESSION LISTENER */
+
+
 
 function listenForAuthChanges() {
   if (!client) return;
