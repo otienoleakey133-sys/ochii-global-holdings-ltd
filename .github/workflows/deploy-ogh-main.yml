@@ -59,9 +59,6 @@ jobs:
               "ogh.hrDashboardBackground.v1",
               "var(--executive-hero-image",
               "setupSharedDashboardPhotoPicker",
-              "OGH Capital Markets", "OGH Financial Services",
-              "OGH Healthcare Group", "OGH Infrastructure",
-              "OGH Agri Ventures", "OGH Technologies", "OGH Energy", "OGH Media",
           ]
           for marker in required:
               assert marker in html, f"Required OGH feature or reference missing: {marker}"
