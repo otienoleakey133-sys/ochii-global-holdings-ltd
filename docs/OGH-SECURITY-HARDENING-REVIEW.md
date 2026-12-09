@@ -11,6 +11,7 @@ One narrowly scoped database hardening change has been applied and verified:
 
 - Authenticated clients can no longer insert directly into `public.audit_logs`.
 - The audit-log SELECT policy and SELECT grant remain intact.
+- Six `SECURITY DEFINER` authorization helpers have been moved into the unexposed `ogh_private` schema for RLS use, and their old public function EXECUTE grants have been revoked from client roles.
 - Authenticated UPDATE and DELETE remain unavailable.
 - No existing audit events were changed or deleted.
 - No membership, HR, board, subsidiary, or other business data was modified.
@@ -42,34 +43,50 @@ The current OGH frontend reads `audit_logs`; it contains no direct audit-log ins
 
 **Important:** this is an audit-log read-only lockdown, not a completed authoritative audit pipeline. Before governance write workflows are enabled, OGH must implement trusted server/database-side audit event generation inside the same transaction as each protected operation. Events must derive the actor from the authenticated context, capture relevant before/after state, and be protected against client update/delete.
 
-## 2. Six public SECURITY DEFINER helpers — pending controlled migration
+## 2. Six SECURITY DEFINER helpers — internalised and verified
 
-Supabase Security Advisor reports six public functions callable by `authenticated` through RPC:
+Migration: `20261209121418_ogh_internalize_security_helper_functions`
 
-- `public.can_access_unit(uuid)`
-- `public.can_admin_user(uuid)`
-- `public.can_manage_unit(uuid)`
-- `public.has_company_access(uuid)`
-- `public.is_group_admin(uuid)`
-- `public.ogh_is_company_owner(uuid)`
+The six helper functions now exist in `ogh_private` with their original SQL logic, argument types, `STABLE` volatility, `SECURITY DEFINER` mode and fixed `search_path = pg_catalog`:
 
-All six currently have a fixed `search_path = pg_catalog` and are owned by `postgres`. Their definitions perform membership-scoped boolean checks using `auth.uid()`; they do not accept an arbitrary actor identity.
+- `ogh_private.can_access_unit(uuid)`
+- `ogh_private.can_admin_user(uuid)`
+- `ogh_private.can_manage_unit(uuid)`
+- `ogh_private.has_company_access(uuid)`
+- `ogh_private.is_group_admin(uuid)`
+- `ogh_private.ogh_is_company_owner(uuid)`
 
-These functions are referenced by 52 existing RLS policy definitions across company, subsidiary, department, project, profile, HR, investor, board, capital and membership tables. In particular, `is_group_admin` is referenced by 36 policies and `ogh_is_company_owner` is referenced by three membership policies.
+The Supabase Data API exposed-schema setting was checked in the Dashboard. `public` and `graphql_public` are exposed; `ogh_private` is not exposed. This setting was not changed.
 
-Blindly revoking EXECUTE or switching these functions to SECURITY INVOKER would break current RLS checks. The intended remediation is to move these helpers behind the non-public API boundary, update all dependent policies to use the internal helpers, and only then revoke execution on the public RPC functions.
+The live catalog contained **40 RLS policy definitions** whose expressions referenced one or more of the six helpers. All 40 were recreated transactionally with the same policy names, target tables, command, role, permissive mode, and USING / WITH CHECK expressions, changing only the helper function schema qualification to `ogh_private`. The earlier review's estimate of 52 was superseded by this live catalog count. The database has 54 public-schema policies in total.
 
-The existing `ogh_private` schema is already used by HR access-control functions and grants schema USAGE to `authenticated`. Before migrating the six helpers, verify in Supabase Dashboard > Project Settings > API which schemas are exposed through the Data API. The internal schema must not be exposed as a REST/RPC schema. If it is exposed, remove it from the exposed schema list only after checking every current client dependency.
+Client privilege verification:
 
-After migration, verify:
-1. All 52 dependent policy definitions reference the internal helpers.
-2. The six old public RPC functions are not executable by `anon` or `authenticated`.
-3. Authenticated OGH users can still read/write only within their permitted company/subsidiary scope.
-4. Membership revocation, parent-level owner and group-admin protection still work.
-5. Cross-company and cross-subsidiary access is denied.
-6. HR private access and reporting-line rules still work.
+| Check | Result |
+|---|---|
+| `ogh_private` schema USAGE for authenticated | Yes |
+| `ogh_private` schema USAGE for anon | No |
+| Authenticated EXECUTE on all six private helpers | Yes |
+| Anon EXECUTE on private helpers | No |
+| Authenticated EXECUTE on old public helpers | No |
+| Anon EXECUTE on old public helpers | No |
+| RLS policies using private helpers | 40 |
+| Remaining RLS policies referencing the old unqualified/public helper names | 0 |
+| Private helper function count | 6 |
+
+The old public function objects were retained, but their EXECUTE privileges were revoked from `PUBLIC`, `anon` and `authenticated`. This is intentional: the existing membership-governance trigger functions are still SECURITY DEFINER functions owned by `postgres` and call `public.ogh_is_company_owner`; their definitions and triggers were not modified. The postgres owner retains the ability to execute its own function. The three membership guard trigger functions and four non-internal membership triggers remain present.
+
+A transaction-scoped authenticated-context smoke test using an existing active parent-level owner verified:
+- Auth context resolved successfully.
+- One company, all eight subsidiaries and the caller's membership row remained visible under RLS.
+- The relocated `is_group_admin` and `ogh_is_company_owner` helpers executed successfully and returned true for the test company.
+
+The OGH frontend `index.html` was searched for direct RPC calls or references to these six helpers; none were found. The frontend continues to access tables under RLS rather than calling these helpers directly.
+
+**Test boundary:** this confirms schema relocation, grants, policy-reference migration and a parent-owner read-path smoke test. It is not a complete multi-role regression suite. Negative cross-company tests, employee/subsidiary-admin role tests and non-destructive membership-trigger behavior tests remain release gates. No membership data or trigger definitions were changed.
 
 ## 3. Four RLS-enabled tables with no policies — intentionally fail-closed
+
 
 The Security Advisor reports no policies on:
 
@@ -102,8 +119,7 @@ Documentation: https://supabase.com/docs/guides/auth/password-security
 
 Before activating any governance writes:
 
-- Complete the helper-function internalisation and negative RLS tests.
-- Confirm the API exposed-schema list.
+- Complete negative cross-company, employee, subsidiary-admin and membership-trigger regression tests for the relocated helpers.
 - Implement trusted, append-only audit event generation.
 - Review private HR table access, Storage evidence access and role assignment.
 - Confirm Auth password controls.
@@ -115,9 +131,9 @@ Before activating any governance writes:
 
 This hardening step did not:
 - Change membership rows or membership governance triggers.
-- Change any existing RLS policy except removing direct INSERT on `audit_logs`.
+- Change the business logic of any existing RLS policy; 40 policies were recreated only to change helper schema qualification.
 - Grant access to the four no-policy tables.
-- Change the six SECURITY DEFINER helper functions.
+- Change the authorization logic of the six SECURITY DEFINER helper functions; their logic was copied unchanged into `ogh_private`.
 - Change Supabase Auth settings or upgrade the project plan.
 - Add governance records or enable governance write operations.
 - Change the OGH application UI.
