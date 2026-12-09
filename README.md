@@ -2,7 +2,7 @@
 
 OGH's single application and deployment source is this repository's main branch.
 
-- Application: index.html — CEO Command Centre, HR workspace, verified Public Information Portal and four-portal access criteria.
+- Application: index.html — CEO Command Centre, HR workspace and Stakeholder, Employee and CEO portal access criteria.
 - Deployment: .github/workflows/deploy-ogh-main.yml — validates and deploys GitHub Pages from main.
 - Documentation: docs/ (including the Public Information Portal release and security reviews).
 - Archived Preview prototypes: archive/preview-prototypes/ (source-only; not published).
