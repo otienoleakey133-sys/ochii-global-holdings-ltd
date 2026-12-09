@@ -79,6 +79,7 @@ jobs:
           assert "showDashboard(user,profileResult.data)" in public_block and "activePortalRole=" + '"public"' in public_block, "Verified public account must open the public-only dashboard"
           assert "client.from(" not in public_block, "Public portal activation must not query private database registers"
           assert 'const roleLabels = {public:"Verified OGH Public Account"' in html, "Public accounts must be labelled distinctly"
+          assert 'openDashboardView(activePortalRole==="public"?"publicView":"homeView")' in html, "Public accounts must land on the public-only view after sign-in"
 
           assets = [
               "file_000000008fa88210a2e2bb579e36a595.png",
