@@ -1976,6 +1976,35 @@ button { font-size:12px; }
 .finance-table-scroll{overflow-x:auto;margin:10px 0}.finance-lines{width:100%;min-width:430px;border-collapse:collapse}.finance-lines th{padding:8px;color:var(--gold);background:#10243a;font-size:10px;text-align:left}.finance-lines td{padding:5px;border-bottom:1px solid var(--border)}.finance-lines select,.finance-lines input{width:100%;min-width:95px;padding:9px 6px;border:1px solid var(--border);border-radius:7px;background:#071525;color:var(--text);font-size:10px}.finance-total{display:flex;gap:12px;flex-wrap:wrap;padding:10px;margin:10px 0;border-radius:8px;background:rgba(255,255,255,.035);color:var(--muted);font-size:10px}.finance-total b{color:#fff}.finance-report-filter{max-width:320px}
 @media(max-width:650px){.finance-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.finance-grid{grid-template-columns:1fr}.finance-workspace{padding:12px}.finance-form{padding:10px}.finance-form .primary-btn{width:100%}}
 
+
+/* F2 BUSINESS PLANNING */
+.f2-business-workspace{margin:26px 0;padding:22px;border:1px solid rgba(216,180,106,.22);border-radius:18px;background:linear-gradient(145deg,rgba(16,30,48,.98),rgba(9,20,34,.98));}
+.f2-business-lock{display:flex;flex-direction:column;gap:5px;padding:13px 15px;margin:14px 0;border:1px solid rgba(216,180,106,.35);border-radius:12px;background:rgba(216,180,106,.08);color:var(--text);font-size:13px}
+.f2-business-lock strong{color:var(--gold)}
+.f2-business-lock span{color:var(--muted);line-height:1.5}
+.f2-business-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:15px 0}
+.f2-business-tabs{display:flex;gap:8px;overflow-x:auto;margin:16px 0;padding-bottom:5px}
+.f2-business-tabs button{flex:0 0 auto;border:1px solid var(--border);border-radius:10px;padding:10px 14px;background:#102239;color:var(--text);font:inherit}
+.f2-business-tabs button.active{border-color:var(--gold);color:var(--gold);background:rgba(216,180,106,.1)}
+.f2-business-panel{display:none}
+.f2-business-panel.active{display:block}
+.f2-business-form{display:grid;gap:11px;padding:15px;margin:14px 0 20px;border:1px solid var(--border);border-radius:14px;background:rgba(5,15,27,.45)}
+.f2-business-form label{display:grid;gap:6px;color:var(--text);font-size:13px}
+.f2-business-form input,.f2-business-form select,.f2-business-form textarea{width:100%;min-width:0;border:1px solid rgba(255,255,255,.14);border-radius:9px;padding:11px;background:#0a192a;color:var(--text);font:inherit}
+.f2-business-form textarea{resize:vertical;line-height:1.45}
+.f2-business-form input[readonly]{color:var(--gold);opacity:.85}
+.f2-business-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.f2-business-actions{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+.f2-business-msg{flex-basis:100%;margin:2px 0;color:var(--gold);font-size:13px}
+.f2-business-list{display:grid;gap:11px}
+.f2-business-record{padding:14px;border:1px solid var(--border);border-radius:12px;background:rgba(20,36,58,.7);color:var(--text)}
+.f2-business-record h4{margin:0 0 6px;color:var(--gold);font-size:15px}
+.f2-business-record p{margin:5px 0;color:var(--muted);font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+.f2-business-record-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.f2-business-pill{flex:0 0 auto;border:1px solid rgba(216,180,106,.35);border-radius:20px;padding:4px 8px;color:var(--gold);font-size:11px;text-transform:capitalize}
+.f2-business-record button{margin-top:8px}
+.f2-business-empty{padding:18px;border:1px dashed rgba(216,180,106,.3);border-radius:12px;color:var(--muted);font-size:13px}
+@media(max-width:620px){.f2-business-workspace{padding:14px;margin:18px 0}.f2-business-kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.f2-business-kpis .overview-card{padding:10px 7px}.f2-business-kpis .metric-value{font-size:20px}.f2-business-kpis .metric-label{font-size:10px}.f2-business-grid{grid-template-columns:1fr}.f2-business-record-head{flex-direction:column}}
 </style>
 </head>
 
@@ -3156,6 +3185,58 @@ button { font-size:12px; }
  <div id="strWorkspaceStatus" class="content-panel"><h3>Connecting to subsidiary and department registers…</h3><p>Access is checked through the authenticated CEO session and existing Supabase row-level security.</p></div>
 </section>
 
+
+<section id="oghBusinessPlanningWorkspace" class="f2-business-workspace">
+ <div class="section-heading"><h2>Subsidiary Business Planning</h2><span>F2_BUSINESS · Commercial Operations</span></div>
+ <p class="subtext">Develop evidence-led commercial plans for the eight OGH subsidiaries. These records describe proposals and assumptions; they do not establish incorporation, licensing, trading activity or revenue.</p>
+ <div class="f2-business-lock"><strong>Development write lock is active.</strong><span>Plans and proposed offerings can be reviewed here. Save and update actions remain blocked while the global production-workflow switch is disabled.</span></div>
+ <div class="f2-business-kpis">
+  <article class="overview-card"><div class="metric-value" id="f2KpiSubs">—</div><div class="metric-label">Subsidiaries</div></article>
+  <article class="overview-card"><div class="metric-value" id="f2KpiPlans">—</div><div class="metric-label">Business plan versions</div></article>
+  <article class="overview-card"><div class="metric-value" id="f2KpiOfferings">—</div><div class="metric-label">Proposed products &amp; services</div></article>
+ </div>
+ <div class="f2-business-tabs"><button class="active" type="button" data-f2-tab="plans">Business plans</button><button type="button" data-f2-tab="offerings">Products &amp; services</button></div>
+ <section class="f2-business-panel active" data-f2-panel="plans">
+  <h3>Subsidiary business plans</h3>
+  <p class="finance-hint">Each plan is versioned and linked to one subsidiary. Keep proposed assumptions separate from verified commercial results.</p>
+  <form id="f2BusinessPlanForm" class="f2-business-form">
+   <input type="hidden" name="id"><input type="hidden" name="version_number" value="1"><input type="hidden" name="supersedes_id">
+   <div class="f2-business-grid"><label>Subsidiary<select name="subsidiary_id" id="f2PlanSubsidiary" required><option value="">Select a subsidiary</option></select></label><label>Plan title<input name="plan_title" maxlength="180" required placeholder="e.g. Subsidiary commercial business plan"></label><label>Plan status<select name="status"><option value="draft">Draft</option><option value="in_development">In development</option><option value="current">Current plan</option><option value="superseded">Superseded</option><option value="archived">Archived</option></select></label><label>Version<input id="f2PlanVersion" type="text" value="1" readonly></label></div>
+   <label>Strategic objective<textarea name="strategic_objective" rows="2"></textarea></label>
+   <label>Business scope<textarea name="business_scope" rows="2"></textarea></label>
+   <label>Target customer segments<textarea name="target_customer_segments" rows="2"></textarea></label>
+   <label>Geographic markets<textarea name="geographic_markets" rows="2"></textarea></label>
+   <label>Value proposition<textarea name="value_proposition" rows="2"></textarea></label>
+   <label>Operating model<textarea name="operating_model" rows="2"></textarea></label>
+   <label>Revenue model summary — proposed only<textarea name="revenue_model_summary" rows="2"></textarea></label>
+   <label>Revenue and pricing assumptions — no actuals<textarea name="revenue_assumptions" rows="2"></textarea></label>
+   <label>Required capabilities and resources<textarea name="capability_requirements" rows="2"></textarea></label>
+   <label>Operational dependencies<textarea name="operational_dependencies" rows="2"></textarea></label>
+   <label>Principal risks<textarea name="principal_risks" rows="2"></textarea></label>
+   <label>Regulatory and licensing considerations<textarea name="regulatory_considerations" rows="2"></textarea></label>
+   <label>Commercial validation summary<textarea name="commercial_validation_summary" rows="2"></textarea></label>
+   <label>Key assumptions<textarea name="key_assumptions" rows="2"></textarea></label>
+   <label>Evidence references<textarea name="evidence_references" rows="2" placeholder="Document title, reference or repository path; do not paste secrets."></textarea></label>
+   <label>Notes<textarea name="notes" rows="2"></textarea></label>
+   <div class="f2-business-actions"><button class="primary-btn" type="submit">Save business plan</button><button class="secondary-btn" type="button" id="f2PlanClear">Clear form</button><p id="f2PlanMsg" class="f2-business-msg"></p></div>
+  </form>
+  <div id="f2BusinessPlanList" class="f2-business-list"></div>
+ </section>
+ <section class="f2-business-panel" data-f2-panel="offerings" hidden>
+  <h3>Proposed products and services</h3>
+  <p class="finance-hint">Offerings are hypotheses until evidence supports validation. Pricing fields are assumptions, not sales or booked revenue.</p>
+  <form id="f2OfferingForm" class="f2-business-form">
+   <input type="hidden" name="id">
+   <div class="f2-business-grid"><label>Business plan<select name="business_plan_id" id="f2OfferingPlan" required><option value="">Select a business plan</option></select></label><label>Offering type<select name="offering_type"><option value="product">Product</option><option value="service">Service</option></select></label><label>Offering name<input name="offering_name" maxlength="180" required></label><label>Revenue model<select name="revenue_model"><option value="not_defined">Not defined</option><option value="one_time_sale">One-time sale</option><option value="subscription">Subscription</option><option value="usage_based">Usage based</option><option value="commission">Commission</option><option value="licensing">Licensing</option><option value="advertising">Advertising</option><option value="service_fee">Service fee</option><option value="other">Other</option></select></label><label>Validation status<select name="validation_status"><option value="not_assessed">Not assessed</option><option value="hypothesis">Hypothesis</option><option value="researching">Researching</option><option value="validated">Validated with evidence</option><option value="rejected">Rejected</option><option value="withdrawn">Withdrawn</option></select></label></div>
+   <label>Description<textarea name="description" rows="2"></textarea></label><label>Customer problem<textarea name="customer_problem" rows="2"></textarea></label><label>Target customer<textarea name="target_customer" rows="2"></textarea></label><label>Value proposition<textarea name="value_proposition" rows="2"></textarea></label><label>Pricing assumptions<textarea name="pricing_assumptions" rows="2"></textarea></label><label>Evidence references<textarea name="evidence_references" rows="2"></textarea></label><label>Notes<textarea name="notes" rows="2"></textarea></label>
+   <div class="f2-business-actions"><button class="primary-btn" type="submit">Save proposed offering</button><button class="secondary-btn" type="button" id="f2OfferingClear">Clear form</button><p id="f2OfferingMsg" class="f2-business-msg"></p></div>
+  </form>
+  <div id="f2OfferingList" class="f2-business-list"></div>
+ </section>
+ <div id="f2BusinessStatus" class="content-panel"><h3>Connecting to Phase 2 business planning registers…</h3><p>Access is checked through the authenticated CEO session and existing Supabase row-level security.</p></div>
+ <div class="foundation-note"><strong>Integrity boundary:</strong> The register contains planning records only. It does not represent confirmed customers, contracts, licences, assets, sales, cash receipts or operating performance.</div>
+</section>
+
 <div class="section-heading"><h2>Corporate Roadmap</h2><span>Four strategic phases · Supabase records</span></div>
     <section class="overview-grid roadmap-metrics">
       <article class="overview-card"><div class="metric-icon">🧭</div><div class="metric-value" id="roadmapPhaseCount">—</div><div class="metric-label">Strategic phases</div><div class="metric-status" id="roadmapPhaseStatus">Awaiting database check</div></article>
@@ -3466,6 +3547,7 @@ function openDashboardView(viewId) {
   if(viewId==="ceoOfficeView") loadFinanceWorkspace();
   if(viewId==="ceoOfficeView") loadPolicyWorkspace();
   if(viewId==="ceoOfficeView") loadStructureWorkspace();
+  if(viewId==="ceoOfficeView") loadF2BusinessWorkspace();
 
   window.scrollTo({
     top:0,
@@ -5088,6 +5170,102 @@ document.getElementById("strProfileClear")?.addEventListener("click",()=>structu
 document.getElementById("strDepartmentClear")?.addEventListener("click",()=>structureReset(document.getElementById("strDepartmentForm")));
 document.getElementById("strProfileForm")?.addEventListener("submit",async e=>{e.preventDefault();if(!structureWriteOK("strProfileMsg"))return;const v=structureValues(e.currentTarget),p={company_id:FIN_COMPANY,subsidiary_id:v.subsidiary_id,strategic_mandate:structureNullable(v.strategic_mandate),business_scope:structureNullable(v.business_scope),operating_model:structureNullable(v.operating_model),target_markets:structureNullable(v.target_markets),key_functions:structureNullable(v.key_functions),regulatory_considerations:structureNullable(v.regulatory_considerations),reporting_relationship:structureNullable(v.reporting_relationship),operational_dependencies:structureNullable(v.operational_dependencies),operating_stage:v.operating_stage,notes:structureNullable(v.notes)};try{const r=await client.from("ogh_subsidiary_operating_profiles").upsert(p,{onConflict:"subsidiary_id"});if(r.error)throw r.error;structureMsg("strProfileMsg","Operating profile saved.");await loadStructureWorkspace();}catch(x){structureMsg("strProfileMsg",x.message||"Save failed.",true);}});
 document.getElementById("strDepartmentForm")?.addEventListener("submit",async e=>{e.preventDefault();if(!structureWriteOK("strDepartmentMsg"))return;const f=e.currentTarget,v=structureValues(f),p={company_id:FIN_COMPANY,subsidiary_id:v.subsidiary_id||null,name:v.name.trim(),description:structureNullable(v.description),department_code:v.department_code.trim()?v.department_code.trim().toUpperCase():null,function_category:v.function_category||null,display_order:Number(v.display_order||0),status:v.status};if(!Number.isInteger(p.display_order)||p.display_order<0){structureMsg("strDepartmentMsg","Display order must be a non-negative whole number.",true);return;}if(p.department_code&&!/^[A-Z0-9][A-Z0-9_-]{1,31}$/.test(p.department_code)){structureMsg("strDepartmentMsg","Department code must be 2–32 uppercase letters, numbers, underscores or hyphens.",true);return;}try{const r=v.id?await client.from("departments").update(p).eq("company_id",FIN_COMPANY).eq("id",v.id):await client.from("departments").insert(p);if(r.error)throw r.error;structureReset(f);structureMsg("strDepartmentMsg","Department record saved.");await loadStructureWorkspace();}catch(x){structureMsg("strDepartmentMsg",x.message||"Save failed.",true);}});
+
+
+/* OGH PHASE 2 — SUBSIDIARY BUSINESS PLANNING */
+let f2BusinessData={subsidiaries:[],plans:[],offerings:[]};
+const f2Safe=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const f2Status=v=>String(v||"draft").replace(/_/g," ");
+const f2Message=(id,msg,error=false)=>{const e=document.getElementById(id);if(e){e.textContent=msg;e.style.color=error?"#ffaaaa":"var(--gold)";}};
+function f2WriteAllowed(id){if(!OGH_PRODUCTION_WORKFLOWS_ENABLED){f2Message(id,"Safety lock active: no business-planning record was changed. Development writes remain disabled.",true);return false;}if(activePortalRole!=="ceo"||!client){f2Message(id,"A verified CEO session is required. No record was changed.",true);return false;}return true;}
+function f2FormValues(form){return Object.fromEntries(new FormData(form).entries());}
+function f2ResetForm(form){form.reset();if(form.elements.id)form.elements.id.value="";if(form.elements.version_number)form.elements.version_number.value="1";if(form.elements.supersedes_id)form.elements.supersedes_id.value="";const version=document.getElementById("f2PlanVersion");if(version)version.value="1";}
+function f2FillSelect(id,rows,label,placeholder){const el=document.getElementById(id);if(!el)return;const old=el.value;el.innerHTML='<option value="">'+f2Safe(placeholder)+'</option>'+rows.map(r=>'<option value="'+f2Safe(r.id)+'">'+f2Safe(label(r))+'</option>').join("");if(rows.some(r=>r.id===old))el.value=old;}
+function f2PopulateSelects(){f2FillSelect("f2PlanSubsidiary",f2BusinessData.subsidiaries,s=>s.name,"Select a subsidiary");const plans=f2BusinessData.plans.filter(p=>!["superseded","archived"].includes(p.status));f2FillSelect("f2OfferingPlan",plans,p=>{const s=f2BusinessData.subsidiaries.find(x=>x.id===p.subsidiary_id);return (s?s.name:"Subsidiary")+" · "+p.plan_title+" (v"+p.version_number+")";},"Select a business plan");}
+function f2RenderBusinessWorkspace(){
+ const d=f2BusinessData;
+ document.getElementById("f2KpiSubs").textContent=d.subsidiaries.length;
+ document.getElementById("f2KpiPlans").textContent=d.plans.length;
+ document.getElementById("f2KpiOfferings").textContent=d.offerings.length;
+ const subsidiary=id=>d.subsidiaries.find(s=>s.id===id)?.name||"Unknown subsidiary";
+ document.getElementById("f2BusinessPlanList").innerHTML=d.plans.length?d.plans.map(p=>'<article class="f2-business-record"><div class="f2-business-record-head"><div><h4>'+f2Safe(p.plan_title)+'</h4><p>'+f2Safe(subsidiary(p.subsidiary_id))+' · Version '+f2Safe(p.version_number)+'</p></div><span class="f2-business-pill">'+f2Safe(f2Status(p.status))+'</span></div><p>Objective: '+f2Safe(p.strategic_objective||"Not recorded")+'</p><p>Markets: '+f2Safe(p.geographic_markets||"Not recorded")+'</p><p>Revenue model: '+f2Safe(p.revenue_model_summary||"Not recorded")+'</p><button class="secondary-btn" type="button" data-f2-edit-plan="'+f2Safe(p.id)+'">Open plan</button><button class="secondary-btn" type="button" data-f2-new-version="'+f2Safe(p.id)+'">Prepare next draft version</button></article>').join(""):'<div class="f2-business-empty">No subsidiary business plans have been recorded. Start with a draft supported by clearly stated assumptions.</div>';
+ document.getElementById("f2OfferingList").innerHTML=d.offerings.length?d.offerings.map(o=>{const p=d.plans.find(x=>x.id===o.business_plan_id);return '<article class="f2-business-record"><div class="f2-business-record-head"><div><h4>'+f2Safe(o.offering_name)+'</h4><p>'+f2Safe(subsidiary(o.subsidiary_id))+' · '+f2Safe(o.offering_type)+'</p></div><span class="f2-business-pill">'+f2Safe(f2Status(o.validation_status))+'</span></div><p>Business plan: '+f2Safe(p?p.plan_title:"Plan unavailable")+'</p><p>Revenue model: '+f2Safe(f2Status(o.revenue_model))+'</p><p>'+f2Safe(o.description||"No description recorded.")+'</p><button class="secondary-btn" type="button" data-f2-edit-offering="'+f2Safe(o.id)+'">Edit offering</button></article>';}).join(""):'<div class="f2-business-empty">No products or services have been entered. Add only proposals that belong to a saved subsidiary business plan.</div>';
+ f2PopulateSelects();
+}
+async function loadF2BusinessWorkspace(){
+ const st=document.getElementById("f2BusinessStatus");
+ if(!st||activePortalRole!=="ceo"||!client)return;
+ st.innerHTML="<h3>Loading Phase 2 business planning…</h3><p>Reading subsidiaries, business plans and proposed offerings.</p>";
+ try{
+  const [s,p,o]=await Promise.all([
+   client.from("subsidiaries").select("id,code,name,description,status").eq("company_id",FIN_COMPANY).order("name"),
+   client.from("ogh_subsidiary_business_plans").select("*").eq("company_id",FIN_COMPANY).order("updated_at",{ascending:false}),
+   client.from("ogh_business_plan_offerings").select("*").eq("company_id",FIN_COMPANY).order("updated_at",{ascending:false})
+  ]);
+  [s,p,o].forEach(x=>{if(x.error)throw x.error;});
+  f2BusinessData={subsidiaries:s.data||[],plans:p.data||[],offerings:o.data||[]};
+  f2RenderBusinessWorkspace();
+  st.innerHTML="<h3>Phase 2 planning registers loaded</h3><p>Records are displayed as stored. Proposed plans and offerings are not evidence of active trading or revenue.</p>";
+ }catch(e){st.innerHTML="<h3>Business planning records unavailable</h3><p>"+f2Safe(e.message||"Database request failed.")+"</p>";console.error("OGH Phase 2 business planning",e);}
+}
+function f2EditPlan(id){
+ const p=f2BusinessData.plans.find(x=>x.id===id);if(!p)return;
+ const f=document.getElementById("f2BusinessPlanForm");
+ Object.keys(p).forEach(k=>{if(f.elements[k])f.elements[k].value=p[k]??"";});
+ document.getElementById("f2PlanVersion").value=p.version_number;
+ document.querySelector('[data-f2-tab="plans"]').click();
+ f.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function f2PrepareNextVersion(id){
+ const p=f2BusinessData.plans.find(x=>x.id===id);if(!p)return;
+ const f=document.getElementById("f2BusinessPlanForm");
+ f2ResetForm(f);
+ Object.keys(p).forEach(k=>{if(f.elements[k]&&!["id","created_at","updated_at","created_by","version_number","status"].includes(k))f.elements[k].value=p[k]??"";});
+ const next=Math.max(0,...f2BusinessData.plans.filter(x=>x.subsidiary_id===p.subsidiary_id).map(x=>Number(x.version_number)||0))+1;
+ f.elements.version_number.value=String(next);
+ f.elements.supersedes_id.value=p.id;
+ f.elements.status.value="draft";
+ document.getElementById("f2PlanVersion").value=String(next);
+ document.querySelector('[data-f2-tab="plans"]').click();
+ f.scrollIntoView({behavior:"smooth",block:"start"});
+ f2Message("f2PlanMsg","A new draft version has been prepared from version "+p.version_number+". The existing version remains unchanged.");
+}
+function f2EditOffering(id){
+ const o=f2BusinessData.offerings.find(x=>x.id===id);if(!o)return;
+ const f=document.getElementById("f2OfferingForm");
+ Object.keys(o).forEach(k=>{if(f.elements[k])f.elements[k].value=o[k]??"";});
+ document.querySelector('[data-f2-tab="offerings"]').click();
+ f.scrollIntoView({behavior:"smooth",block:"start"});
+}
+document.querySelectorAll("[data-f2-tab]").forEach(b=>b.addEventListener("click",()=>{
+ document.querySelectorAll("[data-f2-tab]").forEach(x=>x.classList.toggle("active",x===b));
+ document.querySelectorAll("[data-f2-panel]").forEach(p=>{const active=p.dataset.f2Panel===b.dataset.f2Tab;p.classList.toggle("active",active);p.hidden=!active;});
+}));
+document.getElementById("f2PlanClear")?.addEventListener("click",()=>{f2ResetForm(document.getElementById("f2BusinessPlanForm"));f2Message("f2PlanMsg","Form cleared.");});
+document.getElementById("f2OfferingClear")?.addEventListener("click",()=>{f2ResetForm(document.getElementById("f2OfferingForm"));f2Message("f2OfferingMsg","Form cleared.");});
+document.getElementById("f2BusinessPlanForm")?.addEventListener("submit",async e=>{
+ e.preventDefault();if(!f2WriteAllowed("f2PlanMsg"))return;
+ const f=e.currentTarget,v=f2FormValues(f),sub=f2BusinessData.subsidiaries.find(s=>s.id===v.subsidiary_id);
+ if(!sub){f2Message("f2PlanMsg","Select a valid subsidiary.",true);return;}
+ const p={company_id:FIN_COMPANY,subsidiary_id:v.subsidiary_id,version_number:Number(v.version_number||1),supersedes_id:v.supersedes_id||null,status:v.status,plan_title:v.plan_title.trim()};
+ ["strategic_objective","business_scope","target_customer_segments","geographic_markets","value_proposition","operating_model","revenue_model_summary","revenue_assumptions","capability_requirements","operational_dependencies","principal_risks","regulatory_considerations","commercial_validation_summary","key_assumptions","evidence_references","notes"].forEach(k=>p[k]=String(v[k]||"").trim()||null);
+ if(!Number.isInteger(p.version_number)||p.version_number<1){f2Message("f2PlanMsg","Version number must be a positive whole number.",true);return;}
+ try{const r=v.id?await client.from("ogh_subsidiary_business_plans").update(p).eq("company_id",FIN_COMPANY).eq("id",v.id):await client.from("ogh_subsidiary_business_plans").insert(p);if(r.error)throw r.error;f2ResetForm(f);f2Message("f2PlanMsg","Business plan saved.");await loadF2BusinessWorkspace();}catch(x){f2Message("f2PlanMsg",x.message||"Save failed.",true);}
+});
+document.getElementById("f2OfferingForm")?.addEventListener("submit",async e=>{
+ e.preventDefault();if(!f2WriteAllowed("f2OfferingMsg"))return;
+ const f=e.currentTarget,v=f2FormValues(f),plan=f2BusinessData.plans.find(p=>p.id===v.business_plan_id);
+ if(!plan){f2Message("f2OfferingMsg","Select a valid business plan.",true);return;}
+ const p={company_id:FIN_COMPANY,subsidiary_id:plan.subsidiary_id,business_plan_id:plan.id,offering_type:v.offering_type,offering_name:v.offering_name.trim(),revenue_model:v.revenue_model,validation_status:v.validation_status};
+ ["description","customer_problem","target_customer","value_proposition","pricing_assumptions","evidence_references","notes"].forEach(k=>p[k]=String(v[k]||"").trim()||null);
+ try{const r=v.id?await client.from("ogh_business_plan_offerings").update(p).eq("company_id",FIN_COMPANY).eq("id",v.id):await client.from("ogh_business_plan_offerings").insert(p);if(r.error)throw r.error;f2ResetForm(f);f2Message("f2OfferingMsg","Proposed offering saved.");await loadF2BusinessWorkspace();}catch(x){f2Message("f2OfferingMsg",x.message||"Save failed.",true);}
+});
+document.getElementById("f2BusinessPlanList")?.addEventListener("click",e=>{
+ const edit=e.target.closest("[data-f2-edit-plan]"),next=e.target.closest("[data-f2-new-version]");
+ if(edit)f2EditPlan(edit.dataset.f2EditPlan);
+ if(next)f2PrepareNextVersion(next.dataset.f2NewVersion);
+});
+document.getElementById("f2OfferingList")?.addEventListener("click",e=>{const edit=e.target.closest("[data-f2-edit-offering]");if(edit)f2EditOffering(edit.dataset.f2EditOffering);});
 
 </script>
 
