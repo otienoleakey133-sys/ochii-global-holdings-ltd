@@ -1,6 +1,6 @@
 # OGH Public Information Portal — First Release
 
-**Status:** Implemented on `main`; deployment validation pending.  
+**Status:** Implemented, validated and deployed from `main` on 2026-12-09.  
 **Application:** `index.html`  
 **Data model:** Static, reviewed public-facing content only.  
 **Supabase:** No schema, policy, grant, function, user or record changes.
@@ -60,4 +60,6 @@ The Main Pages workflow now checks that:
 - The public role label is distinct.
 - Existing portal and dashboard photo controls remain present.
 
-A successful workflow validates the source and deploys the site; manual mobile/browser acceptance testing is still required.
+- Main deployment workflow run #44 completed successfully: https://github.com/otienoleakey133-sys/ochii-global-holdings-ltd/actions/runs/48307820262
+- Source validation, uploaded-image checks, inline JavaScript syntax validation, Pages artifact upload and GitHub Pages deployment all completed successfully.
+- Manual mobile/browser acceptance testing is still required.
