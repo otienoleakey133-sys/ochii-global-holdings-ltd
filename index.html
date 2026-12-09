@@ -1891,6 +1891,8 @@ button { font-size:12px; }
   .dashboard{padding-bottom:calc(94px + env(safe-area-inset-bottom))!important}
   .dashboard-content{padding-bottom:calc(26px + env(safe-area-inset-bottom))!important}
 }
+/* OGH GOVERNANCE & OPERATIONS CONTROL CENTRE */
+.ops-shell{display:grid;gap:16px}.ops-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.ops-toolbar select{min-width:220px;max-width:100%;padding:11px 13px;border:1px solid var(--border);border-radius:10px;background:#0b192a;color:var(--text)}.ops-stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.ops-stat{padding:17px;border:1px solid var(--border);border-radius:14px;background:linear-gradient(145deg,rgba(20,36,58,.95),rgba(10,23,39,.95))}.ops-stat strong{display:block;font-size:clamp(22px,4vw,30px);color:var(--gold);margin-bottom:5px}.ops-stat span{font-size:12px;color:var(--muted)}.ops-panel{padding:18px;border:1px solid var(--border);border-radius:15px;background:rgba(16,30,48,.88);min-width:0}.ops-panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}.ops-panel h3{margin:0 0 6px;font-size:16px}.ops-panel p{color:var(--muted);font-size:13px;line-height:1.55;margin:0}.ops-grid-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.ops-table-wrap{overflow-x:auto}.ops-table{width:100%;border-collapse:collapse;min-width:520px;font-size:13px}.ops-table th,.ops-table td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--border);vertical-align:top}.ops-table th{color:var(--gold);font-size:11px;text-transform:uppercase;letter-spacing:.07em;font-weight:800}.ops-table td{color:var(--text);line-height:1.45}.ops-muted{color:var(--muted)!important}.ops-status{display:inline-flex;align-items:center;padding:4px 8px;border:1px solid rgba(216,180,106,.24);border-radius:999px;color:var(--gold);font-size:10px;font-weight:800;text-transform:capitalize;white-space:nowrap}.ops-empty{padding:16px;border:1px dashed rgba(255,255,255,.15);border-radius:11px;color:var(--muted);font-size:13px;line-height:1.5}.ops-control-list{display:grid;gap:9px;margin-top:12px}.ops-control-item{padding:12px;border-radius:10px;background:rgba(255,255,255,.035);border:1px solid var(--border)}.ops-control-item strong{display:block;font-size:13px;margin-bottom:4px}.ops-control-item span{display:block;font-size:12px;color:var(--muted);line-height:1.45}.ops-notice{padding:13px 15px;border-left:3px solid var(--gold);background:rgba(216,180,106,.07);border-radius:8px;color:#e6d7b8;font-size:12px;line-height:1.55}.ops-refresh{padding:10px 14px;border:1px solid rgba(216,180,106,.45);border-radius:10px;background:rgba(216,180,106,.1);color:var(--gold);font-weight:800}.ops-refresh:disabled{opacity:.55;cursor:wait}@media(max-width:760px){.ops-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ops-grid-two{grid-template-columns:1fr}.ops-panel{padding:14px}.ops-toolbar{align-items:stretch}.ops-toolbar select{width:100%;min-width:0}}
 </style>
 </head>
 
@@ -2878,7 +2880,7 @@ button { font-size:12px; }
       <button class="more-card more-card-button" type="button" data-open-view="tradingView"><div class="more-icon">📈</div><h3>Trading &amp; Investment</h3><p>Investment oversight, trading activity, asset allocation and portfolio performance.</p></button>
     </section></div>
     <div class="more-category"><h3>Corporate Governance & Oversight</h3><section class="more-grid">
-      <button class="more-card more-card-button" type="button" data-open-view="ceoOfficeView" data-required-role="ceo"><div class="more-icon">🏛️</div><h3>CEO Command Centre</h3><p>Board governance, capital structure, investor relations, listing readiness and corporate roadmap.</p></button>
+      <button class="more-card more-card-button" type="button" data-open-view="ceoOfficeView" data-required-role="ceo"><div class="more-icon">🏛️</div><h3>CEO Command Centre</h3><p>Board governance, capital structure, investor relations, listing readiness and corporate roadmap.</p></button><button class="more-card more-card-button" type="button" data-open-view="operationsView" data-required-role="ceo"><div class="more-icon">⚖️</div><h3>Governance &amp; Operations</h3><p>Group structure, departments, board records, decisions, strategic actions and control readiness.</p></button>
       <button class="more-card more-card-button" type="button" data-open-view="auditView" data-required-role="ceo"><div class="more-icon">🧾</div><h3>Audit Trail</h3><p>Review recorded corporate actions, affected record types, actors and timestamps.</p></button>
       <article class="more-card"><div class="more-icon">📁</div><h3>Documents & Compliance</h3><p>Corporate records, contracts and compliance evidence. Dedicated workflows will follow after their controls are ready.</p></article>
     </section></div>
@@ -2947,6 +2949,29 @@ button { font-size:12px; }
     <div class="foundation-note"><strong>Control boundary:</strong> This module is display-only. It does not create or change board appointments, resolutions, share ownership, investor applications, listing assessments, milestones, memberships or governance settings. Formal records must be entered only through separately authorised workflows.</div>
   </section>
 
+<section id="operationsView" class="dashboard-view" aria-live="polite">
+<div class="section-heading"><h2>Governance &amp; Operations Control Centre</h2><span>Group oversight · verified records</span></div>
+<p class="subtext">A controlled executive workspace for OGH's parent company and eight subsidiaries. This first release reads existing corporate registry records only; a database status is not proof of legal incorporation or operational activity. It does not create appointments, approve decisions, change authority or write operational records.</p>
+<div class="ops-shell">
+<div class="ops-toolbar"><div><strong id="opsCompanyName">Verifying OGH parent company…</strong><p id="opsLastChecked" class="ops-muted">Waiting for database verification</p></div><button type="button" class="ops-refresh" id="opsRefreshButton">↻ Refresh records</button></div>
+<section class="ops-stat-grid" aria-label="Group operating summary"><article class="ops-stat"><strong id="opsSubsidiaryCount">—</strong><span>Registered subsidiaries</span></article><article class="ops-stat"><strong id="opsDepartmentCount">—</strong><span>Registered departments</span></article><article class="ops-stat"><strong id="opsBoardCount">—</strong><span>Active board appointments</span></article><article class="ops-stat"><strong id="opsResolutionCount">—</strong><span>Approved resolutions</span></article></section>
+<div class="ops-notice"><strong>Record integrity:</strong> Figures are retrieved from Supabase under the signed-in CEO account's existing policies. Empty registers remain empty. Proposed structures and pending controls are not represented as approved or operational.</div>
+<div class="ops-grid-two">
+<section class="ops-panel"><div class="ops-panel-head"><div><h3>Group &amp; Subsidiary Register</h3><p>Corporate registry entries and OGH record status.</p></div></div><div id="opsSubsidiaryTable" class="ops-empty">Loading registered entities…</div></section>
+<section class="ops-panel"><div class="ops-panel-head"><div><h3>Department Register</h3><p>Registered departments by subsidiary.</p></div></div><div class="ops-toolbar" style="margin-bottom:12px"><label for="opsDepartmentFilter" class="ops-muted">Filter subsidiary</label><select id="opsDepartmentFilter"><option value="all">All subsidiaries</option></select></div><div id="opsDepartmentTable" class="ops-empty">Loading department records…</div></section>
+</div>
+<div class="ops-grid-two">
+<section class="ops-panel"><div class="ops-panel-head"><div><h3>Board &amp; Executive Meetings</h3><p>Existing meeting register entries.</p></div></div><div id="opsMeetingTable" class="ops-empty">Loading meeting records…</div></section>
+<section class="ops-panel"><div class="ops-panel-head"><div><h3>Board Resolutions &amp; Decisions</h3><p>Formal resolution records and recorded status.</p></div></div><div id="opsResolutionTable" class="ops-empty">Loading resolution records…</div></section>
+</div>
+<section class="ops-panel"><div class="ops-panel-head"><div><h3>Governance Controls &amp; Next Workflows</h3><p>Capabilities that require an approved data model and server-side workflow.</p></div></div><div class="ops-control-list">
+<div class="ops-control-item"><strong>Delegated Authority Matrix</strong><span>Not configured as an enforceable register. Approval roles, monetary thresholds, reserved matters and effective dates require formal approval before configuration.</span></div>
+<div class="ops-control-item"><strong>Executive Action Tracker</strong><span>Dedicated action records and evidence workflow are not yet present. Existing corporate milestones remain separate and will not be mislabelled as board actions.</span></div>
+<div class="ops-control-item"><strong>Group Risk Register</strong><span>A group-wide risk register and approved scoring methodology are not yet configured.</span></div>
+<div class="ops-control-item"><strong>Compliance Obligations Register</strong><span>Existing listing-readiness records are separate. A consolidated entity-level compliance calendar still requires design and review.</span></div>
+</div></section>
+<div class="ops-notice" id="opsLoadStatus" role="status" aria-live="polite">The control centre will report the status of each register after the database check.</div>
+</div></section>
   <section id="tradingView" class="dashboard-view">
     <div class="section-heading"><h2>Trading &amp; Investment</h2><span>Capital deployment workspace</span></div>
     <p class="subtext">A central workspace for OGH investment strategy, portfolio oversight, trading activity and asset allocation.</p>
@@ -3093,7 +3118,7 @@ let activePortalMembership = null;
 let activePortalRole = null;
 
 const PORTAL_VIEW_ACCESS = {
-  ceo: ["homeView","businessesView","subsidiaryDashboardView","structureView","departmentsView","projectsView","hrView","reportsView","auditView","moreView","ceoOfficeView","tradingView","settingsView"],
+  ceo: ["homeView","businessesView","subsidiaryDashboardView","structureView","departmentsView","projectsView","hrView","reportsView","auditView","moreView","ceoOfficeView","operationsView","tradingView","settingsView"],
   employee: ["homeView","businessesView","subsidiaryDashboardView","departmentsView","projectsView","hrView","reportsView","moreView","tradingView","settingsView"]
 };
 
@@ -3157,6 +3182,7 @@ function openDashboardView(viewId) {
     "auditView",
     "moreView",
     "ceoOfficeView",
+    "operationsView",
     "tradingView",
     "settingsView"
   ];
@@ -3185,6 +3211,8 @@ function openDashboardView(viewId) {
   if (selectedButton) {
     selectedButton.classList.add("active");
   }
+
+  if(viewId==="operationsView") loadOperationsControlCentre();
 
   window.scrollTo({
     top:0,
@@ -3452,6 +3480,48 @@ document.getElementById("signupLink")?.addEventListener("click",event=>{
   if(selectedPortal!=="public"){event.preventDefault();showMessage("Self-registration is available only for the Public Account. Stakeholder and Employee accounts require an OGH-approved appointment.");}
 });
 
+
+/* OGH GOVERNANCE & OPERATIONS CONTROL CENTRE — VERIFIED READ-ONLY RELEASE */
+let oghOperationsCache=null;
+const OGH_PARENT_COMPANY_ID="6b643edf-ec87-49ef-aa30-07b698df8b95";
+function oghOpsEscape(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function oghOpsDate(value){if(!value)return "Not recorded";const d=new Date(value);return Number.isNaN(d.getTime())?"Not recorded":d.toLocaleString();}
+function oghOpsTable(headers,rows,empty){if(!rows.length)return '<div class="ops-empty">'+oghOpsEscape(empty)+'</div>';return '<div class="ops-table-wrap"><table class="ops-table"><thead><tr>'+headers.map(x=>'<th>'+oghOpsEscape(x)+'</th>').join("")+'</tr></thead><tbody>'+rows.join("")+'</tbody></table></div>';}
+function renderOghOperationsDepartments(){const target=document.getElementById("opsDepartmentTable"),filter=document.getElementById("opsDepartmentFilter");if(!target||!filter||!oghOperationsCache)return;const selected=filter.value,subs=new Map(oghOperationsCache.subsidiaries.map(x=>[x.id,x.name])),rows=oghOperationsCache.departments.filter(x=>selected==="all"||x.subsidiary_id===selected);target.innerHTML=oghOpsTable(["Department","Subsidiary","Status","Description"],rows.map(x=>'<tr><td><strong>'+oghOpsEscape(x.name)+'</strong></td><td>'+oghOpsEscape(subs.get(x.subsidiary_id)||"Parent / unassigned")+'</td><td><span class="ops-status">'+oghOpsEscape(x.status||"not recorded")+'</span></td><td>'+oghOpsEscape(x.description||"No description recorded")+'</td></tr>'),"No department records are currently visible for this selection.");}
+async function loadOperationsControlCentre(){
+ const status=document.getElementById("opsLoadStatus");if(!status||!client||activePortalRole!=="ceo"||!activeSessionUserId)return;const refresh=document.getElementById("opsRefreshButton");if(refresh)refresh.disabled=true;status.textContent="Verifying OGH company, subsidiary, department and governance registers…";
+ ["opsSubsidiaryCount","opsDepartmentCount","opsBoardCount","opsResolutionCount"].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent="…";});
+ try{
+ const results=await Promise.all([
+ client.from("companies").select("id,legal_name,short_name,status").eq("id",OGH_PARENT_COMPANY_ID).single(),
+ client.from("subsidiaries").select("id,code,name,description,status").eq("company_id",OGH_PARENT_COMPANY_ID).order("name"),
+ client.from("departments").select("id,name,description,status,subsidiary_id").eq("company_id",OGH_PARENT_COMPANY_ID).order("name"),
+ client.from("ogh_board_members").select("id,full_name,role_title,director_category,status").eq("company_id",OGH_PARENT_COMPANY_ID).order("full_name"),
+ client.from("ogh_board_meetings").select("id,meeting_code,title,meeting_type,scheduled_at,status").eq("company_id",OGH_PARENT_COMPANY_ID).order("scheduled_at",{ascending:false}),
+ client.from("ogh_board_resolutions").select("id,resolution_code,title,status,approved_at,approval_reference").eq("company_id",OGH_PARENT_COMPANY_ID).order("created_at",{ascending:false})
+ ]);
+ for(const r of results)if(r.error)throw r.error;
+ const [company,subsidiaries,departments,boardMembers,meetings,resolutions]=results.map(r=>r.data||[]);
+ if(!company||company.id!==OGH_PARENT_COMPANY_ID||company.status!=="active")throw new Error("The registered OGH parent company could not be verified as active.");
+ const expected=["CAPITAL_MARKETS","FINANCIAL_SERVICES","TECHNOLOGIES","ENERGY","AGRI_VENTURES","HEALTHCARE","INFRASTRUCTURE","MEDIA"],codes=subsidiaries.map(x=>x.code),complete=expected.every(x=>codes.includes(x))&&new Set(codes).size===codes.length&&subsidiaries.length===8;
+ oghOperationsCache={subsidiaries,departments,boardMembers,meetings,resolutions};
+ const safe=oghOpsEscape;
+ document.getElementById("opsCompanyName").textContent=company.legal_name+" · "+company.status;
+ document.getElementById("opsLastChecked").textContent="Verified "+new Date().toLocaleString()+" · "+(complete?"Eight expected subsidiary codes present":"Subsidiary register requires reconciliation");
+ document.getElementById("opsSubsidiaryCount").textContent=String(subsidiaries.length);
+ document.getElementById("opsDepartmentCount").textContent=String(departments.length);
+ document.getElementById("opsBoardCount").textContent=String(boardMembers.filter(x=>x.status==="active").length);
+ document.getElementById("opsResolutionCount").textContent=String(resolutions.filter(x=>x.status==="approved").length);
+ document.getElementById("opsSubsidiaryTable").innerHTML=oghOpsTable(["Subsidiary record","Registry code","OGH record status"],subsidiaries.map(x=>'<tr><td><strong>'+safe(x.name)+'</strong><div class="ops-muted">'+safe(x.description||"Description not recorded")+'</div></td><td>'+safe(x.code)+'</td><td><span class="ops-status">'+safe(x.status)+'</span></td></tr>'),"No subsidiary records are visible.");
+ const filter=document.getElementById("opsDepartmentFilter"),previous=filter.value;filter.innerHTML='<option value="all">All subsidiaries</option>'+subsidiaries.map(x=>'<option value="'+safe(x.id)+'">'+safe(x.name)+'</option>').join("");filter.value=previous==="all"||subsidiaries.some(x=>x.id===previous)?previous:"all";renderOghOperationsDepartments();
+ document.getElementById("opsMeetingTable").innerHTML=oghOpsTable(["Meeting","Type","Scheduled","Status"],meetings.map(x=>'<tr><td><strong>'+safe(x.title||x.meeting_code||"Untitled meeting")+'</strong><div class="ops-muted">'+safe(x.meeting_code||"No reference")+'</div></td><td>'+safe(String(x.meeting_type||"other").replace(/_/g," "))+'</td><td>'+safe(oghOpsDate(x.scheduled_at))+'</td><td><span class="ops-status">'+safe(x.status)+'</span></td></tr>'),"No board or executive meetings have been recorded.");
+ document.getElementById("opsResolutionTable").innerHTML=oghOpsTable(["Resolution","Status","Approved","Reference"],resolutions.map(x=>'<tr><td><strong>'+safe(x.title||x.resolution_code||"Untitled resolution")+'</strong><div class="ops-muted">'+safe(x.resolution_code||"No reference")+'</div></td><td><span class="ops-status">'+safe(x.status)+'</span></td><td>'+safe(oghOpsDate(x.approved_at))+'</td><td>'+safe(x.approval_reference||"Not recorded")+'</td></tr>'),"No board resolutions have been recorded.");
+ status.textContent=(complete?"Registry verification passed. ":"Warning: subsidiary register needs reconciliation. ")+subsidiaries.length+" subsidiaries, "+departments.length+" departments, "+boardMembers.length+" board-member records, "+meetings.length+" meetings and "+resolutions.length+" resolutions retrieved. Read-only mode.";
+ }catch(error){oghOperationsCache=null;document.getElementById("opsCompanyName").textContent="OGH company verification unavailable";document.getElementById("opsLastChecked").textContent="No verified data displayed";["opsSubsidiaryTable","opsDepartmentTable","opsMeetingTable","opsResolutionTable"].forEach(id=>{const e=document.getElementById(id);if(e)e.innerHTML='<div class="ops-empty">Records unavailable. No sample data has been substituted.</div>';});status.textContent="The control centre could not verify the required records under the current CEO session. "+(error.message||"Database request failed.");["opsSubsidiaryCount","opsDepartmentCount","opsBoardCount","opsResolutionCount"].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent="—";});console.error("OGH Governance & Operations Control Centre:",error);}
+ finally{if(refresh)refresh.disabled=false;}
+}
+document.getElementById("opsRefreshButton")?.addEventListener("click",loadOperationsControlCentre);
+document.getElementById("opsDepartmentFilter")?.addEventListener("change",renderOghOperationsDepartments);
 
 /* OGH CORPORATE ROADMAP — LIVE PRODUCTION DATABASE READS */
 async function loadCorporateRoadmap(user) {
