@@ -3205,7 +3205,7 @@ function showDashboard(user, profile) {
   const roleLabel = roleLabels[activePortalRole] || "Verified OGH Account";
   document.getElementById("welcomeUser").textContent = name + " · " + title + " · " + roleLabel + " · " + emailStatus;
   applyPortalNavigation(activePortalRole);
-  openDashboardView("homeView");
+  openDashboardView(activePortalRole==="public"?"publicView":"homeView");
 }
 
 function showAuthentication() {
