@@ -4564,8 +4564,11 @@ document.addEventListener("submit",async event=>{
     setStatus("Background photo saved on this device and applied to Home and HR.");
   };
   try{
-    const saved=localStorage.getItem(storageKey);
-    if(saved&&saved.startsWith("data:image/"))applyImage(saved);
+    const saved=localStorage.getItem(storageKey)||localStorage.getItem("ogh.hrDashboardBackground.v1");
+    if(saved&&saved.startsWith("data:image/")){
+      if(!localStorage.getItem(storageKey))localStorage.setItem(storageKey,saved);
+      applyImage(saved);
+    }
   }catch(error){setStatus("Local photo storage is unavailable in this browser.");}
   [homeButton,hrButton].filter(Boolean).forEach(button=>button.addEventListener("click",()=>input.click()));
   input.addEventListener("change",()=>{
