@@ -53,9 +53,18 @@ jobs:
               "https://zkccbcyoomkyzktjpkfv.supabase.co",
               "file_000000008fa88210a2e2bb579e36a595.png",
               "file_00000000fca471fba5edec04a19f449c.png",
+              'id="heroPhotoChoose"', 'id="heroPhotoStatus"',
+              'id="hrPhotoChoose"', 'id="hrPhotoInput"',
+              "ogh.dashboardBackground.v2",
+              "ogh.hrDashboardBackground.v1",
+              "var(--executive-hero-image",
+              "setupSharedDashboardPhotoPicker",
           ]
           for marker in required:
               assert marker in html, f"Required OGH feature or reference missing: {marker}"
+
+          assert html.index('id="executiveHero"') < html.index('id="hrPhotoInput"'), "Shared photo input must be outside the hidden HR view so Home can open it"
+          assert "heroPhotoChoose" in html and "hrPhotoChoose" in html, "Both Home and HR photo controls must remain available"
 
           assets = [
               "file_000000008fa88210a2e2bb579e36a595.png",
