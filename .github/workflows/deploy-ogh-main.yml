@@ -146,7 +146,12 @@ jobs:
       - name: Upload the validated Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
+          name: ogh-main-pages-${{ github.run_id }}-${{ github.run_attempt }}
           path: _site
+      - name: Allow Pages artifact metadata to propagate
+        run: sleep 10
       - name: Deploy the Main website
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: ogh-main-pages-${{ github.run_id }}-${{ github.run_attempt }}
