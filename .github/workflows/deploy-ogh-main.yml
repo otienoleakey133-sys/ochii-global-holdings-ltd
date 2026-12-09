@@ -46,7 +46,7 @@ jobs:
           CheckHTML().feed(html)
 
           required = [
-              "portal-choice-grid", "Public Account", "Stakeholder Account",
+              "portal-choice-grid", "Stakeholder Account",
               "Employee Account", "CEO Account", "Access requirements:",
               "ceoOfficeView", 'id="hrView"', "CEO Command Centre",
               "heroPhotoChoose", "hrPhotoChoose", "ogh_listing_requirements",
@@ -59,12 +59,9 @@ jobs:
               "ogh.hrDashboardBackground.v1",
               "var(--executive-hero-image",
               "setupSharedDashboardPhotoPicker",
-              'id="publicView"', 'public: ["publicView"]',
-              'data-view="publicView"', "Public Information Portal",
               "OGH Capital Markets", "OGH Financial Services",
               "OGH Healthcare Group", "OGH Infrastructure",
               "OGH Agri Ventures", "OGH Technologies", "OGH Energy", "OGH Media",
-              "No financial performance, client numbers, employee totals, investment returns or operating results",
           ]
           for marker in required:
               assert marker in html, f"Required OGH feature or reference missing: {marker}"
@@ -72,14 +69,9 @@ jobs:
           assert html.index('id="executiveHero"') < html.index('id="hrPhotoInput"'), "Shared photo input must be outside the hidden HR view so Home can open it"
           assert "heroPhotoChoose" in html and "hrPhotoChoose" in html, "Both Home and HR photo controls must remain available"
 
-          public_branch = html.index('if(selectedPortal==="public"){')
-          company_lookup = html.index('const companyId="6b643edf-ec87-49ef-aa30-07b698df8b95"', public_branch)
-          assert public_branch < company_lookup, "Public portal must return before any private membership/company lookup"
-          public_block = html[public_branch:company_lookup]
-          assert "showDashboard(user,profileResult.data)" in public_block and "activePortalRole=" + '"public"' in public_block, "Verified public account must open the public-only dashboard"
-          assert "client.from(" not in public_block, "Public portal activation must not query private database registers"
-          assert 'const roleLabels = {public:"Verified OGH Public Account"' in html, "Public accounts must be labelled distinctly"
-          assert 'openDashboardView(activePortalRole==="public"?"publicView":"homeView")' in html, "Public accounts must land on the public-only view after sign-in"
+          assert "publicView" not in html and "Public Home" not in html, "Inactive Public Home must not be shipped"
+          assert 'data-portal="public"' not in html and 'signupForm' not in html, "Public self-registration must remain removed"
+          assert 'data-portal="stakeholder"' in html and 'data-portal="employee"' in html and 'data-portal="ceo"' in html, "Stakeholder, Employee and CEO portal choices must remain available"
 
           assets = [
               "file_000000008fa88210a2e2bb579e36a595.png",
