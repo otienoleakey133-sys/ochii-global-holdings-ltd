@@ -75,7 +75,7 @@ A read-only Supabase Security Advisor review on 2026-12-09 reported:
 - Six public `SECURITY DEFINER` helper functions executable by `authenticated`. These functions are referenced by existing RLS policies, so they must not be blindly revoked or changed.
 - Leaked-password protection disabled in Supabase Auth.
 
-These findings require a separate, dependency-aware security review. They were not changed as part of this release.
+These findings require a separate, dependency-aware security review. The audit-log client INSERT path has since been locked down in a separate migration; the six helper functions, four fail-closed tables and Auth password setting remain under review. See [OGH Security Hardening Review](OGH-SECURITY-HARDENING-REVIEW.md).
 
 ## Not yet activated
 
