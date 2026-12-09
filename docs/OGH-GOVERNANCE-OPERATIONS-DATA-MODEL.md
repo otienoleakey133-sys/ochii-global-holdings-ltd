@@ -116,7 +116,7 @@ Controls:
 
 ## 4. Audit and evidence requirements
 
-The existing `audit_logs` table is useful as a historical event register, but its current authenticated INSERT policy permits a signed-in user to submit rows that satisfy the policy. Therefore, it must not yet be described as a tamper-proof audit mechanism for sensitive governance decisions.
+The existing `audit_logs` table is currently read-only to authenticated clients: the direct INSERT policy and authenticated INSERT grant were removed in migration `20261209120033_ogh_audit_logs_client_insert_lockdown`. The SELECT policy remains. No trusted write pipeline has yet been implemented, so the table must not be described as an authoritative or complete audit mechanism for sensitive governance decisions.
 
 Before high-trust write workflows are enabled:
 1. Generate authoritative audit events inside trusted database transactions or an equivalently controlled server-side path.
@@ -125,6 +125,8 @@ Before high-trust write workflows are enabled:
 4. Prevent ordinary users and application roles from updating or deleting authoritative audit events.
 5. Define retention, evidence storage, access review and export procedures.
 6. Ensure a failed audit write causes the protected business transaction to fail rather than silently proceeding without an audit event.
+
+The authenticated direct INSERT path is already disabled. See [OGH Security Hardening Review](OGH-SECURITY-HARDENING-REVIEW.md) for the verified grant/policy checks and remaining work.
 
 Evidence files should use a private Storage bucket with scoped policies, metadata linking the evidence to its business record, and controlled retention. Public URLs must not be used for board papers, HR material, compliance evidence or sensitive approvals.
 
@@ -189,4 +191,4 @@ Until these decisions are documented, the application must not invent defaults.
 
 ## 9. Current release boundary
 
-The deployed Governance & Operations Control Centre remains a read-only register view. It does not create or approve board appointments, resolutions, executive actions, risk assessments, compliance assessments or delegated authority. No Supabase schema, policy, grant, Auth setting, Storage object or production record was changed during this design review.
+The deployed Governance & Operations Control Centre remains a read-only register view. It does not create or approve board appointments, resolutions, executive actions, risk assessments, compliance assessments or delegated authority. No governance schema, role, Auth setting, Storage object or production business record was changed during this design review. The separate audit-log lockdown migration is documented in [OGH Security Hardening Review](OGH-SECURITY-HARDENING-REVIEW.md).
