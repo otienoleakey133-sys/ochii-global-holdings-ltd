@@ -55,7 +55,7 @@ Kenyan location alone is not used to assume a reporting currency or accounting t
 
 ## Verification
 
-The schema was applied to the existing OGH Supabase project. Rolled-back tests under the authenticated owner context exercised finance-record creation, balanced journal posting, exact reversal posting, prevention of period closure with draft journals, overlapping-period rejection, posted-journal immutability, rejection of unbalanced posting, and draft-line deletion. Test transactions were rolled back; no test finance records or test audit events were retained.
+The schema was applied to the existing OGH Supabase project. Rolled-back tests under the authenticated owner context exercised finance-record creation, balanced journal posting, exact reversal posting, prevention of period closure with draft journals, overlapping-period rejection, posted-journal immutability, rejection of unbalanced posting, draft-line deletion, account-hierarchy cycle prevention, non-postable parent enforcement, and recording of the period-closing operator. A separate transaction confirmed finance record changes reached the audit log and creation events reached the immutable workflow-event table. Test transactions were rolled back; no test finance records or test audit events were retained.
 
 ## Remaining work in F1_FINANCE
 
