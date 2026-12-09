@@ -35,6 +35,7 @@ Establish the database foundation for group accounting, financial periods, the c
 - A reversal must reference an original posted journal and exactly reverse its amounts by account.
 - Journal lines can only be changed while their parent journal remains a draft.
 - Company-scoped foreign keys prevent cross-company journal/account/period references.
+- Account hierarchy controls prevent circular parent-child relationships and prevent a parent account from being made postable while it has children.
 - No second approver or additional employee account is required; the existing authorised single-operator owner path remains in place.
 
 ## Configuration intentionally not assumed
