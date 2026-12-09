@@ -59,7 +59,7 @@ jobs:
               "ogh.hrDashboardBackground.v1",
               "var(--executive-hero-image",
               "setupSharedDashboardPhotoPicker",
-              'id="publicView"', '"public": ["publicView"]',
+              'id="publicView"', 'public: ["publicView"]',
               'data-view="publicView"', "Public Information Portal",
               "OGH Capital Markets", "OGH Financial Services",
               "OGH Healthcare Group", "OGH Infrastructure",
