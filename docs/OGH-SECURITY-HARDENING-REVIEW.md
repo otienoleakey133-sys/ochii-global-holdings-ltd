@@ -76,14 +76,34 @@ Client privilege verification:
 
 The old public function objects were retained, but their EXECUTE privileges were revoked from `PUBLIC`, `anon` and `authenticated`. This is intentional: the existing membership-governance trigger functions are still SECURITY DEFINER functions owned by `postgres` and call `public.ogh_is_company_owner`; their definitions and triggers were not modified. The postgres owner retains the ability to execute its own function. The three membership guard trigger functions and four non-internal membership triggers remain present.
 
-A transaction-scoped authenticated-context smoke test using an existing active parent-level owner verified:
-- Auth context resolved successfully.
-- One company, all eight subsidiaries and the caller's membership row remained visible under RLS.
-- The relocated `is_group_admin` and `ogh_is_company_owner` helpers executed successfully and returned true for the test company.
+### Post-migration role and governance regression tests
+
+Read-only membership inventory at test time found exactly **one active membership**: one parent-level `owner`. The database contained one company, eight subsidiaries and zero departments. No employee, subsidiary-administrator, group-administrator or second-company membership existed to use as a genuine role fixture.
+
+Tests executed using transaction-scoped JWT claims and rolled-back operations:
+
+| Test | Result |
+|---|---|
+| Existing owner authenticated context resolves | PASS |
+| Owner sees the one company, eight subsidiaries and own membership under RLS | PASS |
+| Owner can access all eight existing subsidiary units | PASS |
+| Owner can manage all eight existing subsidiary units | PASS |
+| Owner helper checks for a nonexistent company | Denied as expected |
+| Owner helper checks for a nonexistent subsidiary UUID | Denied as expected |
+| Owner cannot administer an unassigned user | Denied as expected |
+| Unassigned authenticated identity sees zero companies, subsidiaries, memberships or departments | PASS |
+| Unassigned identity receives false from company access, group-admin, owner and user-admin helpers | PASS |
+| Delete last active parent-level owner | Blocked by expected trigger exception |
+| Suspend last active parent-level owner | Blocked by expected trigger exception |
+| Change last active parent-level owner role | Blocked by expected trigger exception |
+| Reassign membership identity through UPDATE | Blocked by expected trigger exception |
+| Unauthorised identity appoints a group administrator | Blocked by expected trigger exception |
+
+The trigger tests ran inside a transaction and were rolled back. A post-test inventory confirmed the original single membership and active owner remained, no test-user membership was persisted, and the eight subsidiary records were unchanged.
 
 The OGH frontend `index.html` was searched for direct RPC calls or references to these six helpers; none were found. The frontend continues to access tables under RLS rather than calling these helpers directly.
 
-**Test boundary:** this confirms schema relocation, grants, policy-reference migration and a parent-owner read-path smoke test. It is not a complete multi-role regression suite. Negative cross-company tests, employee/subsidiary-admin role tests and non-destructive membership-trigger behavior tests remain release gates. No membership data or trigger definitions were changed.
+**Test boundary:** owner and unassigned-identity behavior, existing subsidiary scope, nonexistent-company/unit denial and membership guard trigger protections have been tested. A genuine two-company isolation test and employee/subsidiary-administrator role tests cannot be run until legitimate test memberships/accounts exist. No test users, memberships, companies, subsidiaries, departments or business records were created.
 
 ## 3. Four RLS-enabled tables with no policies — intentionally fail-closed
 
@@ -119,7 +139,7 @@ Documentation: https://supabase.com/docs/guides/auth/password-security
 
 Before activating any governance writes:
 
-- Complete negative cross-company, employee, subsidiary-admin and membership-trigger regression tests for the relocated helpers.
+- Create approved non-production test identities/memberships for employee and subsidiary-administrator regression tests, then test genuine two-company isolation. The current database has only one active owner membership and one company, so those role and second-company cases remain untestable without fixtures.
 - Implement trusted, append-only audit event generation.
 - Review private HR table access, Storage evidence access and role assignment.
 - Confirm Auth password controls.
