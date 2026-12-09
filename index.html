@@ -1946,7 +1946,6 @@ button { font-size:12px; }
     <h2>Choose your OGH portal</h2>
     <p class="subtext">Select the account area that matches your formally approved relationship with Ochii Global Holdings Ltd. Choosing a portal does not grant access; OGH verifies your account and permissions after sign-in.</p>
     <div class="portal-choice-grid">
-      <article class="portal-choice"><h3>Public Account</h3><p>For visitors and members of the public seeking approved public information.</p><p><strong>Access requirements:</strong> verified email and completed public registration. The public information area is not yet published; sign-in will not open internal company, employee, financial or executive records.</p><button class="primary-btn" type="button" data-portal="public">Continue to Public</button></article>
       <article class="portal-choice"><h3>Stakeholder Account</h3><p>For investors, partners and other recognised OGH stakeholders.</p><p><strong>Access requirements:</strong> verified email, completed profile and a separately approved stakeholder entitlement with defined scope. A legacy viewer membership alone is not stakeholder approval. This portal remains unavailable until its approval and publication controls are implemented.</p><button class="primary-btn" type="button" data-portal="stakeholder">Continue to Stakeholder</button></article>
       <article class="portal-choice"><h3>Employee Account</h3><p>For OGH personnel with an authorised subsidiary assignment.</p><p><strong>Access requirements:</strong> verified email, completed profile and an active staff or manager membership resolving to exactly one subsidiary. HR and other restricted records require separate permissions.</p><button class="primary-btn" type="button" data-portal="employee">Continue to Employee</button></article>
       <article class="portal-choice portal-choice-ceo"><h3>CEO Account</h3><p>Restricted executive access for the formally appointed parent-company owner.</p><p><strong>Access requirements:</strong> verified email, completed profile and an active parent-level <em>owner</em> membership. This account cannot be self-selected through registration or granted by public signup.</p><button class="primary-btn" type="button" data-portal="ceo">Continue to CEO</button></article>
@@ -1980,53 +1979,7 @@ button { font-size:12px; }
 
     <div class="auth-links">
       <button class="link" type="button" data-screen="forgot">Forgot password?</button>
-      <button class="link" type="button" id="signupLink" data-screen="signup">Create a public account</button>
       <button class="link" type="button" data-screen="portal">Change portal</button>
-    </div>
-  </div>
-
-  <div id="signupScreen" class="hidden">
-    <h2>Create your account</h2>
-    <p class="subtext">
-      Register an account to begin accessing the OGH platform.
-    </p>
-
-    <form id="signupForm">
-      <div class="field">
-        <label for="signupName">Full name</label>
-        <input id="signupName" type="text"
-          placeholder="Your full name"
-          autocomplete="name" required>
-      </div>
-
-      <div class="field">
-        <label for="signupEmail">Email address</label>
-        <input id="signupEmail" type="email"
-          placeholder="name@example.com"
-          autocomplete="email" required>
-      </div>
-
-      <div class="field">
-        <label for="signupPassword">Create password</label>
-        <input id="signupPassword" type="password"
-          placeholder="At least 8 characters"
-          autocomplete="new-password" minlength="8" required>
-      </div>
-
-      <div class="field">
-        <label for="signupConfirm">Confirm password</label>
-        <input id="signupConfirm" type="password"
-          placeholder="Repeat your password"
-          autocomplete="new-password" minlength="8" required>
-      </div>
-
-      <button class="primary-btn" id="signupButton" type="submit">
-        Create account
-      </button>
-    </form>
-
-    <div class="auth-links">
-      <button class="link" type="button" data-screen="login">Back to sign in</button>
     </div>
   </div>
 
@@ -2188,60 +2141,6 @@ button { font-size:12px; }
       unavailable until their source records and access controls are implemented.
     </div>
 
-  </section>
-
-  <!-- PUBLIC INFORMATION PORTAL: STATIC, APPROVED PUBLIC-FACING CONTENT ONLY -->
-  <section id="publicView" class="dashboard-view" aria-label="OGH public information">
-    <section class="welcome">
-      <div class="eyebrow">Public Information Portal</div>
-      <h1>Welcome to Ochii Global Holdings Ltd.</h1>
-      <p>Strategic Capital &amp; Innovation</p>
-      <p>Explore OGH's stated group vision, portfolio areas and approach to responsible long-term growth.</p>
-    </section>
-
-    <section class="executive-hero" aria-label="OGH public corporate introduction">
-      <div class="executive-hero-content">
-        <p class="executive-hero-kicker">Monitor · Manage · Grow</p>
-        <h2>One Vision. Multiple Sectors. A Greater Future.</h2>
-        <p>A diversified group platform bringing together capital, financial services, technology and real-economy development ambitions.</p>
-      </div>
-    </section>
-
-    <div class="section-heading"><h2>About OGH</h2><span>Corporate overview</span></div>
-    <section class="content-panel">
-      <h3>Our vision and approach</h3>
-      <p>Ochii Global Holdings Ltd. is developing a multi-sector group platform under the strategic engine of Strategic Capital &amp; Innovation. Its stated principles are discipline, innovation, leadership, integrity, long-term thinking and strategic growth.</p>
-      <p>This portal provides general corporate information only. It does not represent an offer of securities, an invitation to invest, a solicitation of deposits, or a claim that any regulated service is licensed or currently operating.</p>
-    </section>
-
-    <div class="section-heading"><h2>Group portfolio areas</h2><span>Eight stated business areas</span></div>
-    <section class="subsidiary-grid" aria-label="OGH portfolio areas">
-      <article class="sub-card"><div class="sub-card-icon">📈</div><h3>OGH Capital Markets</h3><p>Capital markets research, investment strategy and market-related opportunities.</p></article>
-      <article class="sub-card"><div class="sub-card-icon">🏦</div><h3>OGH Financial Services</h3><p>Financial services development and financial solutions, subject to applicable approvals.</p></article>
-      <article class="sub-card"><div class="sub-card-icon">🏥</div><h3>OGH Healthcare Group</h3><p>Healthcare development, care delivery concepts and medical innovation.</p></article>
-      <article class="sub-card"><div class="sub-card-icon">🏗️</div><h3>OGH Infrastructure</h3><p>Infrastructure, engineering, construction and development initiatives.</p></article>
-      <article class="sub-card"><div class="sub-card-icon">🌱</div><h3>OGH Agri Ventures</h3><p>Agriculture, food systems, agribusiness and value-chain development.</p></article>
-      <article class="sub-card"><div class="sub-card-icon">💻</div><h3>OGH Technologies</h3><p>Technology, digital systems, software and innovation capabilities.</p></article>
-      <article class="sub-card"><div class="sub-card-icon">⚡</div><h3>OGH Energy</h3><p>Energy development and sustainable power opportunities.</p></article>
-      <article class="sub-card"><div class="sub-card-icon">🎥</div><h3>OGH Media</h3><p>Media, communications, publishing and content development.</p></article>
-    </section>
-
-    <section class="content-panel">
-      <h3>Corporate status and disclosures</h3>
-      <p>The portfolio areas above describe OGH's stated group structure. Their inclusion here does not establish separate legal incorporation, regulatory authorisation, funding, active operations or commercial availability. Formal disclosures will be published only after verification and approval.</p>
-      <p>No financial performance, client numbers, employee totals, investment returns or operating results are published in this portal because verified public disclosure data has not yet been approved.</p>
-    </section>
-
-    <section class="content-panel">
-      <h3>Stakeholder access</h3>
-      <p>Investor, partner and other stakeholder information is not available through this public area. A separate stakeholder portal is being prepared with invitation-based approval, defined access scope and controlled disclosures.</p>
-      <p>OGH has not published an investment offer or open investment application through this portal.</p>
-    </section>
-
-    <section class="content-panel">
-      <h3>Contact and enquiries</h3>
-      <p>Official public contact channels have not yet been assigned for publication. Please do not treat this portal as a channel for submitting sensitive personal, financial or investment information.</p>
-    </section>
   </section>
 
   <!-- BUSINESSES -->
@@ -3095,7 +2994,6 @@ button { font-size:12px; }
 
 <nav class="main-navigation" aria-label="Main dashboard navigation">
   <button class="nav-item active" type="button" data-view="homeView"><span>⌂</span>Home</button>
-  <button class="nav-item" type="button" data-view="publicView" data-required-role="public"><span>⌂</span>Public Home</button>
   <button class="nav-item" type="button" data-view="businessesView"><span>▦</span>Assets</button>
   <button class="nav-item" type="button" data-view="reportsView"><span>▤</span>Reports</button>
   <button class="nav-item" type="button" data-view="moreView"><span>☰</span>More</button>
@@ -3132,7 +3030,6 @@ const messageBox = document.getElementById("messageBox");
 const screens = [
   "portalScreen",
   "loginScreen",
-  "signupScreen",
   "forgotScreen",
   "resetScreen"
 ];
@@ -3176,7 +3073,6 @@ let activePortalMembership = null;
 let activePortalRole = null;
 
 const PORTAL_VIEW_ACCESS = {
-  public: ["publicView"],
   ceo: ["homeView","businessesView","subsidiaryDashboardView","structureView","departmentsView","projectsView","hrView","reportsView","auditView","moreView","ceoOfficeView","operationsView","tradingView","settingsView"],
   employee: ["homeView","businessesView","subsidiaryDashboardView","departmentsView","projectsView","hrView","reportsView","moreView","tradingView","settingsView"]
 };
@@ -3201,11 +3097,11 @@ function showDashboard(user, profile) {
   const name = profile.full_name || user.email || "OGH user";
   const title = profile.job_title || "Authorised account";
   const emailStatus = user.email_confirmed_at ? "Email verified" : "Email confirmation pending";
-  const roleLabels = {public:"Verified OGH Public Account",ceo:"Verified OGH CEO / Parent Owner",employee:"Verified OGH Employee"};
+  const roleLabels = {ceo:"Verified OGH CEO / Parent Owner",employee:"Verified OGH Employee"};
   const roleLabel = roleLabels[activePortalRole] || "Verified OGH Account";
   document.getElementById("welcomeUser").textContent = name + " · " + title + " · " + roleLabel + " · " + emailStatus;
   applyPortalNavigation(activePortalRole);
-  openDashboardView(activePortalRole==="public"?"publicView":"homeView");
+  openDashboardView("homeView");
 }
 
 function showAuthentication() {
@@ -3231,7 +3127,6 @@ function getErrorMessage(error) {
 function openDashboardView(viewId) {
 
   const allowedViews = [
-    "publicView",
     "homeView",
     "businessesView",
     "subsidiaryDashboardView",
@@ -3265,7 +3160,7 @@ function openDashboardView(viewId) {
     selectedView.classList.add("active");
   }
 
-  const topLevelViews=["publicView","homeView","businessesView","reportsView","moreView"];
+  const topLevelViews=["homeView","businessesView","reportsView","moreView"];
   const navTarget=topLevelViews.includes(viewId)?viewId:(viewId==="subsidiaryDashboardView"?"businessesView":"moreView");
   const selectedButton=document.querySelector('.nav-item[data-view="'+navTarget+'"]');
 
@@ -3530,18 +3425,11 @@ document.addEventListener("click",event=>{
   const button=event.target.closest("[data-portal]");
   if(!button)return;
   selectedPortal=button.dataset.portal;
-  const labels={public:"Public",stakeholder:"Stakeholder",employee:"Employee",ceo:"CEO"};
+  const labels={stakeholder:"Stakeholder",employee:"Employee",ceo:"CEO"};
   document.getElementById("loginHeading").textContent=labels[selectedPortal]+" portal sign-in";
-  document.getElementById("loginDescription").textContent=selectedPortal==="public"?"Sign in with your verified public account. Public access is limited to approved corporate information and does not grant access to internal OGH records.":"Sign in with the verified email and password registered to your "+labels[selectedPortal].toLowerCase()+" account. OGH will check the required active appointment before allowing access.";
-  const signup=document.getElementById("signupLink");
-  if(signup){signup.hidden=selectedPortal!=="public";signup.textContent="Create a public account";}
+  document.getElementById("loginDescription").textContent="Sign in with the verified email and password registered to your "+labels[selectedPortal].toLowerCase()+" account. OGH will check the required active appointment before allowing access.";
   showScreen("loginScreen");
 });
-document.getElementById("signupLink")?.addEventListener("click",event=>{
-  if(selectedPortal!=="public"){event.preventDefault();showMessage("Self-registration is available only for the Public Account. Stakeholder and Employee accounts require an OGH-approved appointment.");}
-});
-
-
 /* OGH GOVERNANCE & OPERATIONS CONTROL CENTRE — VERIFIED READ-ONLY RELEASE */
 let oghOperationsCache=null;
 const OGH_PARENT_COMPANY_ID="6b643edf-ec87-49ef-aa30-07b698df8b95";
@@ -3755,89 +3643,6 @@ document.getElementById("loginForm")
   }
 });
 
-/* CREATE ACCOUNT */
-
-document.getElementById("signupForm")
-.addEventListener("submit",async function(event) {
-
-  event.preventDefault();
-  clearMessage();
-
-  if (!client) {
-    showMessage("Supabase is not connected. Refresh the page.");
-    return;
-  }
-
-  const name =
-    document.getElementById("signupName").value.trim();
-
-  const email =
-    document.getElementById("signupEmail").value.trim();
-
-  const password =
-    document.getElementById("signupPassword").value;
-
-  const confirmPassword =
-    document.getElementById("signupConfirm").value;
-
-  if (password.length < 8) {
-    showMessage("Your password must contain at least 8 characters.");
-    return;
-  }
-
-  if (password !== confirmPassword) {
-    showMessage("The passwords do not match.");
-    return;
-  }
-
-  setLoading(
-    "signupButton",true,"Creating account...","Create account"
-  );
-
-  try {
-
-    const {data,error} = await client.auth.signUp({
-      email,
-      password,
-      options:{
-        data:{
-          full_name:name
-        },
-        emailRedirectTo:SITE_URL
-      }
-    });
-
-    if (error) throw error;
-
-    if (data.session && data.user) {
-
-      // The central auth listener verifies the profile and owner membership.
-
-    } else {
-
-      showMessage(
-        "Your registration request was received. Check your email for the confirmation link before signing in.",
-        "success"
-      );
-
-      document.getElementById("loginEmail").value = email;
-      showScreen("loginScreen");
-    }
-
-  } catch(error) {
-
-    showMessage(
-      "Account creation failed: " + getErrorMessage(error)
-    );
-
-  } finally {
-
-    setLoading(
-      "signupButton",false,"Creating account...","Create account"
-    );
-  }
-});
-
 /* FORGOT PASSWORD */
 
 document.getElementById("forgotForm")
@@ -4019,14 +3824,6 @@ async function activateVerifiedSession(user) {
     const authenticatedEmail=String(user.email||"").trim().toLowerCase();
     const profileEmail=String(profileResult.data.email||"").trim().toLowerCase();
     if(!authenticatedEmail||!profileEmail||profileEmail!==authenticatedEmail) throw new Error("Your profile email does not match your confirmed sign-in email.");
-    if(selectedPortal==="public"){
-      if(token!==sessionActivationToken)return;
-      activePortalMembership=null;
-      activePortalRole="public";
-      clearMessage();
-      showDashboard(user,profileResult.data);
-      return;
-    }
     if(selectedPortal==="stakeholder") throw new Error("The Stakeholder portal is temporarily unavailable while its separate publication area and database access controls are being completed. No internal dashboard or company records have been opened.");
     const companyId="6b643edf-ec87-49ef-aa30-07b698df8b95";
     let membershipQuery=client.from("memberships").select("id,role,status,subsidiary_id").eq("user_id",user.id).eq("company_id",companyId).eq("status","active");
