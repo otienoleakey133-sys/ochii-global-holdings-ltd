@@ -2095,7 +2095,8 @@ button { font-size:12px; }
     <h2>Choose your OGH portal</h2>
     <p class="subtext">Select the account area that matches your formally approved relationship with Ochii Global Holdings Ltd. Choosing a portal does not grant access; OGH verifies your account and permissions after sign-in.</p>
     <div class="portal-choice-grid">
-      <article class="portal-choice"><h3>Stakeholder Account</h3><p>For investors, partners and other recognised OGH stakeholders.</p><p><strong>Access requirements:</strong> verified email, completed profile and a separately approved stakeholder entitlement with defined scope. A legacy viewer membership alone is not stakeholder approval. This portal remains unavailable until its approval and publication controls are implemented.</p><button class="primary-btn" type="button" data-portal="stakeholder">Continue to Stakeholder</button></article>
+      <article class="portal-choice"><h3>Public Account</h3><p>For visitors who want an account to access information approved for public release.</p><p><strong>Access requirements:</strong> verified email. Registration does not grant access to internal company, employee, financial or stakeholder records.</p><button class="primary-btn" type="button" data-portal="public">Continue to Public</button></article>
+      <article class="portal-choice"><h3>Stakeholder Account</h3><p>For investors, partners and other people applying for recognised OGH stakeholder access.</p><p><strong>Access requirements:</strong> verified email, a submitted application and separate OGH approval. Private stakeholder information remains restricted until the relevant access scope is configured.</p><button class="primary-btn" type="button" data-portal="stakeholder">Continue to Stakeholder</button></article>
       <article class="portal-choice"><h3>Employee Account</h3><p>For OGH personnel with an authorised subsidiary assignment.</p><p><strong>Access requirements:</strong> verified email, completed profile and an active staff or manager membership resolving to exactly one subsidiary. HR and other restricted records require separate permissions.</p><button class="primary-btn" type="button" data-portal="employee">Continue to Employee</button></article>
       <article class="portal-choice portal-choice-ceo"><h3>CEO Account</h3><p>Restricted executive access for the formally appointed parent-company owner.</p><p><strong>Access requirements:</strong> verified email, completed profile and an active parent-level <em>owner</em> membership. This account cannot be self-selected through registration or granted by public signup.</p><button class="primary-btn" type="button" data-portal="ceo">Continue to CEO</button></article>
     </div>
@@ -2127,9 +2128,23 @@ button { font-size:12px; }
     </form>
 
     <div class="auth-links">
+      <button class="link" type="button" data-screen="register" id="createAccountLink">Create account</button>
       <button class="link" type="button" data-screen="forgot">Forgot password?</button>
       <button class="link" type="button" data-screen="portal">Change portal</button>
     </div>
+  </div>
+
+  <div id="registerScreen" class="hidden">
+    <h2 id="registerHeading">Create your OGH account</h2>
+    <p id="registerDescription" class="subtext">Use your own details. Your portal choice does not grant permissions.</p>
+    <form id="registerForm">
+      <div class="field"><label for="registerFullName">Full name</label><input id="registerFullName" type="text" maxlength="160" autocomplete="name" required></div>
+      <div class="field"><label for="registerEmail">Email address</label><input id="registerEmail" type="email" maxlength="254" autocomplete="email" required></div>
+      <div class="field"><label for="registerPassword">Password</label><input id="registerPassword" type="password" minlength="8" autocomplete="new-password" required></div>
+      <div class="field"><label for="registerConfirmPassword">Confirm password</label><input id="registerConfirmPassword" type="password" minlength="8" autocomplete="new-password" required></div>
+      <button class="primary-btn" id="registerButton" type="submit">Create account securely</button>
+    </form>
+    <div class="auth-links"><button class="link" type="button" data-screen="login">Back to sign in</button><button class="link" type="button" data-screen="portal">Change portal</button></div>
   </div>
 
   <div id="forgotScreen" class="hidden">
@@ -2217,6 +2232,24 @@ button { font-size:12px; }
 <main class="dashboard-content">
 
   <!-- HOME -->
+
+  <section id="publicView" class="dashboard-view" aria-live="polite">
+    <div class="section-heading"><h2>Public Information Centre</h2><span>Public access</span></div>
+    <section class="content-panel"><h3>Welcome to Ochii Global Holdings Ltd.</h3><p>This is the public information area. It will display corporate information and announcements that OGH has deliberately approved for public release.</p><p id="publicReleaseStatus">No public information releases have been published in this portal yet.</p></section>
+    <div class="foundation-note"><strong>Privacy boundary:</strong> Public accounts cannot access internal corporate registers, employee records, financial workspaces, shareholder records or stakeholder applications.</div>
+  </section>
+
+  <section id="stakeholderView" class="dashboard-view" aria-live="polite">
+    <div class="section-heading"><h2>Stakeholder Portal</h2><span>Application &amp; approved information</span></div>
+    <section class="content-panel"><h3>Stakeholder access application</h3><p>Submit an application for OGH to review. Submitting an application does not create an investment, partnership, ownership interest or entitlement to confidential information.</p><div id="stakeholderApplicationStatus" role="status" aria-live="polite">Checking your application…</div>
+      <form id="stakeholderApplicationForm" class="unit-create-form" hidden>
+        <label>Contact phone (optional)<input name="phone" type="tel" maxlength="40" autocomplete="tel" placeholder="Your contact number"></label>
+        <label>Area of interest (optional)<textarea name="investment_interest" rows="3" maxlength="2000" placeholder="Briefly describe your interest in OGH"></textarea></label>
+        <button type="submit">Submit stakeholder application</button><p data-form-message role="status" aria-live="polite"></p>
+      </form>
+    </section>
+    <div class="foundation-note"><strong>Confidentiality boundary:</strong> Private stakeholder information will only appear after OGH verifies the application, defines the permitted scope and publishes the relevant material. No other stakeholder’s application or personal information is visible here.</div>
+  </section>
 
   <section id="homeView" class="dashboard-view active">
 
@@ -3595,6 +3628,7 @@ const messageBox = document.getElementById("messageBox");
 const screens = [
   "portalScreen",
   "loginScreen",
+  "registerScreen",
   "forgotScreen",
   "resetScreen"
 ];
@@ -3638,6 +3672,8 @@ let activePortalMembership = null;
 let activePortalRole = null;
 
 const PORTAL_VIEW_ACCESS = {
+  public: ["publicView"],
+  stakeholder: ["stakeholderView"],
   ceo: ["homeView","businessesView","subsidiaryDashboardView","structureView","departmentsView","projectsView","hrView","reportsView","auditView","moreView","ceoOfficeView","operationsView","tradingView","settingsView"],
   employee: ["homeView","businessesView","subsidiaryDashboardView","departmentsView","projectsView","hrView","reportsView","moreView","tradingView","settingsView"]
 };
@@ -3662,11 +3698,13 @@ function showDashboard(user, profile) {
   const name = profile.full_name || user.email || "OGH user";
   const title = profile.job_title || "Authorised account";
   const emailStatus = user.email_confirmed_at ? "Email verified" : "Email confirmation pending";
-  const roleLabels = {ceo:"Verified OGH CEO / Parent Owner",employee:"Verified OGH Employee"};
+  const roleLabels = {ceo:"Verified OGH CEO / Parent Owner",employee:"Verified OGH Employee",public:"Public account",stakeholder:"Stakeholder applicant"};
   const roleLabel = roleLabels[activePortalRole] || "Verified OGH Account";
   document.getElementById("welcomeUser").textContent = name + " · " + title + " · " + roleLabel + " · " + emailStatus;
+  const topSubtitle=document.querySelector(".top-brand small");
+  if(topSubtitle)topSubtitle.textContent=activePortalRole==="public"?"Public Information Centre":activePortalRole==="stakeholder"?"Stakeholder Portal":"Executive Command Centre";
   applyPortalNavigation(activePortalRole);
-  openDashboardView("homeView");
+  openDashboardView(activePortalRole==="public"?"publicView":activePortalRole==="stakeholder"?"stakeholderView":"homeView");
 }
 
 function showAuthentication() {
@@ -3996,9 +4034,10 @@ document.addEventListener("click",event=>{
   const button=event.target.closest("[data-portal]");
   if(!button)return;
   selectedPortal=button.dataset.portal;
-  const labels={stakeholder:"Stakeholder",employee:"Employee",ceo:"CEO"};
+  const labels={public:"Public",stakeholder:"Stakeholder",employee:"Employee",ceo:"CEO"};
   document.getElementById("loginHeading").textContent=labels[selectedPortal]+" portal sign-in";
-  document.getElementById("loginDescription").textContent="Sign in with the verified email and password registered to your "+labels[selectedPortal].toLowerCase()+" account. OGH will check the required active appointment before allowing access.";
+  document.getElementById("loginDescription").textContent=selectedPortal==="public"?"Sign in to view information that OGH has approved for public release.":selectedPortal==="stakeholder"?"Sign in to submit or review your stakeholder application. Approval is required before private stakeholder information can be accessed.":"Sign in with the verified email and password registered to your "+labels[selectedPortal].toLowerCase()+" account. OGH will check the required active appointment before allowing access.";
+  const createLink=document.getElementById("createAccountLink");if(createLink)createLink.hidden=!["public","stakeholder"].includes(selectedPortal);
   showScreen("loginScreen");
 });
 /* OGH GOVERNANCE & OPERATIONS CONTROL CENTRE — VERIFIED READ-ONLY RELEASE */
@@ -4181,6 +4220,23 @@ document.getElementById("settingsPasswordForm")?.addEventListener("submit",async
   }finally{button.disabled=false;}
 });
 
+/* ACCOUNT REGISTRATION — PUBLIC AND STAKEHOLDER ONLY */
+document.getElementById("registerForm")?.addEventListener("submit",async function(event){
+  event.preventDefault();clearMessage();
+  if(!client){showMessage("Supabase is not connected. Refresh the page.");return;}
+  if(!["public","stakeholder"].includes(selectedPortal)){showMessage("Self-registration is available only for Public and Stakeholder accounts.");showScreen("loginScreen");return;}
+  const fullName=document.getElementById("registerFullName").value.trim(),email=document.getElementById("registerEmail").value.trim().toLowerCase(),password=document.getElementById("registerPassword").value,confirmation=document.getElementById("registerConfirmPassword").value;
+  if(fullName.length<2){showMessage("Enter your full name.");return;}if(password.length<8){showMessage("Use a password containing at least 8 characters.");return;}if(password!==confirmation){showMessage("The passwords do not match.");return;}
+  setLoading("registerButton",true,"Creating account…","Create account securely");
+  try{
+    const {data,error}=await client.auth.signUp({email,password,options:{data:{full_name:fullName},emailRedirectTo:SITE_URL}});
+    if(error)throw error;if(!data?.user)throw new Error("The authentication service did not return a new account.");
+    document.getElementById("loginEmail").value=email;document.getElementById("loginPassword").value="";showScreen("loginScreen");
+    showMessage("Account created. Check your email and confirm your address before signing in. Your account has not been granted employee, stakeholder or CEO privileges. "+(selectedPortal==="stakeholder"?"After confirmation, sign in to submit your stakeholder application.":"After confirmation, sign in to view the public information area."),"success");
+  }catch(error){showMessage("Account creation failed: "+getErrorMessage(error));}
+  finally{setLoading("registerButton",false,"Creating account…","Create account securely");}
+});
+
 /* LOGIN */
 
 document.getElementById("loginForm")
@@ -4358,7 +4414,8 @@ document.querySelectorAll("[data-screen]")
   button.addEventListener("click",function() {
 
     const screen = this.getAttribute("data-screen");
-
+    if(screen==="register"&&!["public","stakeholder"].includes(selectedPortal)){showMessage("Account creation is available only for Public and Stakeholder portals.");return;}
+    if(screen==="register"){const label=selectedPortal==="public"?"Public":"Stakeholder";document.getElementById("registerHeading").textContent="Create your "+label+" account";document.getElementById("registerDescription").textContent=selectedPortal==="public"?"Create an account to access approved public releases only.":"Create an account first, confirm your email, then sign in to submit a stakeholder application. Approval is required for private stakeholder access.";}
     showScreen(screen + "Screen");
   });
 });
@@ -4413,7 +4470,8 @@ async function activateVerifiedSession(user) {
     const authenticatedEmail=String(user.email||"").trim().toLowerCase();
     const profileEmail=String(profileResult.data.email||"").trim().toLowerCase();
     if(!authenticatedEmail||!profileEmail||profileEmail!==authenticatedEmail) throw new Error("Your profile email does not match your confirmed sign-in email.");
-    if(selectedPortal==="stakeholder") throw new Error("The Stakeholder portal is temporarily unavailable while its separate publication area and database access controls are being completed. No internal dashboard or company records have been opened.");
+    if(selectedPortal==="public") {if(token!==sessionActivationToken)return;activePortalMembership=null;activePortalRole="public";clearMessage();showDashboard(user,profileResult.data);return;}
+    if(selectedPortal==="stakeholder") {if(token!==sessionActivationToken)return;activePortalMembership=null;activePortalRole="stakeholder";clearMessage();showDashboard(user,profileResult.data);await loadStakeholderPortal(user,profileResult.data);return;}
     const companyId="6b643edf-ec87-49ef-aa30-07b698df8b95";
     let membershipQuery=client.from("memberships").select("id,role,status,subsidiary_id").eq("user_id",user.id).eq("company_id",companyId).eq("status","active");
     if(selectedPortal==="ceo") membershipQuery=membershipQuery.eq("role","owner").is("subsidiary_id",null);
@@ -4457,6 +4515,32 @@ async function activateVerifiedSession(user) {
     showScreen("loginScreen"); showMessage("Account verification failed: "+getErrorMessage(error));
   }
 }
+
+/* STAKEHOLDER APPLICATION — SELF-SERVICE, RLS-RESTRICTED */
+async function loadStakeholderPortal(user,profile){
+  const status=document.getElementById("stakeholderApplicationStatus"),form=document.getElementById("stakeholderApplicationForm");
+  if(!client||!user||!status||!form||activePortalRole!=="stakeholder")return;
+  status.textContent="Checking your stakeholder application…";form.hidden=true;
+  try{
+    const result=await client.from("investor_applications").select("id,status,created_at").eq("user_id",user.id).maybeSingle();
+    if(result.error)throw result.error;
+    if(!result.data){status.textContent="No application has been submitted from this account. Complete the optional details below and submit your application.";form.hidden=false;return;}
+    const labels={pending:"Pending review",under_review:"Under review",approved:"Approved",declined:"Not approved"};
+    status.textContent="Application status: "+(labels[result.data.status]||"Status unavailable")+". Submitted: "+(result.data.created_at?new Date(result.data.created_at).toLocaleString():"date not recorded")+". "+(result.data.status==="approved"?"Your application is approved. Private stakeholder material is not yet published to this portal; access remains limited to material explicitly released for your approved scope.":result.data.status==="declined"?"Contact OGH through its official channel if you need clarification.":"OGH will review the application. No private stakeholder information is available while it is pending.");
+  }catch(error){status.textContent="Your application status could not be verified. No private information has been loaded. "+(error.message||"Database request failed.");}
+}
+document.getElementById("stakeholderApplicationForm")?.addEventListener("submit",async event=>{
+  event.preventDefault();const form=event.currentTarget,message=form.querySelector("[data-form-message]"),button=form.querySelector("button[type=submit]");
+  if(!client||!activeSessionUserId||activePortalRole!=="stakeholder"){if(message)message.textContent="Sign in to the Stakeholder portal before submitting.";return;}
+  const {data:authData,error:authError}=await client.auth.getUser();const user=authData?.user;
+  if(authError||!user||user.id!==activeSessionUserId){if(message)message.textContent="Your authenticated account could not be verified. Sign in again.";return;}
+  const fullName=document.getElementById("welcomeUser").textContent.split(" · ")[0],values=new FormData(form);button.disabled=true;if(message)message.textContent="Submitting your application securely…";
+  try{
+    const result=await client.from("investor_applications").insert({company_id:"6b643edf-ec87-49ef-aa30-07b698df8b95",user_id:user.id,full_name:fullName,applicant_email:user.email,phone:String(values.get("phone")||"").trim()||null,investment_interest:String(values.get("investment_interest")||"").trim()||null,status:"pending",reviewed_by:null,reviewed_at:null});
+    if(result.error)throw result.error;form.reset();await loadStakeholderPortal(user,{full_name:fullName});
+  }catch(error){if(message)message.textContent="Application submission failed: "+(error.message||"Please try again.");}
+  finally{button.disabled=false;}
+});
 
 /* PROJECT REGISTRY — READ ONLY */
 async function loadProjects(user, membership = null) {
