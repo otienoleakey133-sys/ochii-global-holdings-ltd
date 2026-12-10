@@ -86,7 +86,16 @@ jobs:
               'id="finBudgetPlannedTotal"',
               'id="finBudgetReadiness"',
               "function finRenderBudgetPerformance()",
-              "For a parent/group-level budget, subsidiary journals are excluded"
+              "For a parent/group-level budget, subsidiary journals are excluded",
+              'id="oghStandardCoaDraft"',
+              "Proposed group chart of accounts",
+              "57</strong> proposed accounts",
+              "NOT YET APPROVED",
+              "Intercompany receivables",
+              "Intercompany payables",
+              "The existing live chart-of-accounts register remains database-backed and unchanged",
+              "OGH_PRODUCTION_WORKFLOWS_ENABLED"
+
 
 
           ]
