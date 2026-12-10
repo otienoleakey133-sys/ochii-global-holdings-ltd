@@ -72,9 +72,13 @@ jobs:
           assert html.index('id="executiveHero"') < html.index('id="hrPhotoInput"'), "Shared photo input must be outside the hidden HR view so Home can open it"
           assert "heroPhotoChoose" in html and "hrPhotoChoose" in html, "Both Home and HR photo controls must remain available"
 
-          assert "publicView" not in html and "Public Home" not in html, "Inactive Public Home must not be shipped"
-          assert 'data-portal="public"' not in html and 'signupForm' not in html, "Public self-registration must remain removed"
-          assert 'data-portal="stakeholder"' in html and 'data-portal="employee"' in html and 'data-portal="ceo"' in html, "Stakeholder, Employee and CEO portal choices must remain available"
+          assert 'data-portal="public"' in html and 'data-portal="stakeholder"' in html and 'data-portal="employee"' in html and 'data-portal="ceo"' in html, "All four OGH portal choices must remain available"
+          assert 'id="publicView"' in html and 'id="stakeholderView"' in html, "Public and stakeholder portal workspaces must exist"
+          assert 'id="registerForm"' in html and "client.auth.signUp" in html, "Public and stakeholder account registration must be present"
+          assert 'id="stakeholderApplicationForm"' in html and 'investor_applications' in html, "Stakeholder application workflow must remain present"
+          assert 'public: ["publicView"]' in html and 'stakeholder: ["stakeholderView"]' in html, "Public and stakeholder view access must be isolated"
+          assert 'if(!["public","stakeholder"].includes(selectedPortal))' in html, "Employee and CEO self-registration must remain blocked"
+          assert 'membershipQuery.eq("role","owner").is("subsidiary_id",null)' in html, "CEO portal must remain restricted to the parent-level owner membership"
 
           assets = [
               "file_000000008fa88210a2e2bb579e36a595.png",
