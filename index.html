@@ -1835,6 +1835,17 @@ button { font-size:12px; }
 .asset-workspace-shortcut{margin:16px 0}
 .asset-workspace-shortcut h3{margin:0 0 7px}
 .asset-workspace-shortcut p{color:var(--muted);font-size:11px;line-height:1.6}
+/* F2 PROCUREMENT WORKSPACE */
+#oghProcurementWorkspace .f2-business-form{margin:12px 0 18px;padding:13px;border:1px solid rgba(216,180,106,.2);border-radius:10px;background:rgba(5,17,30,.55)}
+#oghProcurementWorkspace .f2-business-form label{display:grid;gap:6px;margin:8px 0;color:#dce5ef;font-size:12px}
+#oghProcurementWorkspace .f2-business-form input,#oghProcurementWorkspace .f2-business-form select,#oghProcurementWorkspace .f2-business-form textarea{width:100%;min-width:0;padding:10px;border:1px solid rgba(174,196,220,.2);border-radius:8px;background:#091827;color:#edf3fa;font:inherit}
+#oghProcurementWorkspace .f2-business-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}
+#oghProcurementWorkspace .finance-record{margin:8px 0;padding:12px;border:1px solid rgba(255,255,255,.1);border-radius:9px;background:rgba(10,26,43,.72);color:#eaf0f7}
+#oghProcurementWorkspace .finance-record h4{margin:0 0 5px;font-size:13px;color:#f2d99f}
+#oghProcurementWorkspace .finance-record p{margin:4px 0;color:#b9c7d7;font-size:11px;line-height:1.5}
+#oghProcurementWorkspace .proc-empty{padding:14px;border:1px dashed rgba(216,180,106,.3);border-radius:8px;color:#aebed0;font-size:12px;line-height:1.6}
+#oghProcurementWorkspace .f2-business-panel[hidden]{display:none!important}
+@media(max-width:620px){#oghProcurementWorkspace .f2-business-grid{grid-template-columns:1fr}#oghProcurementWorkspace .f2-business-form{padding:10px}}
 /* CEO COMMAND CENTRE — EXECUTIVE NAVIGATION MENU */
 .ceo-command-menu{margin:18px 0 26px;padding:16px;border:1px solid rgba(216,180,106,.42);border-radius:14px;background:linear-gradient(145deg,rgba(14,34,55,.98),rgba(7,18,31,.98));box-shadow:0 12px 28px rgba(0,0,0,.18)}
 .ceo-command-menu-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
@@ -3004,7 +3015,7 @@ button { font-size:12px; }
           <button type="button" data-ceo-jump="operationsView">Legal, Ownership &amp; Statutory Registers</button>
         </div></section>
         <section class="ceo-menu-group"><h4>Commercial Operations</h4><div class="ceo-menu-links">
-          <button type="button" data-ceo-jump="oghBusinessPlanningWorkspace">Subsidiary Business Planning</button>
+          <button type="button" data-ceo-jump="oghBusinessPlanningWorkspace">Subsidiary Business Planning</button><button type="button" data-ceo-jump="oghProcurementWorkspace">Procurement &amp; Contract Management</button>
           <button type="button" data-ceo-jump="oghFinanceWorkspace" data-fin-tab="budgets">Group &amp; Subsidiary Budgets</button>
           <button type="button" data-ceo-jump="finReportWarnings" data-fin-tab="reports">Financial Statements &amp; Reporting</button>
           <button type="button" data-ceo-jump="roadmapPhases">Commercial Operations Phase</button>
@@ -3315,6 +3326,51 @@ button { font-size:12px; }
  </section>
  <div id="f2BusinessStatus" class="content-panel"><h3>Connecting to Phase 2 business planning registers…</h3><p>Access is checked through the authenticated CEO session and existing Supabase row-level security.</p></div>
  <div class="foundation-note"><strong>Integrity boundary:</strong> The register contains planning records only. It does not represent confirmed customers, contracts, licences, assets, sales, cash receipts or operating performance.</div>
+</section>
+
+<section id="oghProcurementWorkspace" class="f2-business-workspace">
+ <div class="section-heading"><h2>Procurement &amp; Contract Management</h2><span>F2_PROCUREMENT · Commercial Operations</span></div>
+ <p class="subtext">Manage supplier due diligence, procurement requirements, quotation comparisons, purchase orders and contract records. A register entry is not proof that a supplier was engaged, a purchase order issued or a contract executed.</p>
+ <div class="f2-business-lock"><strong>Development write lock is active.</strong><span>Registers can be reviewed. Save and update actions remain blocked while the global production-workflow switch is disabled.</span></div>
+ <div class="f2-business-kpis">
+  <article class="overview-card"><div class="metric-value" id="f2ProcSuppliers">—</div><div class="metric-label">Suppliers</div></article>
+  <article class="overview-card"><div class="metric-value" id="f2ProcRequests">—</div><div class="metric-label">Procurement requests</div></article>
+  <article class="overview-card"><div class="metric-value" id="f2ProcQuotes">—</div><div class="metric-label">Supplier quotations</div></article>
+  <article class="overview-card"><div class="metric-value" id="f2ProcOrders">—</div><div class="metric-label">Purchase orders</div></article>
+  <article class="overview-card"><div class="metric-value" id="f2ProcContracts">—</div><div class="metric-label">Contracts</div></article>
+ </div>
+ <div class="f2-business-tabs" id="f2ProcTabs">
+  <button class="active" type="button" data-proc-tab="suppliers">Suppliers</button><button type="button" data-proc-tab="requests">Requests</button><button type="button" data-proc-tab="quotes">Quotations</button><button type="button" data-proc-tab="orders">Purchase orders</button><button type="button" data-proc-tab="contracts">Contracts</button>
+ </div>
+ <section class="f2-business-panel active" data-proc-panel="suppliers">
+  <h3>Supplier register</h3><p class="finance-hint">Capture legal identity, contact details, due-diligence status and supporting evidence. Supplier verification must be based on actual checks.</p>
+  <form class="f2-business-form" data-proc-form="supplier"><div class="f2-business-grid"><label>Supplier code<input required maxlength="60" placeholder="e.g. SUP-001"></label><label>Legal name<input required maxlength="200"></label><label>Supplier type<select><option value="company">Company</option><option value="individual">Individual</option><option value="partnership">Partnership</option><option value="public_entity">Public entity</option><option value="nonprofit">Non-profit</option><option value="other">Other</option></select></label><label>Country<input value="Kenya"></label><label>Registration reference<input></label><label>Tax reference<input></label><label>Contact name<input></label><label>Contact email<input type="email"></label><label>Contact phone<input type="tel"></label><label>Due diligence<select><option value="not_started">Not started</option><option value="in_review">In review</option><option value="verified">Verified</option><option value="rejected">Rejected</option><option value="expired">Expired</option></select></label></div><label>Evidence references<textarea rows="2"></textarea></label><label>Notes<textarea rows="2"></textarea></label><button type="submit" class="primary-btn">Save supplier</button><p class="finance-msg" data-proc-msg></p></form>
+  <div id="f2ProcSupplierList" class="finance-list"></div>
+ </section>
+ <section class="f2-business-panel" data-proc-panel="requests" hidden>
+  <h3>Procurement requests</h3><p class="finance-hint">Record the business need, subsidiary or department, priority, estimated cost, budget reference and sourcing method.</p>
+  <form class="f2-business-form" data-proc-form="request"><div class="f2-business-grid"><label>Request code<input required maxlength="60"></label><label>Title<input required maxlength="200"></label><label>Subsidiary<select data-proc-subsidiary><option value="">Holding company / group</option></select></label><label>Department<select data-proc-department><option value="">No department selected</option></select></label><label>Priority<select><option value="normal">Normal</option><option value="low">Low</option><option value="high">High</option><option value="urgent">Urgent</option></select></label><label>Procurement method<select><option value="not_determined">Not determined</option><option value="competitive_quotes">Competitive quotations</option><option value="open_tender">Open tender</option><option value="direct_procurement">Direct procurement</option><option value="framework_agreement">Framework agreement</option><option value="other">Other</option></select></label><label>Estimated amount<input type="number" min="0" step="0.0001"></label><label>Currency code<input maxlength="3" placeholder="e.g. KES"></label><label>Required by<input type="date"></label></div><label>Description<textarea rows="2"></textarea></label><label>Business justification<textarea rows="2"></textarea></label><label>Evidence references<textarea rows="2"></textarea></label><button type="submit" class="primary-btn">Save request</button><p class="finance-msg" data-proc-msg></p></form>
+  <div id="f2ProcRequestList" class="finance-list"></div>
+  <h3>Requested items / specifications</h3><div id="f2ProcRequestLineList" class="finance-list"></div>
+ </section>
+ <section class="f2-business-panel" data-proc-panel="quotes" hidden>
+  <h3>Supplier quotations &amp; comparison</h3><p class="finance-hint">Compare supplier offers by request, total quoted amount, currency, validity, delivery and payment terms. Record the reason for any selection.</p>
+  <form class="f2-business-form" data-proc-form="quote"><div class="f2-business-grid"><label>Procurement request<select data-proc-request required><option value="">Select request</option></select></label><label>Supplier<select data-proc-supplier required><option value="">Select supplier</option></select></label><label>Quotation reference<input></label><label>Quotation date<input type="date"></label><label>Valid until<input type="date"></label><label>Quoted amount<input type="number" min="0" step="0.0001" required></label><label>Currency code<input maxlength="3" required></label><label>Delivery period<input></label><label>Payment terms<input></label></div><label>Comparison notes<textarea rows="2"></textarea></label><label>Selection rationale<textarea rows="2"></textarea></label><label>Evidence references<textarea rows="2"></textarea></label><button type="submit" class="primary-btn">Save quotation</button><p class="finance-msg" data-proc-msg></p></form>
+  <div id="f2ProcQuoteList" class="finance-list"></div>
+ </section>
+ <section class="f2-business-panel" data-proc-panel="orders" hidden>
+  <h3>Purchase orders</h3><p class="finance-hint">Record purchase commitments with supplier, request, selected quotation, amount, currency, dates and delivery/payment terms. An entry marked issued must be supported by the actual issued document.</p>
+  <form class="f2-business-form" data-proc-form="order"><div class="f2-business-grid"><label>Purchase order code<input required maxlength="60"></label><label>Supplier<select data-proc-supplier required><option value="">Select supplier</option></select></label><label>Related request<select data-proc-request><option value="">No request linked</option></select></label><label>Selected quotation<select data-proc-quote><option value="">No quotation linked</option></select></label><label>Order date<input type="date"></label><label>Expected delivery<input type="date"></label><label>Order amount<input type="number" min="0" step="0.0001" required></label><label>Currency code<input maxlength="3" required></label><label>Status<select><option value="draft">Draft</option><option value="issued">Issued</option><option value="acknowledged">Acknowledged</option><option value="partially_received">Partially received</option><option value="received">Received</option><option value="closed">Closed</option><option value="cancelled">Cancelled</option></select></label></div><label>Payment terms<textarea rows="2"></textarea></label><label>Delivery terms<textarea rows="2"></textarea></label><label>Evidence references<textarea rows="2"></textarea></label><button type="submit" class="primary-btn">Save purchase order</button><p class="finance-msg" data-proc-msg></p></form>
+  <div id="f2ProcOrderList" class="finance-list"></div>
+  <h3>Purchase order lines</h3><div id="f2ProcOrderLineList" class="finance-list"></div>
+ </section>
+ <section class="f2-business-panel" data-proc-panel="contracts" hidden>
+  <h3>Contract register</h3><p class="finance-hint">Track supplier agreements, scope, value, dates, renewal, notice period, obligations and evidence. Status “executed” or “active” must be supported by a signed contract.</p>
+  <form class="f2-business-form" data-proc-form="contract"><div class="f2-business-grid"><label>Contract code<input required maxlength="60"></label><label>Contract title<input required maxlength="200"></label><label>Supplier<select data-proc-supplier required><option value="">Select supplier</option></select></label><label>Related purchase order<select data-proc-order><option value="">No purchase order linked</option></select></label><label>Subsidiary<select data-proc-subsidiary><option value="">Holding company / group</option></select></label><label>Contract type<select><option value="other">Other</option><option value="supply">Supply</option><option value="service">Service</option><option value="lease">Lease</option><option value="consultancy">Consultancy</option><option value="construction">Construction</option><option value="framework">Framework</option><option value="licence">Licence</option></select></label><label>Status<select><option value="draft">Draft</option><option value="under_review">Under review</option><option value="executed">Executed</option><option value="active">Active</option><option value="expired">Expired</option><option value="terminated">Terminated</option><option value="renewed">Renewed</option><option value="cancelled">Cancelled</option></select></label><label>Effective date<input type="date"></label><label>Expiry date<input type="date"></label><label>Renewal date<input type="date"></label><label>Notice period (days)<input type="number" min="0"></label><label>Contract value<input type="number" min="0" step="0.0001"></label><label>Currency code<input maxlength="3"></label></div><label>Scope summary<textarea rows="2"></textarea></label><label>Key obligations<textarea rows="2"></textarea></label><label>Performance / termination terms<textarea rows="2"></textarea></label><label>Evidence references<textarea rows="2"></textarea></label><button type="submit" class="primary-btn">Save contract</button><p class="finance-msg" data-proc-msg></p></form>
+  <div id="f2ProcContractList" class="finance-list"></div>
+ </section>
+ <div id="f2ProcStatus" class="content-panel"><h3>Connecting to procurement registers…</h3><p>Access is checked through the authenticated CEO session and existing database policies.</p></div>
+ <div class="foundation-note"><strong>Integrity boundary:</strong> No supplier, purchase, delivery, payment or contract is assumed to exist. Empty registers remain empty until verified records are entered through an authorised workflow.</div>
 </section>
 
 <div class="section-heading"><h2>Corporate Roadmap</h2><span>Four strategic phases · Supabase records</span></div>
@@ -3628,6 +3684,7 @@ function openDashboardView(viewId) {
   if(viewId==="ceoOfficeView") loadPolicyWorkspace();
   if(viewId==="ceoOfficeView") loadStructureWorkspace();
   if(viewId==="ceoOfficeView") loadF2BusinessWorkspace();
+  if(viewId==="ceoOfficeView") loadF2ProcurementWorkspace();
 
   window.scrollTo({
     top:0,
@@ -5286,6 +5343,52 @@ function f2RenderBusinessWorkspace(){
  document.getElementById("f2OfferingList").innerHTML=d.offerings.length?d.offerings.map(o=>{const p=d.plans.find(x=>x.id===o.business_plan_id);return '<article class="f2-business-record"><div class="f2-business-record-head"><div><h4>'+f2Safe(o.offering_name)+'</h4><p>'+f2Safe(subsidiary(o.subsidiary_id))+' · '+f2Safe(o.offering_type)+'</p></div><span class="f2-business-pill">'+f2Safe(f2Status(o.validation_status))+'</span></div><p>Business plan: '+f2Safe(p?p.plan_title:"Plan unavailable")+'</p><p>Revenue model: '+f2Safe(f2Status(o.revenue_model))+'</p><p>'+f2Safe(o.description||"No description recorded.")+'</p><button class="secondary-btn" type="button" data-f2-edit-offering="'+f2Safe(o.id)+'">Edit offering</button></article>';}).join(""):'<div class="f2-business-empty">No products or services have been entered. Add only proposals that belong to a saved subsidiary business plan.</div>';
  f2PopulateSelects();
 }
+let f2ProcData={suppliers:[],requests:[],requestLines:[],quotes:[],orders:[],orderLines:[],contracts:[],subsidiaries:[],departments:[]};
+function f2ProcSafe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function f2ProcEmpty(label){return '<div class="proc-empty">'+f2ProcSafe(label)+'</div>';}
+function f2ProcOptions(selector,rows,labelFn,empty){document.querySelectorAll('#oghProcurementWorkspace '+selector).forEach(sel=>{const prior=sel.value;sel.innerHTML='<option value="">'+f2ProcSafe(empty)+'</option>'+rows.map(x=>'<option value="'+f2ProcSafe(x.id)+'">'+f2ProcSafe(labelFn(x))+'</option>').join('');if(rows.some(x=>x.id===prior))sel.value=prior;});}
+function f2ProcRender(){
+ const d=f2ProcData;
+ const kpis={f2ProcSuppliers:d.suppliers.length,f2ProcRequests:d.requests.length,f2ProcQuotes:d.quotes.length,f2ProcOrders:d.orders.length,f2ProcContracts:d.contracts.length};
+ Object.entries(kpis).forEach(([id,n])=>{const e=document.getElementById(id);if(e)e.textContent=n;});
+ f2ProcOptions('[data-proc-subsidiary]',d.subsidiaries,x=>x.name,'Holding company / group');
+ f2ProcOptions('[data-proc-department]',d.departments,x=>x.name,'No department selected');
+ f2ProcOptions('[data-proc-request]',d.requests,x=>x.request_code+' · '+x.title,'Select request');
+ f2ProcOptions('[data-proc-supplier]',d.suppliers,x=>x.supplier_code+' · '+x.legal_name,'Select supplier');
+ f2ProcOptions('[data-proc-quote]',d.quotes,x=>(x.quote_reference||'Quotation')+' · '+Number(x.quoted_amount).toLocaleString()+' '+x.currency_code,'No quotation linked');
+ f2ProcOptions('[data-proc-order]',d.orders,x=>x.purchase_order_code,'No purchase order linked');
+ const list=(id,rows,empty,fn)=>{const el=document.getElementById(id);if(el)el.innerHTML=rows.length?rows.map(fn).join(''):f2ProcEmpty(empty);};
+ list('f2ProcSupplierList',d.suppliers,'No suppliers registered. Supplier due diligence has not yet been recorded.',x=>'<article class="finance-record"><h4>'+f2ProcSafe(x.supplier_code+' · '+x.legal_name)+'</h4><p>'+f2ProcSafe(x.country||'Country not recorded')+' · Due diligence: '+f2ProcSafe(x.due_diligence_status)+' · Risk: '+f2ProcSafe(x.risk_rating)+' · Status: '+f2ProcSafe(x.status)+'</p><p>'+f2ProcSafe(x.contact_email||'No contact email')+' · '+f2ProcSafe(x.contact_phone||'No phone')+'</p></article>');
+ list('f2ProcRequestList',d.requests,'No procurement requests recorded.',x=>'<article class="finance-record"><h4>'+f2ProcSafe(x.request_code+' · '+x.title)+'</h4><p>'+f2ProcSafe(x.status)+' · '+f2ProcSafe(x.priority)+' priority · '+f2ProcSafe(x.currency_code||'Currency not set')+' '+(x.estimated_amount==null?'—':Number(x.estimated_amount).toLocaleString())+'</p><p>'+f2ProcSafe(x.business_justification||x.description||'No justification recorded')+'</p></article>');
+ list('f2ProcRequestLineList',d.requestLines,'No requested items/specifications have been recorded.',x=>'<article class="finance-record"><h4>'+f2ProcSafe(x.item_description)+'</h4><p>Quantity: '+f2ProcSafe(x.quantity)+' '+f2ProcSafe(x.unit_of_measure||'units')+' · '+f2ProcSafe(x.specifications||'No specifications recorded')+'</p></article>');
+ list('f2ProcQuoteList',d.quotes,'No supplier quotations recorded.',x=>{const sup=d.suppliers.find(y=>y.id===x.supplier_id),req=d.requests.find(y=>y.id===x.request_id);return '<article class="finance-record"><h4>'+f2ProcSafe(x.quote_reference||'Supplier quotation')+' · '+f2ProcSafe(sup?.legal_name||'Supplier')+'</h4><p>Request: '+f2ProcSafe(req?.request_code||'—')+' · '+f2ProcSafe(x.status)+' · '+f2ProcSafe(x.currency_code)+' '+Number(x.quoted_amount).toLocaleString()+' · Valid until '+f2ProcSafe(x.valid_until||'not recorded')+'</p><p>'+f2ProcSafe(x.comparison_notes||x.selection_rationale||'No comparison notes recorded')+'</p></article>';});
+ list('f2ProcOrderList',d.orders,'No purchase orders recorded.',x=>{const sup=d.suppliers.find(y=>y.id===x.supplier_id);return '<article class="finance-record"><h4>'+f2ProcSafe(x.purchase_order_code)+'</h4><p>'+f2ProcSafe(sup?.legal_name||'Supplier')+' · '+f2ProcSafe(x.status)+' · '+f2ProcSafe(x.currency_code)+' '+Number(x.order_amount).toLocaleString()+' · Expected delivery: '+f2ProcSafe(x.expected_delivery_date||'not recorded')+'</p></article>';});
+ list('f2ProcOrderLineList',d.orderLines,'No purchase order lines recorded.',x=>'<article class="finance-record"><h4>'+f2ProcSafe(x.item_description)+'</h4><p>Quantity: '+f2ProcSafe(x.quantity)+' × '+f2ProcSafe(x.unit_price)+' · Line total: '+f2ProcSafe(x.line_total)+'</p></article>');
+ list('f2ProcContractList',d.contracts,'No contracts registered.',x=>{const sup=d.suppliers.find(y=>y.id===x.supplier_id);return '<article class="finance-record"><h4>'+f2ProcSafe(x.contract_code+' · '+x.contract_title)+'</h4><p>'+f2ProcSafe(sup?.legal_name||'Supplier')+' · '+f2ProcSafe(x.status)+' · '+f2ProcSafe(x.currency_code||'')+' '+(x.contract_value==null?'—':Number(x.contract_value).toLocaleString())+'</p><p>Effective: '+f2ProcSafe(x.effective_date||'—')+' · Expiry: '+f2ProcSafe(x.expiry_date||'—')+' · Renewal: '+f2ProcSafe(x.renewal_date||'—')+'</p></article>';});
+}
+async function loadF2ProcurementWorkspace(){
+ const st=document.getElementById('f2ProcStatus');if(!st||activePortalRole!=='ceo'||!client)return;
+ st.innerHTML='<h3>Loading procurement registers…</h3><p>Reading supplier, sourcing, purchasing and contract records.</p>';
+ try{
+ const names=['ogh_suppliers','ogh_procurement_requests','ogh_procurement_request_lines','ogh_supplier_quotes','ogh_purchase_orders','ogh_purchase_order_lines','ogh_contracts','subsidiaries','departments'];
+ const q=await Promise.all([
+ client.from(names[0]).select('*').eq('company_id',FIN_COMPANY).order('updated_at',{ascending:false}),
+ client.from(names[1]).select('*').eq('company_id',FIN_COMPANY).order('updated_at',{ascending:false}),
+ client.from(names[2]).select('*').eq('company_id',FIN_COMPANY).order('created_at',{ascending:false}),
+ client.from(names[3]).select('*').eq('company_id',FIN_COMPANY).order('updated_at',{ascending:false}),
+ client.from(names[4]).select('*').eq('company_id',FIN_COMPANY).order('updated_at',{ascending:false}),
+ client.from(names[5]).select('*').eq('company_id',FIN_COMPANY).order('created_at',{ascending:false}),
+ client.from(names[6]).select('*').eq('company_id',FIN_COMPANY).order('updated_at',{ascending:false}),
+ client.from(names[7]).select('id,name,code').eq('company_id',FIN_COMPANY).order('name'),
+ client.from(names[8]).select('id,name,department_code,subsidiary_id').eq('company_id',FIN_COMPANY).order('name')
+ ]);
+ q.forEach(x=>{if(x.error)throw x.error;});
+ f2ProcData={suppliers:q[0].data||[],requests:q[1].data||[],requestLines:q[2].data||[],quotes:q[3].data||[],orders:q[4].data||[],orderLines:q[5].data||[],contracts:q[6].data||[],subsidiaries:q[7].data||[],departments:q[8].data||[]};
+ f2ProcRender();st.innerHTML='<h3>Procurement registers loaded</h3><p>All records shown are database records. Empty registers remain empty; no supplier or contract status has been assumed.</p>';
+ }catch(e){st.innerHTML='<h3>Procurement registers unavailable</h3><p>'+f2ProcSafe(e.message||'Database request failed.')+'</p>';console.error('OGH F2 procurement',e);}
+}
+document.querySelectorAll('#oghProcurementWorkspace [data-proc-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#oghProcurementWorkspace [data-proc-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('#oghProcurementWorkspace [data-proc-panel]').forEach(p=>{const on=p.dataset.procPanel===b.dataset.procTab;p.classList.toggle('active',on);p.hidden=!on;});}));
+document.querySelectorAll('#oghProcurementWorkspace [data-proc-form]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const msg=f.querySelector('[data-proc-msg]');if(msg)msg.textContent=OGH_PRODUCTION_WORKFLOWS_ENABLED&&activePortalRole==='ceo'?'The authorised workflow is not yet configured for this form.':'Development write lock is active. No procurement record was saved.';}));
 async function loadF2BusinessWorkspace(){
  const st=document.getElementById("f2BusinessStatus");
  if(!st||activePortalRole!=="ceo"||!client)return;
