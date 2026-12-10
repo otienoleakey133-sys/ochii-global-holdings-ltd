@@ -3316,7 +3316,40 @@ button { font-size:12px; }
   <div class="finance-table-scroll"><table class="finance-lines"><thead><tr><th>Account</th><th>Debit</th><th>Credit</th></tr></thead><tbody id="finJournalLines"><tr><td><select name="account_id_1"><option value="">Account</option></select></td><td><input name="debit_1" type="number" min="0" step="0.0001" placeholder="0"></td><td><input name="credit_1" type="number" min="0" step="0.0001" placeholder="0"></td></tr><tr><td><select name="account_id_2"><option value="">Account</option></select></td><td><input name="debit_2" type="number" min="0" step="0.0001" placeholder="0"></td><td><input name="credit_2" type="number" min="0" step="0.0001" placeholder="0"></td></tr><tr><td><select name="account_id_3"><option value="">Account</option></select></td><td><input name="debit_3" type="number" min="0" step="0.0001" placeholder="0"></td><td><input name="credit_3" type="number" min="0" step="0.0001" placeholder="0"></td></tr><tr><td><select name="account_id_4"><option value="">Account</option></select></td><td><input name="debit_4" type="number" min="0" step="0.0001" placeholder="0"></td><td><input name="credit_4" type="number" min="0" step="0.0001" placeholder="0"></td></tr></tbody></table></div>
   <div class="finance-total"><span>Debit: <b id="finDebitTotal">0.00</b></span><span>Credit: <b id="finCreditTotal">0.00</b></span><b id="finBalanceStatus">Not balanced</b></div><button class="primary-btn" type="submit">Save as draft</button><p class="finance-msg" id="finJournalMsg"></p></form><div id="finJournalList" class="finance-list"></div>
  </section>
- <section class="finance-panel" data-fin-panel="scope" hidden><h3>Record verified scope decision</h3><p class="finance-hint">This register is reserved for evidence-backed decisions. It is not a substitute for the legal ownership and control assessment above.</p>
+ <section class="finance-panel" data-fin-panel="scope" hidden>
+  <div class="ogh-ownership-draft" id="oghGroupOwnershipFramework">
+   <div class="ogh-ownership-banner"><strong>OGH GROUP OWNERSHIP &amp; CONTROL · WORKING FRAMEWORK</strong><span class="ogh-ownership-tag">DESIGN ONLY · NOT VERIFIED · NOT APPROVED</span></div>
+   <p>This framework maps the evidence required to establish the legal relationship between Ochii Global Holdings Ltd. and each subsidiary. The current system contains eight subsidiary records, but those records alone do not prove share ownership, voting rights, control or an accounting consolidation conclusion.</p>
+   <div class="ogh-ownership-principles">
+    <div class="ogh-ownership-principle"><b>1. Legal ownership</b><span>Identify registered shareholder(s), share class, number of shares, percentage held, beneficial ownership and effective dates from authoritative corporate records.</span></div>
+    <div class="ogh-ownership-principle"><b>2. Control assessment</b><span>Assess power over relevant activities, exposure or rights to variable returns, and the ability to use that power to affect returns. Legal share percentage alone may not settle control.</span></div>
+    <div class="ogh-ownership-principle"><b>3. Accounting treatment</b><span>Determine full consolidation, equity method, another applicable treatment or exclusion only after the facts and applicable reporting standards are assessed.</span></div>
+    <div class="ogh-ownership-principle"><b>4. Evidence and effective dates</b><span>Link each conclusion to dated share registers, constitutional documents, filings, agreements, board rights and a documented assessment. Keep historic changes traceable.</span></div>
+   </div>
+   <h4>Eight-subsidiary evidence map</h4>
+   <div class="ogh-ownership-table-wrap"><table class="ogh-ownership-table"><thead><tr><th>Subsidiary</th><th>Registered shareholder</th><th>Ownership %</th><th>Control assessment</th><th>Accounting treatment</th><th>Evidence status</th></tr></thead><tbody id="oghOwnershipMatrixRows"><tr><td colspan="6">Loading subsidiary register…</td></tr></tbody></table></div>
+   <p>Each row is deliberately marked unverified until supporting corporate evidence is reviewed. “Active” in the subsidiary directory is an application record status, not proof of incorporation, trading, ownership or control.</p>
+   <h4>Evidence required before a conclusion</h4>
+   <div class="ogh-ownership-checks">
+    <div class="ogh-ownership-check">Certificate of incorporation and current company search / official registry extract for each legal entity.</div>
+    <div class="ogh-ownership-check">Current register of members / shareholders, share certificates and allotment or transfer records.</div>
+    <div class="ogh-ownership-check">Articles of association, shareholder agreements, voting arrangements and reserved matters.</div>
+    <div class="ogh-ownership-check">Board appointment and removal rights, decision-making powers and evidence of who directs relevant activities.</div>
+    <div class="ogh-ownership-check">Beneficial ownership filings and any nominee, trust, pledge or other rights affecting ownership.</div>
+    <div class="ogh-ownership-check">Acquisition / formation dates, effective dates, changes in ownership and any restrictions or disputes.</div>
+   </div>
+   <h4>Accounting decision rules</h4>
+   <ul>
+    <li>Do not infer 100% ownership or a parent-subsidiary relationship from the company or subsidiary directory.</li>
+    <li>Assess control using the applicable financial reporting framework; do not rely on a single ownership percentage in isolation.</li>
+    <li>Do not combine parent and subsidiary balances as consolidated results until the reporting perimeter, accounting policies, reporting dates and intercompany elimination process are established.</li>
+    <li>Maintain parent-only and subsidiary-only reporting separately until a supported consolidation basis is documented.</li>
+    <li>Record non-controlling interests, acquisition accounting, changes in ownership and foreign-currency translation only where applicable and supported.</li>
+   </ul>
+   <div class="ogh-ownership-warning"><strong>Current position:</strong> Consolidation method remains “to be determined”. The database currently has 8 subsidiary directory records, 0 consolidation-scope records, 0 control assessments and 0 corporate-evidence records. No ownership percentages or consolidation treatments have been asserted by this draft.</div>
+  </div>
+  <h3>Subsidiary consolidation scope</h3><p class="finance-hint">Record only evidence-backed decisions. The existing database register is unchanged and saving remains blocked during development.</p>
+<p class="finance-hint">This register is reserved for evidence-backed decisions. It is not a substitute for the legal ownership and control assessment above.</p>
   <form id="finScopeForm" class="finance-form"><div class="finance-grid"><label>Subsidiary<select name="subsidiary_id" id="finScopeSubsidiary" required><option value="">Select subsidiary</option></select></label><label>Treatment<select name="consolidation_treatment"><option value="pending">Pending</option><option value="full">Full</option><option value="equity">Equity</option><option value="proportionate">Proportionate</option><option value="excluded">Excluded</option></select></label><label>Verified ownership %<input name="ownership_percentage" type="number" min="0" max="100" step="0.0001" placeholder="Leave blank until verified"></label><label>Verification<select name="verification_status"><option value="unverified">Unverified</option><option value="pending_evidence">Pending evidence</option><option value="verified">Verified</option><option value="disputed">Disputed</option></select></label><label>Effective from<input name="effective_from" type="date"></label><label>Effective to<input name="effective_to" type="date"></label></div><label>Notes / evidence reference<textarea name="notes" rows="2"></textarea></label><button class="primary-btn" type="submit">Save group scope</button><p class="finance-msg" id="finScopeMsg"></p></form><div id="finScopeList" class="finance-list"></div>
  </section>
  <section class="finance-panel" data-fin-panel="reports" hidden>
