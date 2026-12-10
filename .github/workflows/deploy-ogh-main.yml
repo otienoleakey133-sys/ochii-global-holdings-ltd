@@ -65,6 +65,14 @@ jobs:
               "bottom: calc(10px + env(safe-area-inset-bottom))",
               "padding-bottom: calc(var(--nav-height) + 64px + env(safe-area-inset-bottom))",
               "const OGH_PRODUCTION_WORKFLOWS_ENABLED = false",
+              'id="oghGroupReportingWorkspace"',
+              'data-ceo-jump="oghGroupReportingWorkspace"',
+              "function loadGroupReportingWorkspace()",
+              "OGH F2 GROUP PERFORMANCE & REPORTING",
+              "grFetchAll(\"ogh_assets\"",
+              "grFetchAll(\"ogh_procurement_requests\"",
+              "grFetchAll(\"ogh_subsidiary_business_plans\"",
+
           ]
           for marker in required:
               assert marker in html, f"Required OGH feature or reference missing: {marker}"
