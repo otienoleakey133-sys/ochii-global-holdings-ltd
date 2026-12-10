@@ -113,7 +113,15 @@ jobs:
               "No 2026 or 2027 periods have been created",
               "function finRenderCalendarDraft()",
               'code="OGH-"+year+"-"+String(index+1).padStart(2,"0");',
-              "OGH_PRODUCTION_WORKFLOWS_ENABLED"
+              "OGH_PRODUCTION_WORKFLOWS_ENABLED",
+              'id="oghGroupOwnershipFramework"',
+              'id="oghOwnershipMatrixRows"',
+              "function finRenderOwnershipFramework()",
+              "Legal ownership",
+              "Control assessment",
+              "Accounting treatment",
+              "Consolidation method remains “to be determined”",
+              "DESIGN ONLY · NOT VERIFIED · NOT APPROVED"
 
 
 
