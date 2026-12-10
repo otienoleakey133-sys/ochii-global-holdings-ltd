@@ -2042,6 +2042,33 @@ button { font-size:12px; }
 .f2-business-record button{margin-top:8px}
 .f2-business-empty{padding:18px;border:1px dashed rgba(216,180,106,.3);border-radius:12px;color:var(--muted);font-size:13px}
 @media(max-width:620px){.f2-business-workspace{padding:14px;margin:18px 0}.f2-business-kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.f2-business-kpis .overview-card{padding:10px 7px}.f2-business-kpis .metric-value{font-size:20px}.f2-business-kpis .metric-label{font-size:10px}.f2-business-grid{grid-template-columns:1fr}.f2-business-record-head{flex-direction:column}}
+
+/* OGH F2 GROUP REPORTING */
+.group-reporting-workspace{margin:22px 0;padding:18px;border:1px solid rgba(210,171,91,.28);border-radius:18px;background:linear-gradient(145deg,rgba(10,27,49,.98),rgba(7,18,34,.98));color:#f4f0e7}
+.group-reporting-workspace .subtext,.group-reporting-workspace .gr-hint{color:#c7d0dc}
+.gr-toolbar{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:16px 0}
+.gr-toolbar label{display:grid;gap:6px;min-width:min(100%,260px);color:#e9dfc7;font-size:13px}
+.gr-toolbar select{min-height:42px;padding:9px 12px;border:1px solid rgba(214,177,103,.45);border-radius:10px;background:#10243d;color:#fff}
+.gr-toolbar button{min-height:42px;padding:9px 15px;border:1px solid #c9a45c;border-radius:10px;background:#c9a45c;color:#111b2a;font-weight:700}
+.gr-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
+.gr-kpis .overview-card{min-width:0;padding:13px;background:rgba(255,255,255,.045);border:1px solid rgba(214,177,103,.2)}
+.gr-kpis .metric-value{font-size:23px;color:#e8c77e;overflow-wrap:anywhere}
+.gr-kpis .metric-label{color:#d5deea;font-size:11px}
+.gr-panel{margin:15px 0;padding:15px;border:1px solid rgba(214,177,103,.2);border-radius:13px;background:rgba(255,255,255,.035)}
+.gr-panel h3{margin:0 0 10px;color:#e8c77e;font-size:16px}
+.gr-table-wrap{width:100%;overflow-x:auto}
+.gr-table{width:100%;border-collapse:collapse;min-width:760px;font-size:12px}
+.gr-table th,.gr-table td{padding:10px 9px;border-bottom:1px solid rgba(214,177,103,.16);text-align:left;white-space:nowrap}
+.gr-table th{color:#e8c77e;font-weight:700}
+.gr-table td{color:#eef2f7}
+.gr-status-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.gr-status-list{display:flex;flex-wrap:wrap;gap:7px}
+.gr-status-chip{display:inline-flex;gap:6px;align-items:center;padding:6px 9px;border:1px solid rgba(214,177,103,.25);border-radius:999px;background:rgba(255,255,255,.045);font-size:11px;color:#e8edf4}
+.gr-empty{padding:14px;border:1px dashed rgba(214,177,103,.35);border-radius:10px;color:#c7d0dc;font-size:13px}
+.gr-warning{padding:12px 14px;border-left:3px solid #d4ad62;background:rgba(212,173,98,.09);color:#f1e6cf;font-size:13px}
+.gr-meta{margin-top:12px;color:#aebccc;font-size:11px}
+@media(max-width:760px){.gr-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.gr-status-grid{grid-template-columns:1fr}.group-reporting-workspace{padding:13px}.gr-kpis .metric-value{font-size:20px}}
+
 </style>
 </head>
 
@@ -3048,7 +3075,7 @@ button { font-size:12px; }
     </div>
     <p class="subtext">A read-only executive overview of OGH corporate governance, capital markets preparation and strategic execution. Figures below are returned from the existing OGH database under the signed-in CEO account's access policies. Empty registers remain empty; no sample records are displayed.</p>
     <nav class="ceo-command-menu" aria-label="CEO Command Centre navigation">
-      <div class="ceo-command-menu-head"><div><span class="ceo-menu-eyebrow">EXECUTIVE NAVIGATION</span><h3>Command Centre Menu</h3><p>Open any corporate register, operating workspace or strategic programme directly.</p></div><span class="ceo-menu-count">18 SHORTCUTS</span></div>
+      <div class="ceo-command-menu-head"><div><span class="ceo-menu-eyebrow">EXECUTIVE NAVIGATION</span><h3>Command Centre Menu</h3><p>Open any corporate register, operating workspace or strategic programme directly.</p></div><span class="ceo-menu-count">20 SHORTCUTS</span></div>
       <div class="ceo-menu-groups">
         <section class="ceo-menu-group"><h4>Corporate Foundation</h4><div class="ceo-menu-links">
           <button type="button" data-ceo-jump="ceoBoardCount">Board &amp; Committee Governance</button>
@@ -3061,7 +3088,7 @@ button { font-size:12px; }
         <section class="ceo-menu-group"><h4>Commercial Operations</h4><div class="ceo-menu-links">
           <button type="button" data-ceo-jump="oghBusinessPlanningWorkspace">Subsidiary Business Planning</button><button type="button" data-ceo-jump="oghProcurementWorkspace">Procurement &amp; Contract Management</button><button type="button" data-ceo-jump="oghAssetsWorkspace">Productive Asset Management</button>
           <button type="button" data-ceo-jump="oghFinanceWorkspace" data-fin-tab="budgets">Group &amp; Subsidiary Budgets</button>
-          <button type="button" data-ceo-jump="finReportWarnings" data-fin-tab="reports">Financial Statements &amp; Reporting</button>
+          <button type="button" data-ceo-jump="finReportWarnings" data-fin-tab="reports">Financial Statements &amp; Reporting</button><button type="button" data-ceo-jump="oghGroupReportingWorkspace">Group Performance &amp; Reporting</button>
           <button type="button" data-ceo-jump="roadmapPhases">Commercial Operations Phase</button>
         </div></section>
         <section class="ceo-menu-group"><h4>Strategic Roadmap &amp; Listing</h4><div class="ceo-menu-links">
@@ -3174,6 +3201,22 @@ button { font-size:12px; }
   <h3>Budget versus actual</h3><label>Compare budget<select id="finBudgetCompare"><option value="">Select budget</option></select></label><div id="finBudgetPerformance" class="finance-list"></div>
  </section>
  <div id="finWorkspaceStatus" class="content-panel"><h3>Connecting to finance registers…</h3><p>Data access is controlled by the authenticated CEO session and existing Supabase RLS policies.</p></div>
+
+</section>
+
+<section id="oghGroupReportingWorkspace" class="group-reporting-workspace" aria-live="polite">
+ <div class="section-heading"><h2>Group Performance &amp; Reporting</h2><span>F2_GROUP_REPORTING · CEO Workspace</span></div>
+ <p class="subtext">A read-only management view across subsidiary business plans, budgets, posted accounting activity, procurement and productive assets. Figures are drawn from the existing OGH registers; this workspace does not create, amend, approve or post records.</p>
+ <div class="gr-toolbar">
+  <label>Reporting scope<select id="grSubsidiaryFilter"><option value="">All subsidiaries and group records</option></select></label>
+  <button type="button" id="grRefreshButton">Refresh group report</button>
+ </div>
+ <div id="grStatus" class="gr-warning" role="status">Waiting for an authorised CEO session to load group reporting records.</div>
+ <div id="grKpis" class="gr-kpis"></div>
+ <section class="gr-panel"><h3>Subsidiary performance register</h3><p class="gr-hint">Counts show registered records, not proof of commercial activity, revenue, profitability or asset ownership. Parent-level records are shown separately when the all-group scope is selected.</p><div id="grSubsidiaryTable" class="gr-empty">Reporting data has not loaded.</div></section>
+ <section class="gr-panel"><h3>Record status distribution</h3><div id="grStatusDistribution" class="gr-status-grid"></div></section>
+ <section class="gr-panel"><h3>Reporting controls and limitations</h3><div id="grControls" class="gr-warning">Checking reporting configuration…</div></section>
+ <p class="gr-meta" id="grLastUpdated">Last refreshed: not yet loaded.</p>
 </section>
 
 <section id="oghPolicyWorkspace" class="policy-workspace">
@@ -3775,6 +3818,7 @@ function openDashboardView(viewId) {
 
   if(viewId==="operationsView") loadOperationsControlCentre();
   if(viewId==="ceoOfficeView") loadFinanceWorkspace();
+  if(viewId==="ceoOfficeView") loadGroupReportingWorkspace();
   if(viewId==="ceoOfficeView") loadPolicyWorkspace();
   if(viewId==="ceoOfficeView") loadStructureWorkspace();
   if(viewId==="ceoOfficeView") loadF2BusinessWorkspace();
@@ -5350,6 +5394,143 @@ document.getElementById("finAccountForm")?.addEventListener("submit",async e=>{e
 document.getElementById("finPeriodForm")?.addEventListener("submit",async e=>{e.preventDefault();if(!finWriteOK("finPeriodMsg"))return;const v=finVals(e.currentTarget);if(v.end_date<v.start_date){finMsg("finPeriodMsg","End date cannot precede start date.",true);return;}try{const r=await client.from("ogh_financial_periods").insert({company_id:FIN_COMPANY,period_code:v.period_code.trim(),period_name:v.period_name.trim(),start_date:v.start_date,end_date:v.end_date,notes:v.notes.trim()||null});if(r.error)throw r.error;finReset(e.currentTarget);finMsg("finPeriodMsg","Financial period created.");await loadFinanceWorkspace();}catch(x){finMsg("finPeriodMsg",x.message,true);}});
 document.getElementById("finScopeForm")?.addEventListener("submit",async e=>{e.preventDefault();if(!finWriteOK("finScopeMsg"))return;const v=finVals(e.currentTarget);try{const r=await client.from("ogh_consolidation_scope").upsert({company_id:FIN_COMPANY,subsidiary_id:v.subsidiary_id,consolidation_treatment:v.consolidation_treatment,ownership_percentage:v.ownership_percentage===""?null:Number(v.ownership_percentage),verification_status:v.verification_status,effective_from:v.effective_from||null,effective_to:v.effective_to||null,notes:v.notes.trim()||null},{onConflict:"company_id,subsidiary_id"});if(r.error)throw r.error;finReset(e.currentTarget);finMsg("finScopeMsg","Group consolidation scope saved.");await loadFinanceWorkspace();}catch(x){finMsg("finScopeMsg",x.message,true);}});
 document.getElementById("finJournalForm")?.addEventListener("submit",async e=>{e.preventDefault();if(!finWriteOK("finJournalMsg"))return;const f=e.currentTarget,v=finVals(f),lines=[];for(let i=1;i<=4;i++){const account=v["account_id_"+i],debit=Number(v["debit_"+i]||0),credit=Number(v["credit_"+i]||0);if(account&&(debit>0||credit>0))lines.push({company_id:FIN_COMPANY,line_number:lines.length+1,account_id:account,debit_amount:debit,credit_amount:credit});else if(account||debit||credit){finMsg("finJournalMsg","Each line needs an account and exactly one positive debit or credit.",true);return;}}const d=lines.reduce((n,x)=>n+x.debit_amount,0),c=lines.reduce((n,x)=>n+x.credit_amount,0);if(lines.length<2||d<=0||Math.abs(d-c)>=.00005){finMsg("finJournalMsg","At least two lines with equal positive debit and credit totals are required.",true);return;}let id=null;try{const head=await client.from("ogh_journal_entries").insert({company_id:FIN_COMPANY,period_id:v.period_id,subsidiary_id:v.subsidiary_id||null,journal_number:v.journal_number.trim(),entry_date:v.entry_date,description:v.description.trim(),source_reference:v.source_reference.trim()||null}).select("id").single();if(head.error)throw head.error;id=head.data.id;const r=await client.from("ogh_journal_lines").insert(lines.map(x=>({...x,journal_entry_id:id})));if(r.error)throw r.error;finReset(f);finTotals();finMsg("finJournalMsg","Balanced journal saved as draft. Review before posting.");await loadFinanceWorkspace();}catch(x){if(id)await client.from("ogh_journal_entries").delete().eq("company_id",FIN_COMPANY).eq("id",id).eq("status","draft");finMsg("finJournalMsg",x.message,true);}});
+
+
+
+/* OGH F2 GROUP PERFORMANCE & REPORTING — READ ONLY */
+let groupReportingData = null;
+const grEscape = value => String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+async function grFetchAll(table,columns,orderColumn){
+ let rows=[],from=0,batch=1000;
+ while(true){
+  let query=client.from(table).select(columns).eq("company_id",FIN_COMPANY);
+  if(orderColumn)query=query.order(orderColumn,{ascending:false});
+  const result=await query.range(from,from+batch-1);
+  if(result.error)throw result.error;
+  const part=result.data||[];
+  rows=rows.concat(part);
+  if(part.length<batch)break;
+  from+=batch;
+ }
+ return rows;
+}
+async function loadGroupReportingWorkspace(){
+ const root=document.getElementById("oghGroupReportingWorkspace");
+ const status=document.getElementById("grStatus");
+ if(!root||!status||activePortalRole!=="ceo"||!client)return;
+ status.textContent="Loading group reporting records through existing CEO access policies…";
+ const refresh=document.getElementById("grRefreshButton");
+ if(refresh)refresh.disabled=true;
+ try{
+  const results=await Promise.all([
+   grFetchAll("subsidiaries","id,code,name,status","name"),
+   grFetchAll("ogh_subsidiary_business_plans","id,subsidiary_id,status,version_number,created_at","created_at"),
+   grFetchAll("ogh_budgets","id,subsidiary_id,status,financial_period_id,created_at","created_at"),
+   grFetchAll("ogh_budget_lines","id,budget_id,account_id,planned_amount,created_at","created_at"),
+   grFetchAll("ogh_journal_entries","id,subsidiary_id,status,period_id,entry_date","entry_date"),
+   grFetchAll("ogh_procurement_requests","id,subsidiary_id,status,created_at","created_at"),
+   grFetchAll("ogh_purchase_orders","id,request_id,status,order_date","order_date"),
+   grFetchAll("ogh_assets","id,subsidiary_id,asset_status,ownership_status,created_at","created_at"),
+   grFetchAll("ogh_asset_maintenance","id,asset_id,status,scheduled_date,created_at","created_at"),
+   client.from("ogh_finance_settings").select("functional_currency,reporting_currency,accounting_basis,consolidation_method").eq("company_id",FIN_COMPANY).maybeSingle(),
+   grFetchAll("ogh_consolidation_scope","id,subsidiary_id,consolidation_treatment,verification_status,ownership_percentage","created_at")
+  ]);
+  if(results[9].error)throw results[9].error;
+  groupReportingData={subs:results[0],plans:results[1],budgets:results[2],budgetLines:results[3],journals:results[4],requests:results[5],orders:results[6],assets:results[7],maintenance:results[8],settings:results[9].data,scope:results[10]};
+  grRenderGroupReporting();
+  status.textContent="Group reporting loaded from "+groupReportingData.subs.length+" subsidiary records and the existing OGH operating registers. Read-only.";
+  const stamp=document.getElementById("grLastUpdated");
+  if(stamp)stamp.textContent="Last refreshed: "+new Date().toLocaleString()+" · Source: OGH Supabase registers";
+ }catch(error){
+  status.textContent="Group reporting could not be loaded: "+String(error?.message||"Database request failed.")+". No records were changed.";
+  console.error("OGH group reporting",error);
+ }finally{if(refresh)refresh.disabled=false;}
+}
+function grRenderGroupReporting(){
+ const d=groupReportingData;if(!d)return;
+ const filter=document.getElementById("grSubsidiaryFilter");
+ const previous=filter?.value||"";
+ if(filter){
+  filter.innerHTML='<option value="">All subsidiaries and group records</option>'+d.subs.map(s=>'<option value="'+grEscape(s.id)+'">'+grEscape(s.name)+'</option>').join("");
+  if(d.subs.some(s=>s.id===previous))filter.value=previous;
+ }
+ const selected=filter?.value||"";
+ const scoped=rows=>selected?rows.filter(x=>x.subsidiary_id===selected):rows;
+ const plans=scoped(d.plans),budgets=scoped(d.budgets),journals=scoped(d.journals),requests=scoped(d.requests),assets=scoped(d.assets);
+ const budgetIds=new Set(budgets.map(x=>x.id)),budgetLines=d.budgetLines.filter(x=>budgetIds.has(x.budget_id));
+ const journalPosted=journals.filter(x=>x.status==="posted");
+ const requestIds=new Set(requests.map(x=>x.id));
+ const orders=selected?d.orders.filter(x=>requestIds.has(x.request_id)):d.orders;
+ const assetIds=new Set(assets.map(x=>x.id));
+ const maintenance=d.maintenance.filter(x=>assetIds.has(x.asset_id));
+ const cards=[
+  ["Subsidiary records",selected?1:d.subs.length],
+  ["Business plan versions",plans.length],
+  ["Budget versions",budgets.length],
+  ["Budget lines",budgetLines.length],
+  ["Posted journal entries",journalPosted.length],
+  ["Procurement requests",requests.length],
+  ["Purchase orders",orders.length],
+  ["Productive assets",assets.length],
+  ["Maintenance records",maintenance.length]
+ ];
+ const kpi=document.getElementById("grKpis");
+ if(kpi)kpi.innerHTML=cards.map(x=>'<article class="overview-card"><div class="metric-value">'+x[1]+'</div><div class="metric-label">'+grEscape(x[0])+'</div></article>').join("");
+ const subsidiaries=selected?d.subs.filter(s=>s.id===selected):d.subs;
+ const rows=subsidiaries.map(s=>{
+  const p=d.plans.filter(x=>x.subsidiary_id===s.id);
+  const b=d.budgets.filter(x=>x.subsidiary_id===s.id);
+  const j=d.journals.filter(x=>x.subsidiary_id===s.id&&x.status==="posted");
+  const r=d.requests.filter(x=>x.subsidiary_id===s.id);
+  const rids=new Set(r.map(x=>x.id));
+  const o=d.orders.filter(x=>rids.has(x.request_id));
+  const a=d.assets.filter(x=>x.subsidiary_id===s.id);
+  const aids=new Set(a.map(x=>x.id));
+  const m=d.maintenance.filter(x=>aids.has(x.asset_id));
+  return '<tr><td>'+grEscape(s.name)+'<br><small>'+grEscape(s.code)+' · '+grEscape(s.status)+'</small></td><td>'+p.length+'</td><td>'+b.length+'</td><td>'+j.length+'</td><td>'+r.length+'</td><td>'+o.length+'</td><td>'+a.length+'</td><td>'+m.length+'</td></tr>';
+ }).join("");
+ const groupRows=selected?"":(()=>{
+  const parentBudgets=d.budgets.filter(x=>!x.subsidiary_id),parentJournals=d.journals.filter(x=>!x.subsidiary_id&&x.status==="posted"),parentRequests=d.requests.filter(x=>!x.subsidiary_id),parentAssets=d.assets.filter(x=>!x.subsidiary_id);
+  const parentBudgetIds=new Set(parentBudgets.map(x=>x.id));
+  const parentLines=d.budgetLines.filter(x=>parentBudgetIds.has(x.budget_id));
+  const parentRequestIds=new Set(parentRequests.map(x=>x.id));
+  const parentOrders=d.orders.filter(x=>parentRequestIds.has(x.request_id));
+  const parentAssetIds=new Set(parentAssets.map(x=>x.id));
+  const parentMaintenance=d.maintenance.filter(x=>parentAssetIds.has(x.asset_id));
+  const count=parentBudgets.length+parentJournals.length+parentRequests.length+parentAssets.length+parentLines.length+parentOrders.length+parentMaintenance.length;
+  return count?'<tr><td>Parent / group-level records</td><td>—</td><td>'+parentBudgets.length+'</td><td>'+parentJournals.length+'</td><td>'+parentRequests.length+'</td><td>'+parentOrders.length+'</td><td>'+parentAssets.length+'</td><td>'+parentMaintenance.length+'</td></tr>':"";
+ })();
+ const table=document.getElementById("grSubsidiaryTable");
+ if(table)table.innerHTML=rows||groupRows?'<div class="gr-table-wrap"><table class="gr-table"><thead><tr><th>Subsidiary</th><th>Plans</th><th>Budgets</th><th>Posted journals</th><th>Requests</th><th>Orders</th><th>Assets</th><th>Maintenance</th></tr></thead><tbody>'+rows+groupRows+'</tbody></table></div>':'<div class="gr-empty">No reporting records are registered for this scope. The eight subsidiary records remain visible in the corporate registry; no operating or financial performance is assumed.</div>';
+ const statusCards=[
+  ["Business plans",plans,"status"],
+  ["Budgets",budgets,"status"],
+  ["Journal entries",journals,"status"],
+  ["Procurement requests",requests,"status"],
+  ["Purchase orders",orders,"status"],
+  ["Assets",assets,"asset_status"],
+  ["Maintenance",maintenance,"status"]
+ ];
+ const dist=document.getElementById("grStatusDistribution");
+ if(dist)dist.innerHTML=statusCards.map(([title,list,key])=>{
+  const counts={};list.forEach(x=>{const state=String(x[key]||"not recorded");counts[state]=(counts[state]||0)+1;});
+  const chips=Object.entries(counts).sort((a,b)=>a[0].localeCompare(b[0])).map(([state,count])=>'<span class="gr-status-chip">'+grEscape(state.replace(/_/g," "))+' · '+count+'</span>').join("");
+  return '<div class="gr-panel"><h3>'+grEscape(title)+'</h3>'+(chips?'<div class="gr-status-list">'+chips+'</div>':'<div class="gr-empty">No records in this register.</div>')+'</div>';
+ }).join("");
+ const verified=d.scope.filter(x=>x.verification_status==="verified"&&x.consolidation_treatment!=="pending");
+ const controls=document.getElementById("grControls");
+ const notes=[];
+ if(!d.settings?.functional_currency)notes.push("Functional currency is not configured.");
+ if(!d.settings?.reporting_currency)notes.push("Reporting currency is not configured.");
+ if(!d.settings?.accounting_basis)notes.push("Accounting basis is not configured.");
+ if(!d.settings?.consolidation_method)notes.push("Group consolidation method is not configured.");
+ if(!d.journals.some(x=>x.status==="posted"))notes.push("No posted journal entries exist; financial performance cannot be calculated from the ledger.");
+ if(!verified.length)notes.push("No subsidiary consolidation scope is currently marked verified.");
+ if(!d.budgetLines.length)notes.push("No budget lines exist; budget-versus-actual analysis has no planned account values to compare.");
+ if(controls)controls.innerHTML='<strong>Reporting safeguards</strong><ul>'+notes.map(x=>'<li>'+grEscape(x)+'</li>').join("")+'</ul><p>Amounts are deliberately not totalled across subsidiaries or currencies in this group overview. Use the Finance workspace for period-, subsidiary- and account-matched budget comparisons and management statements. These reports are not audited financial statements.</p>';
+}
+document.getElementById("grSubsidiaryFilter")?.addEventListener("change",grRenderGroupReporting);
+document.getElementById("grRefreshButton")?.addEventListener("click",loadGroupReportingWorkspace);
 
 
 /* OGH CEO GOVERNANCE, RISK & INTERNAL CONTROLS */
