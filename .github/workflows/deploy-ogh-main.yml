@@ -82,6 +82,11 @@ jobs:
               "Phase execution blueprint",
               "View deliverables, outputs, evidence and prerequisites",
               "No public offer, issuer marketing, exchange admission or trading is implied",
+              'id="finBudgetLineList"',
+              'id="finBudgetPlannedTotal"',
+              'id="finBudgetReadiness"',
+              "function finRenderBudgetPerformance()",
+              "For a parent/group-level budget, subsidiary journals are excluded"
 
 
           ]
