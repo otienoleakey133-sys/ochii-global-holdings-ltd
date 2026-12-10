@@ -4229,7 +4229,7 @@ async function loadCorporateRoadmap(user) {
     }).join(""):'<article class="content-panel"><h3>No phases returned</h3><p>No roadmap phases were returned for the OGH parent company under this account.</p></article>';
     
     phaseGrid.querySelectorAll(".roadmap-phase-card").forEach(card=>{
-      const number=Number((card.querySelector(".roadmap-phase-number")?.textContent||"").match(/Phase\\s+(\\d+)/)?.[1]||0);
+      const number=Number((card.querySelector(".roadmap-phase-number")?.textContent||"").match(/Phase\s+(\d+)/)?.[1]||0);
       if(!number)return;
       card.id="roadmap-phase-"+number;
       const blueprint=OGH_PHASE_FRAMEWORK[number];
