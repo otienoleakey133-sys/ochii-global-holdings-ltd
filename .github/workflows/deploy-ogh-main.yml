@@ -72,6 +72,17 @@ jobs:
               "grFetchAll(\"ogh_assets\"",
               "grFetchAll(\"ogh_procurement_requests\"",
               "grFetchAll(\"ogh_subsidiary_business_plans\"",
+              "const OGH_PHASE_FRAMEWORK",
+              "const OGH_WORKSTREAM_FRAMEWORK",
+              'data-ceo-jump="roadmap-phase-1"',
+              'data-ceo-jump="roadmap-phase-2"',
+              'data-ceo-jump="roadmap-phase-3"',
+              'data-ceo-jump="roadmap-phase-4"',
+              'card.id=\"roadmap-phase-\"+number',
+              "Phase execution blueprint",
+              "View deliverables, outputs, evidence and prerequisites",
+              "No public offer, issuer marketing, exchange admission or trading is implied",
+
 
           ]
           for marker in required:
