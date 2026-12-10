@@ -1835,6 +1835,17 @@ button { font-size:12px; }
 .asset-workspace-shortcut{margin:16px 0}
 .asset-workspace-shortcut h3{margin:0 0 7px}
 .asset-workspace-shortcut p{color:var(--muted);font-size:11px;line-height:1.6}
+/* F2 ASSET MANAGEMENT WORKSPACE */
+#oghAssetsWorkspace .f2-business-form{margin:12px 0 18px;padding:13px;border:1px solid rgba(216,180,106,.2);border-radius:10px;background:rgba(5,17,30,.55)}
+#oghAssetsWorkspace .f2-business-form label{display:grid;gap:6px;margin:8px 0;color:#dce5ef;font-size:12px}
+#oghAssetsWorkspace .f2-business-form input,#oghAssetsWorkspace .f2-business-form select,#oghAssetsWorkspace .f2-business-form textarea{width:100%;min-width:0;padding:10px;border:1px solid rgba(174,196,220,.2);border-radius:8px;background:#091827;color:#edf3fa;font:inherit}
+#oghAssetsWorkspace .f2-business-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}
+#oghAssetsWorkspace .finance-record{margin:8px 0;padding:12px;border:1px solid rgba(255,255,255,.1);border-radius:9px;background:rgba(10,26,43,.72);color:#eaf0f7}
+#oghAssetsWorkspace .finance-record h4{margin:0 0 5px;font-size:13px;color:#f2d99f}
+#oghAssetsWorkspace .finance-record p{margin:4px 0;color:#b9c7d7;font-size:11px;line-height:1.5}
+#oghAssetsWorkspace .proc-empty{padding:14px;border:1px dashed rgba(216,180,106,.3);border-radius:8px;color:#aebed0;font-size:12px;line-height:1.6}
+#oghAssetsWorkspace .f2-business-panel[hidden]{display:none!important}
+@media(max-width:620px){#oghAssetsWorkspace .f2-business-grid{grid-template-columns:1fr}#oghAssetsWorkspace .f2-business-form{padding:10px}}
 /* F2 PROCUREMENT WORKSPACE */
 #oghProcurementWorkspace .f2-business-form{margin:12px 0 18px;padding:13px;border:1px solid rgba(216,180,106,.2);border-radius:10px;background:rgba(5,17,30,.55)}
 #oghProcurementWorkspace .f2-business-form label{display:grid;gap:6px;margin:8px 0;color:#dce5ef;font-size:12px}
@@ -3015,7 +3026,7 @@ button { font-size:12px; }
           <button type="button" data-ceo-jump="operationsView">Legal, Ownership &amp; Statutory Registers</button>
         </div></section>
         <section class="ceo-menu-group"><h4>Commercial Operations</h4><div class="ceo-menu-links">
-          <button type="button" data-ceo-jump="oghBusinessPlanningWorkspace">Subsidiary Business Planning</button><button type="button" data-ceo-jump="oghProcurementWorkspace">Procurement &amp; Contract Management</button>
+          <button type="button" data-ceo-jump="oghBusinessPlanningWorkspace">Subsidiary Business Planning</button><button type="button" data-ceo-jump="oghProcurementWorkspace">Procurement &amp; Contract Management</button><button type="button" data-ceo-jump="oghAssetsWorkspace">Productive Asset Management</button>
           <button type="button" data-ceo-jump="oghFinanceWorkspace" data-fin-tab="budgets">Group &amp; Subsidiary Budgets</button>
           <button type="button" data-ceo-jump="finReportWarnings" data-fin-tab="reports">Financial Statements &amp; Reporting</button>
           <button type="button" data-ceo-jump="roadmapPhases">Commercial Operations Phase</button>
@@ -3326,6 +3337,49 @@ button { font-size:12px; }
  </section>
  <div id="f2BusinessStatus" class="content-panel"><h3>Connecting to Phase 2 business planning registers…</h3><p>Access is checked through the authenticated CEO session and existing Supabase row-level security.</p></div>
  <div class="foundation-note"><strong>Integrity boundary:</strong> The register contains planning records only. It does not represent confirmed customers, contracts, licences, assets, sales, cash receipts or operating performance.</div>
+</section>
+
+<section id="oghAssetsWorkspace" class="f2-business-workspace">
+ <div class="section-heading"><h2>Productive Asset Management</h2><span>F2_ASSETS · Commercial Operations</span></div>
+ <p class="subtext">Maintain a controlled register of productive assets, acquisition evidence, location and custody, ownership status, maintenance plans and asset movements.</p>
+ <div class="f2-business-lock"><strong>Development write lock is active.</strong><span>Asset records are viewable. Save and update actions remain blocked; no asset acquisition or ownership is assumed.</span></div>
+ <div class="f2-business-kpis">
+  <article class="overview-card"><div class="metric-value" id="f2AssetCount">—</div><div class="metric-label">Registered assets</div></article>
+  <article class="overview-card"><div class="metric-value" id="f2AssetValue">—</div><div class="metric-label">Recorded acquisition cost</div></article>
+  <article class="overview-card"><div class="metric-value" id="f2AssetInService">—</div><div class="metric-label">In service</div></article>
+  <article class="overview-card"><div class="metric-value" id="f2AssetMaintenance">—</div><div class="metric-label">Open maintenance plans</div></article>
+  <article class="overview-card"><div class="metric-value" id="f2AssetMovements">—</div><div class="metric-label">Movement records</div></article>
+ </div>
+ <div class="f2-business-tabs" id="f2AssetTabs">
+  <button class="active" type="button" data-asset-tab="register">Asset register</button><button type="button" data-asset-tab="movements">Movements &amp; custody</button><button type="button" data-asset-tab="maintenance">Maintenance</button>
+ </div>
+ <section class="f2-business-panel active" data-asset-panel="register">
+  <h3>Productive asset register</h3><p class="finance-hint">Capture asset identity, subsidiary/department, acquisition source, cost and currency, useful life, depreciation method, service status, location, custodian, ownership and evidence references.</p>
+  <form class="f2-business-form" data-asset-form="asset"><div class="f2-business-grid">
+   <label>Asset code<input required maxlength="60" placeholder="e.g. OGH-AST-001"></label><label>Asset name<input required maxlength="200"></label>
+   <label>Asset category<select><option value="other">Other</option><option value="land">Land</option><option value="building">Building</option><option value="plant_machinery">Plant &amp; machinery</option><option value="motor_vehicle">Motor vehicle</option><option value="furniture_fittings">Furniture &amp; fittings</option><option value="computer_equipment">Computer equipment</option><option value="software_intangible">Software / intangible</option><option value="infrastructure">Infrastructure</option><option value="agricultural_equipment">Agricultural equipment</option><option value="energy_equipment">Energy equipment</option><option value="medical_equipment">Medical equipment</option></select></label>
+   <label>Subsidiary<select data-asset-subsidiary><option value="">Holding company / group</option></select></label><label>Department<select data-asset-department><option value="">No department selected</option></select></label><label>Supplier<select data-asset-supplier><option value="">No supplier linked</option></select></label><label>Purchase order<select data-asset-order><option value="">No purchase order linked</option></select></label>
+   <label>Acquisition type<select><option value="purchase">Purchase</option><option value="lease">Lease</option><option value="donation">Donation</option><option value="transfer">Transfer</option><option value="construction">Construction</option><option value="other">Other</option></select></label><label>Acquisition date<input type="date"></label><label>In-service date<input type="date"></label><label>Acquisition cost<input type="number" min="0" step="0.0001"></label><label>Currency code<input maxlength="3" placeholder="KES"></label><label>Useful life (months)<input type="number" min="1"></label><label>Residual value<input type="number" min="0" step="0.0001"></label>
+   <label>Depreciation method<select><option value="not_assessed">Not assessed</option><option value="straight_line">Straight line</option><option value="reducing_balance">Reducing balance</option><option value="units_of_production">Units of production</option><option value="not_depreciated">Not depreciated</option><option value="other">Other</option></select></label>
+   <label>Asset status<select><option value="proposed">Proposed</option><option value="approved_for_acquisition">Approved for acquisition</option><option value="ordered">Ordered</option><option value="under_construction">Under construction</option><option value="in_service">In service</option><option value="under_maintenance">Under maintenance</option><option value="impaired">Impaired</option><option value="disposed">Disposed</option><option value="written_off">Written off</option><option value="leased">Leased</option><option value="inactive">Inactive</option></select></label>
+   <label>Condition<select><option value="not_assessed">Not assessed</option><option value="new">New</option><option value="good">Good</option><option value="fair">Fair</option><option value="poor">Poor</option><option value="unserviceable">Unserviceable</option></select></label>
+   <label>Ownership status<select><option value="not_verified">Not verified</option><option value="owned">Owned</option><option value="leased">Leased</option><option value="financed">Financed</option><option value="third_party">Third party</option><option value="disputed">Disputed</option></select></label>
+   <label>Serial number<input></label><label>Registration number<input></label><label>Location<input></label><label>Custodian<input></label><label>Warranty expiry<input type="date"></label>
+  </div><label>Description<textarea rows="2"></textarea></label><label>Title / ownership reference<textarea rows="2"></textarea></label><label>Insurance reference<textarea rows="2"></textarea></label><label>Evidence references<textarea rows="2"></textarea></label><label>Notes<textarea rows="2"></textarea></label><button type="submit" class="primary-btn">Save asset</button><p class="finance-msg" data-asset-msg></p></form>
+  <div id="f2AssetRegisterList" class="finance-list"></div>
+ </section>
+ <section class="f2-business-panel" data-asset-panel="movements" hidden>
+  <h3>Asset movements &amp; custody history</h3><p class="finance-hint">Record effective dates, location/custodian changes, subsidiary or department transfers, reason, authorisation and evidence.</p>
+  <form class="f2-business-form" data-asset-form="movement"><div class="f2-business-grid"><label>Asset<select data-asset-select required><option value="">Select asset</option></select></label><label>Movement type<select><option value="location_change">Location change</option><option value="custodian_change">Custodian change</option><option value="subsidiary_transfer">Subsidiary transfer</option><option value="department_transfer">Department transfer</option><option value="condition_update">Condition update</option><option value="status_update">Status update</option><option value="ownership_update">Ownership update</option><option value="other">Other</option></select></label><label>Effective date<input type="date" required></label><label>From location<input></label><label>To location<input></label><label>From custodian<input></label><label>To custodian<input></label><label>Destination subsidiary<select data-asset-subsidiary><option value="">Holding company / group</option></select></label><label>Destination department<select data-asset-department><option value="">No department selected</option></select></label></div><label>Reason<textarea rows="2"></textarea></label><label>Authorisation reference<textarea rows="2"></textarea></label><label>Evidence references<textarea rows="2"></textarea></label><button type="submit" class="primary-btn">Save movement</button><p class="finance-msg" data-asset-msg></p></form>
+  <div id="f2AssetMovementList" class="finance-list"></div>
+ </section>
+ <section class="f2-business-panel" data-asset-panel="maintenance" hidden>
+  <h3>Maintenance planning &amp; history</h3><p class="finance-hint">Track preventive maintenance, corrective work, inspections, calibration and upgrades, including schedule, supplier, estimated/actual cost and evidence.</p>
+  <form class="f2-business-form" data-asset-form="maintenance"><div class="f2-business-grid"><label>Asset<select data-asset-select required><option value="">Select asset</option></select></label><label>Maintenance type<select><option value="preventive">Preventive</option><option value="corrective">Corrective</option><option value="inspection">Inspection</option><option value="calibration">Calibration</option><option value="upgrade">Upgrade</option><option value="other">Other</option></select></label><label>Status<select><option value="planned">Planned</option><option value="scheduled">Scheduled</option><option value="in_progress">In progress</option><option value="completed">Completed</option><option value="deferred">Deferred</option><option value="cancelled">Cancelled</option></select></label><label>Scheduled date<input type="date"></label><label>Completed date<input type="date"></label><label>Supplier<select data-asset-supplier><option value="">No supplier linked</option></select></label><label>Estimated cost<input type="number" min="0" step="0.0001"></label><label>Actual cost<input type="number" min="0" step="0.0001"></label><label>Currency code<input maxlength="3"></label><label>Work order reference<input></label></div><label>Work description<textarea rows="2" required></textarea></label><label>Evidence references<textarea rows="2"></textarea></label><label>Notes<textarea rows="2"></textarea></label><button type="submit" class="primary-btn">Save maintenance record</button><p class="finance-msg" data-asset-msg></p></form>
+  <div id="f2AssetMaintenanceList" class="finance-list"></div>
+ </section>
+ <div id="f2AssetStatus" class="content-panel"><h3>Connecting to asset registers…</h3><p>Access is checked through the authenticated CEO session and existing database policies.</p></div>
+ <div class="foundation-note"><strong>Accounting boundary:</strong> Asset acquisition cost and depreciation settings are register information, not posted accounting entries. No depreciation, impairment, disposal gain/loss or cash payment is calculated or posted by this workspace.</div>
 </section>
 
 <section id="oghProcurementWorkspace" class="f2-business-workspace">
@@ -3685,6 +3739,7 @@ function openDashboardView(viewId) {
   if(viewId==="ceoOfficeView") loadStructureWorkspace();
   if(viewId==="ceoOfficeView") loadF2BusinessWorkspace();
   if(viewId==="ceoOfficeView") loadF2ProcurementWorkspace();
+  if(viewId==="ceoOfficeView") loadF2AssetsWorkspace();
 
   window.scrollTo({
     top:0,
@@ -5366,6 +5421,44 @@ function f2ProcRender(){
  list('f2ProcOrderLineList',d.orderLines,'No purchase order lines recorded.',x=>'<article class="finance-record"><h4>'+f2ProcSafe(x.item_description)+'</h4><p>Quantity: '+f2ProcSafe(x.quantity)+' × '+f2ProcSafe(x.unit_price)+' · Line total: '+f2ProcSafe(x.line_total)+'</p></article>');
  list('f2ProcContractList',d.contracts,'No contracts registered.',x=>{const sup=d.suppliers.find(y=>y.id===x.supplier_id);return '<article class="finance-record"><h4>'+f2ProcSafe(x.contract_code+' · '+x.contract_title)+'</h4><p>'+f2ProcSafe(sup?.legal_name||'Supplier')+' · '+f2ProcSafe(x.status)+' · '+f2ProcSafe(x.currency_code||'')+' '+(x.contract_value==null?'—':Number(x.contract_value).toLocaleString())+'</p><p>Effective: '+f2ProcSafe(x.effective_date||'—')+' · Expiry: '+f2ProcSafe(x.expiry_date||'—')+' · Renewal: '+f2ProcSafe(x.renewal_date||'—')+'</p></article>';});
 }
+let f2AssetData={assets:[],movements:[],maintenance:[],subsidiaries:[],departments:[],suppliers:[],orders:[]};
+function f2AssetSafe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function f2AssetEmpty(t){return '<div class="proc-empty">'+f2AssetSafe(t)+'</div>';}
+function f2AssetOptions(sel,rows,label,empty){document.querySelectorAll('#oghAssetsWorkspace '+sel).forEach(el=>{const prior=el.value;el.innerHTML='<option value="">'+f2AssetSafe(empty)+'</option>'+rows.map(x=>'<option value="'+f2AssetSafe(x.id)+'">'+f2AssetSafe(label(x))+'</option>').join('');if(rows.some(x=>x.id===prior))el.value=prior;});}
+function f2AssetRender(){
+ const d=f2AssetData;const total=d.assets.reduce((a,x)=>a+Number(x.acquisition_cost||0),0);
+ const k={f2AssetCount:d.assets.length,f2AssetValue:total.toLocaleString(undefined,{maximumFractionDigits:2}),f2AssetInService:d.assets.filter(x=>x.asset_status==='in_service').length,f2AssetMaintenance:d.maintenance.filter(x=>['planned','scheduled','in_progress'].includes(x.status)).length,f2AssetMovements:d.movements.length};
+ Object.entries(k).forEach(([id,v])=>{const e=document.getElementById(id);if(e)e.textContent=v;});
+ f2AssetOptions('[data-asset-subsidiary]',d.subsidiaries,x=>x.name,'Holding company / group');
+ f2AssetOptions('[data-asset-department]',d.departments,x=>x.name,'No department selected');
+ f2AssetOptions('[data-asset-supplier]',d.suppliers,x=>x.legal_name,'No supplier linked');
+ f2AssetOptions('[data-asset-order]',d.orders,x=>x.purchase_order_code,'No purchase order linked');
+ f2AssetOptions('[data-asset-select]',d.assets,x=>x.asset_code+' · '+x.asset_name,'Select asset');
+ const list=(id,rows,empty,fn)=>{const e=document.getElementById(id);if(e)e.innerHTML=rows.length?rows.map(fn).join(''):f2AssetEmpty(empty);};
+ list('f2AssetRegisterList',d.assets,'No productive assets are registered. This is an empty baseline, not evidence that OGH owns no assets.',x=>{const sub=d.subsidiaries.find(y=>y.id===x.subsidiary_id);return '<article class="finance-record"><h4>'+f2AssetSafe(x.asset_code+' · '+x.asset_name)+'</h4><p>'+f2AssetSafe(x.asset_category.replaceAll('_',' '))+' · '+f2AssetSafe(sub?.name||'Group / holding company')+' · '+f2AssetSafe(x.asset_status)+' · Condition: '+f2AssetSafe(x.condition_status)+'</p><p>Acquisition cost: '+f2AssetSafe(x.currency_code||'Currency unset')+' '+(x.acquisition_cost==null?'—':Number(x.acquisition_cost).toLocaleString())+' · Ownership: '+f2AssetSafe(x.ownership_status)+'</p><p>Location: '+f2AssetSafe(x.location_description||'Not recorded')+' · Custodian: '+f2AssetSafe(x.custodian_name||'Not recorded')+'</p></article>';});
+ list('f2AssetMovementList',d.movements,'No asset movement or custody records are recorded.',x=>{const a=d.assets.find(y=>y.id===x.asset_id);return '<article class="finance-record"><h4>'+f2AssetSafe(a?.asset_code||'Asset')+' · '+f2AssetSafe(x.movement_type.replaceAll('_',' '))+'</h4><p>'+f2AssetSafe(x.effective_date)+' · '+f2AssetSafe(x.from_location||'Location not recorded')+' → '+f2AssetSafe(x.to_location||'Location not recorded')+'</p><p>'+f2AssetSafe(x.movement_reason||'No reason recorded')+'</p></article>';});
+ list('f2AssetMaintenanceList',d.maintenance,'No maintenance plans or work records are recorded.',x=>{const a=d.assets.find(y=>y.id===x.asset_id);return '<article class="finance-record"><h4>'+f2AssetSafe(a?.asset_code||'Asset')+' · '+f2AssetSafe(x.maintenance_type)+'</h4><p>'+f2AssetSafe(x.status)+' · Scheduled: '+f2AssetSafe(x.scheduled_date||'—')+' · Completed: '+f2AssetSafe(x.completed_date||'—')+'</p><p>'+f2AssetSafe(x.description)+' · Estimated: '+f2AssetSafe(x.currency_code||'')+' '+f2AssetSafe(x.estimated_cost??'—')+' · Actual: '+f2AssetSafe(x.actual_cost??'—')+'</p></article>';});
+}
+async function loadF2AssetsWorkspace(){
+ const st=document.getElementById('f2AssetStatus');if(!st||activePortalRole!=='ceo'||!client)return;
+ st.innerHTML='<h3>Loading asset registers…</h3><p>Reading asset, movement and maintenance records.</p>';
+ try{
+ const q=await Promise.all([
+ client.from('ogh_assets').select('*').eq('company_id',FIN_COMPANY).order('updated_at',{ascending:false}),
+ client.from('ogh_asset_movements').select('*').eq('company_id',FIN_COMPANY).order('effective_date',{ascending:false}),
+ client.from('ogh_asset_maintenance').select('*').eq('company_id',FIN_COMPANY).order('scheduled_date',{ascending:false}),
+ client.from('subsidiaries').select('id,name,code').eq('company_id',FIN_COMPANY).order('name'),
+ client.from('departments').select('id,name,department_code,subsidiary_id').eq('company_id',FIN_COMPANY).order('name'),
+ client.from('ogh_suppliers').select('id,legal_name,supplier_code').eq('company_id',FIN_COMPANY).order('legal_name'),
+ client.from('ogh_purchase_orders').select('id,purchase_order_code').eq('company_id',FIN_COMPANY).order('purchase_order_code')
+ ]);
+ q.forEach(x=>{if(x.error)throw x.error;});
+ f2AssetData={assets:q[0].data||[],movements:q[1].data||[],maintenance:q[2].data||[],subsidiaries:q[3].data||[],departments:q[4].data||[],suppliers:q[5].data||[],orders:q[6].data||[]};
+ f2AssetRender();st.innerHTML='<h3>Asset registers loaded</h3><p>Counts reflect database records only. No acquisition, ownership, depreciation or maintenance activity has been inferred.</p>';
+ }catch(e){st.innerHTML='<h3>Asset registers unavailable</h3><p>'+f2AssetSafe(e.message||'Database request failed.')+'</p>';console.error('OGH F2 assets',e);}
+}
+document.querySelectorAll('#oghAssetsWorkspace [data-asset-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#oghAssetsWorkspace [data-asset-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('#oghAssetsWorkspace [data-asset-panel]').forEach(p=>{const on=p.dataset.assetPanel===b.dataset.assetTab;p.classList.toggle('active',on);p.hidden=!on;});}));
+document.querySelectorAll('#oghAssetsWorkspace [data-asset-form]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const msg=f.querySelector('[data-asset-msg]');if(msg)msg.textContent=OGH_PRODUCTION_WORKFLOWS_ENABLED&&activePortalRole==='ceo'?'This asset workflow still requires separate configuration and testing.':'Development write lock is active. No asset record was saved.';}));
 async function loadF2ProcurementWorkspace(){
  const st=document.getElementById('f2ProcStatus');if(!st||activePortalRole!=='ceo'||!client)return;
  st.innerHTML='<h3>Loading procurement registers…</h3><p>Reading supplier, sourcing, purchasing and contract records.</p>';
