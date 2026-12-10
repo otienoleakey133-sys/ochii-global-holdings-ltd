@@ -102,7 +102,7 @@ jobs:
               "Quarter and full-year totals are reporting groupings",
               "No 2026 or 2027 periods have been created",
               "function finRenderCalendarDraft()",
-              "OGH-"+year+"-"+String(index+1).padStart(2,"0"),
+              'code="OGH-"+year+"-"+String(index+1).padStart(2,"0");',
               "OGH_PRODUCTION_WORKFLOWS_ENABLED"
 
 
