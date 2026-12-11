@@ -3377,7 +3377,7 @@ button { font-size:12px; }
  <section class="finance-panel" data-fin-panel="scope" hidden>
   <div class="ogh-ownership-draft" id="oghGroupOwnershipFramework">
    <div class="ogh-ownership-banner"><strong>OGH GROUP OWNERSHIP &amp; CONTROL · WORKING FRAMEWORK</strong><span class="ogh-ownership-tag">DESIGN ONLY · NOT VERIFIED · NOT APPROVED</span></div>
-   <p>This framework maps the evidence required to establish the legal relationship between Ochii Global Holdings Ltd. and each subsidiary. The current system contains eight subsidiary records, but those records alone do not prove share ownership, voting rights, control or an accounting consolidation conclusion.</p>
+   <p>This framework maps the evidence required to establish the legal relationship between Ochii Global Holdings Ltd. and each subsidiary. The current system contains eight subsidiary directory records and one planned OGH Insurance portfolio entry. Directory records alone do not prove share ownership, voting rights, legal incorporation, regulatory licensing, control or an accounting consolidation conclusion.</p>
    <div class="ogh-ownership-principles">
     <div class="ogh-ownership-principle"><b>1. Legal ownership</b><span>Identify registered shareholder(s), share class, number of shares, percentage held, beneficial ownership and effective dates from authoritative corporate records.</span></div>
     <div class="ogh-ownership-principle"><b>2. Control assessment</b><span>Assess power over relevant activities, exposure or rights to variable returns, and the ability to use that power to affect returns. Legal share percentage alone may not settle control.</span></div>
@@ -5974,7 +5974,7 @@ function grRenderGroupReporting(){
   return count?'<tr><td>Parent / group-level records</td><td>—</td><td>'+parentBudgets.length+'</td><td>'+parentJournals.length+'</td><td>'+parentRequests.length+'</td><td>'+parentOrders.length+'</td><td>'+parentAssets.length+'</td><td>'+parentMaintenance.length+'</td></tr>':"";
  })();
  const table=document.getElementById("grSubsidiaryTable");
- if(table)table.innerHTML=rows||groupRows?'<div class="gr-table-wrap"><table class="gr-table"><thead><tr><th>Subsidiary</th><th>Plans</th><th>Budgets</th><th>Posted journals</th><th>Requests</th><th>Orders</th><th>Assets</th><th>Maintenance</th></tr></thead><tbody>'+rows+groupRows+'</tbody></table></div>':'<div class="gr-empty">No reporting records are registered for this scope. The eight subsidiary records remain visible in the corporate registry; no operating or financial performance is assumed.</div>';
+ if(table)table.innerHTML=rows||groupRows?'<div class="gr-table-wrap"><table class="gr-table"><thead><tr><th>Subsidiary</th><th>Plans</th><th>Budgets</th><th>Posted journals</th><th>Requests</th><th>Orders</th><th>Assets</th><th>Maintenance</th></tr></thead><tbody>'+rows+groupRows+'</tbody></table></div>':'<div class="gr-empty">No reporting records are registered for this scope. Eight subsidiary directory records and one planned OGH Insurance portfolio entity are shown in the group portfolio; no operating or financial performance is assumed for the planned entity.</div>';
  const statusCards=[
   ["Business plans",plans,"status"],
   ["Budgets",budgets,"status"],
