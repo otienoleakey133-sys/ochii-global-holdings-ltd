@@ -126,7 +126,12 @@ jobs:
               "function finRenderEntityEvidenceChecklist()",
               "Not provided",
               "The existing corporate evidence table is linked to the parent company and does not contain a subsidiary identifier",
-              "A subsidiary-level evidence model must be designed and security-reviewed before records or uploads are enabled"
+              "A subsidiary-level evidence model must be designed and security-reviewed before records or uploads are enabled",
+              "Proposed legal-entity and evidence architecture",
+              "DESIGN BLUEPRINT · NOT IMPLEMENTED · NOT APPROVED FOR DATA ENTRY",
+              "private storage bucket",
+              "Do not add a second-person approval requirement",
+              "No schema, policy, grant, storage bucket or record has been changed by this blueprint"
 
 
 
