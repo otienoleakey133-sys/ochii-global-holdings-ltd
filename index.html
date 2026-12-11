@@ -4418,7 +4418,7 @@ async function loadCorporateRegistry(user, portal = "ceo", membership = null) {
     document.getElementById("structureCompanyStatus").textContent = "Company status: " + company.data.status;
     document.getElementById("structureCompanyId").textContent = "Company record: " + company.data.id;
     document.getElementById("structureRegistryBadge").textContent = "Supabase verified · read-only";
-    document.getElementById("structureSubsidiaryTotal").textContent = (items.length + 1) + " group portfolio entities · " + items.length + " directory records + 1 planned";
+    document.getElementById("structureSubsidiaryTotal").textContent = (items.length + (portal === "ceo" ? 1 : 0)) + " group portfolio entities · " + items.length + " directory records" + (portal === "ceo" ? " + 1 planned" : "");
     document.getElementById("structureSubsidiaryGrid").innerHTML = subsidiaryCards + (portal === "ceo" ? plannedInsuranceCard : "");
     status.innerHTML = "<strong>Parent-company record verified:</strong> "+safe(company.data.legal_name)+" · "+items.length+" subsidiary directory entries and "+(portal === "ceo" ? "1 planned portfolio entity" : "no additional planned entity shown")+". Database status is not proof of legal incorporation, ownership or licensing.";
   } catch (error) {
