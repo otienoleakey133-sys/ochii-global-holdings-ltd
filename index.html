@@ -4163,77 +4163,75 @@ function getErrorMessage(error) {
 /* DASHBOARD NAVIGATION */
 
 function openDashboardView(viewId) {
-
   const allowedViews = [
-    "publicView",
-    "stakeholderView",
-    "homeView",
-    "businessesView",
-    "subsidiaryDashboardView",
-    "structureView",
-    "departmentsView",
-    "projectsView",
-    "hrView",
-    "reportsView",
-    "auditView",
-    "moreView",
-    "ceoOfficeView",
-    "operationsView",
-    "tradingView",
-    "settingsView"
+    "publicView","stakeholderView","homeView","businessesView",
+    "subsidiaryDashboardView","structureView","departmentsView",
+    "projectsView","hrView","reportsView","auditView","moreView",
+    "ceoOfficeView","operationsView","tradingView","settingsView"
   ];
-
   const portalAllowedViews = PORTAL_VIEW_ACCESS[activePortalRole] || [];
-  if (!allowedViews.includes(viewId) || !portalAllowedViews.includes(viewId)) return;
-
-  const allViews = Array.from(document.querySelectorAll(".dashboard-view"));
-  const selectedView = document.getElementById(viewId);
-
-  // Keep the active class and native hidden property synchronized.
-  allViews.forEach(view => {
-    const isSelected = view === selectedView;
-    view.hidden = !isSelected;
-    view.classList.toggle("active", isSelected);
-    view.setAttribute("aria-hidden", String(!isSelected));
-  });
-
-  document.querySelectorAll(".nav-item").forEach(button => {
-    button.classList.remove("active");
-  });
-
-  if (!selectedView) {
-    const content = document.querySelector(".dashboard-content");
-    if (content) {
-      const notice = document.createElement("section");
-      notice.className = "content-panel";
-      notice.innerHTML = "<h2>OGH workspace unavailable</h2><p>The requested screen could not be found. Use the navigation to return to Home or Assets.</p>";
-      content.prepend(notice);
-    }
-    console.error("OGH navigation target not found:", viewId);
+  if (!allowedViews.includes(viewId) || !portalAllowedViews.includes(viewId)) {
+    console.warn("OGH blocked dashboard route", {viewId, activePortalRole});
     return;
   }
 
-  const topLevelViews=["homeView","businessesView","reportsView","moreView"];
-  const navTarget=topLevelViews.includes(viewId)?viewId:(viewId==="subsidiaryDashboardView"?"businessesView":"moreView");
-  const selectedButton=document.querySelector('.nav-item[data-view="'+navTarget+'"]');
+  const content = document.querySelector("#dashboardPage .dashboard-content");
+  const allViews = Array.from(document.querySelectorAll("#dashboardPage .dashboard-content > .dashboard-view"));
+  const selectedView = document.getElementById(viewId);
 
-  if (selectedButton) {
-    selectedButton.classList.add("active");
+  if (!selectedView || !allViews.includes(selectedView)) {
+    console.error("OGH dashboard route target missing or not a direct content view:", viewId);
+    if (content) {
+      let notice = document.getElementById("oghNavigationDiagnostic");
+      if (!notice) {
+        notice = document.createElement("section");
+        notice.id = "oghNavigationDiagnostic";
+        notice.className = "content-panel";
+        content.prepend(notice);
+      }
+      notice.hidden = false;
+      notice.style.setProperty("display","block","important");
+      notice.innerHTML = "<h2>OGH workspace could not be opened</h2><p>The selected workspace is missing from the page structure. The application has recorded the route for diagnosis.</p>";
+    }
+    return;
   }
 
-  if(viewId==="operationsView") loadOperationsControlCentre();
-  if(viewId==="ceoOfficeView") loadFinanceWorkspace();
-  if(viewId==="ceoOfficeView") loadGroupReportingWorkspace();
-  if(viewId==="ceoOfficeView") loadPolicyWorkspace();
-  if(viewId==="ceoOfficeView") loadStructureWorkspace();
-  if(viewId==="ceoOfficeView") loadF2BusinessWorkspace();
-  if(viewId==="ceoOfficeView") loadF2ProcurementWorkspace();
-  if(viewId==="ceoOfficeView") loadF2AssetsWorkspace();
-
-  window.scrollTo({
-    top:0,
-    behavior:"smooth"
+  // Explicit inline display is intentional: it avoids relying on a CSS class
+  // alone when a mobile browser restores stale hidden/display state.
+  allViews.forEach(view => {
+    const active = view === selectedView;
+    view.hidden = !active;
+    view.classList.toggle("active", active);
+    view.classList.remove("hidden");
+    view.setAttribute("aria-hidden", String(!active));
+    view.style.setProperty("display", active ? "block" : "none", "important");
+    view.style.setProperty("visibility", active ? "visible" : "hidden", "important");
   });
+  if (content) {
+    content.hidden = false;
+    content.classList.remove("hidden");
+    content.style.setProperty("display","block","important");
+    content.style.setProperty("visibility","visible","important");
+    content.style.setProperty("min-height","55vh");
+  }
+
+  document.querySelectorAll(".nav-item").forEach(button => button.classList.remove("active"));
+  const topLevelViews = ["homeView","businessesView","reportsView","moreView"];
+  const navTarget = topLevelViews.includes(viewId) ? viewId : (viewId === "subsidiaryDashboardView" ? "businessesView" : "moreView");
+  const selectedButton = document.querySelector('.nav-item[data-view="' + navTarget + '"]');
+  if (selectedButton) selectedButton.classList.add("active");
+
+  if (viewId === "operationsView") loadOperationsControlCentre();
+  if (viewId === "ceoOfficeView") {
+    loadFinanceWorkspace();
+    loadGroupReportingWorkspace();
+    loadPolicyWorkspace();
+    loadStructureWorkspace();
+    loadF2BusinessWorkspace();
+    loadF2ProcurementWorkspace();
+    loadF2AssetsWorkspace();
+  }
+  window.scrollTo({top:0,behavior:"auto"});
 }
 
 
