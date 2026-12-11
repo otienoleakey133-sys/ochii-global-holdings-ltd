@@ -137,7 +137,17 @@ jobs:
               "WORKING DESIGN · NOT ADOPTED · NO APPOINTMENTS RECORDED",
               "Proposed Board committees",
               "Indicative annual Board calendar",
-              "No board or committee records have been created by this blueprint"
+              "No board or committee records have been created by this blueprint",
+              "id=\"oghGovernanceRiskFramework\"",
+              "OGH Governance, Risk &amp; Internal Control Framework",
+              "WORKING FRAMEWORK · NOT FORMALLY ADOPTED",
+              "Current register baseline: all six connected governance registers contain zero records.",
+              "Integrated management cycle",
+              "Risk assessment architecture",
+              "Minimum control design standard",
+              "No subsidiary/entity scope field and no direct risk-to-control relationship.",
+              "No dedicated corrective-action register or formal closure workflow.",
+              "global production-write lock remains disabled",
 
 
 
