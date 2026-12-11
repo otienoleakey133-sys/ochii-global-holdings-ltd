@@ -4405,20 +4405,22 @@ async function loadCorporateRegistry(user, portal = "ceo", membership = null) {
     document.getElementById("executiveRegistryChecked").textContent =
       "Last checked: " + new Date().toLocaleString();
     document.getElementById("executiveRegistrySummary").textContent =
-      items.length + " distinct subsidiary records verified; " + active + " active.";
-    count.textContent = String(items.length);
-    countStatus.textContent = active + " active · Supabase verified";
+      items.length + " subsidiary directory records; 1 additional planned group entity. Database status does not establish legal incorporation or licensing.";
+    count.textContent = String(items.length + (portal === "ceo" ? 1 : 0));
+    countStatus.textContent = portal === "ceo" ? active + " active directory entries · 1 planned portfolio entity" : active + " active directory entry";
     const safe = value => String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
     const visualPositions = {AGRI_VENTURES:"0% 0%",CAPITAL_MARKETS:"100% 0%",ENERGY:"0% 33.333%",FINANCIAL_SERVICES:"100% 33.333%",HEALTHCARE:"0% 66.667%",INFRASTRUCTURE:"100% 66.667%",MEDIA:"0% 100%",TECHNOLOGIES:"100% 100%"};
     const subsidiaryCards = items.map(x=>'<article class="sub-card" data-subsidiary-id="'+safe(x.id)+'" data-subsidiary-code="'+safe(x.code)+'"><div class="sub-visual" role="img" aria-label="'+safe(x.name)+' industry photograph" style="background-position:'+visualPositions[x.code]+'">'+'</div><div class="sub-card-content"><div class="sub-card-heading"><span class="sub-icon">'+(icons[x.code]||"🏢")+'</span><h3>'+safe(x.name)+'</h3></div><p>'+safe(x.description||descriptions[x.code]||"Registered OGH business unit.")+'</p><span class="sub-status">'+safe(x.status)+'</span><p class="metric-status">Registry code: '+safe(x.code)+'</p><button type="button" class="workspace-open-button" data-enter-subsidiary aria-label="Open dedicated subsidiary dashboard">Open dedicated subsidiary dashboard <span aria-hidden="true">↗</span></button></section></div></article>').join("");
     grid.innerHTML = subsidiaryCards;
+    const plannedInsuranceCard = '<article class="sub-card" data-subsidiary-code="INSURANCE"><div class="sub-visual" role="img" aria-label="OGH Insurance planned portfolio entity" style="background-image:linear-gradient(135deg,rgba(8,22,39,.96),rgba(28,43,60,.92),rgba(178,137,66,.32));background-position:center;"></div><div class="sub-card-content"><div class="sub-card-heading"><span class="sub-icon">🛡️</span><h3>OGH Insurance</h3></div><p>Planned insurance-sector entity. Incorporation, the correct Insurance Regulatory Authority licence and all applicable approvals must be verified before regulated activity begins.</p><span class="sub-status">PLANNED · NOT IN SUBSIDIARY REGISTER</span><p class="metric-status">Portfolio code: INSURANCE · No live entity record</p><span class="finance-hint">Planning entry only · no operational dashboard or data-entry workflow.</span></div></article>';
+    if (portal === "ceo") grid.insertAdjacentHTML("beforeend", plannedInsuranceCard);
     document.getElementById("structureCompanyName").textContent = company.data.legal_name;
     document.getElementById("structureCompanyStatus").textContent = "Company status: " + company.data.status;
     document.getElementById("structureCompanyId").textContent = "Company record: " + company.data.id;
     document.getElementById("structureRegistryBadge").textContent = "Supabase verified · read-only";
-    document.getElementById("structureSubsidiaryTotal").textContent = items.length + " verified subsidiaries";
-    document.getElementById("structureSubsidiaryGrid").innerHTML = subsidiaryCards;
-    status.innerHTML = "<strong>Corporate registry verified:</strong> "+safe(company.data.legal_name)+" · "+items.length+" subsidiary records · "+active+" active. Read-only.";
+    document.getElementById("structureSubsidiaryTotal").textContent = (items.length + 1) + " group portfolio entities · " + items.length + " directory records + 1 planned";
+    document.getElementById("structureSubsidiaryGrid").innerHTML = subsidiaryCards + (portal === "ceo" ? plannedInsuranceCard : "");
+    status.innerHTML = "<strong>Parent-company record verified:</strong> "+safe(company.data.legal_name)+" · "+items.length+" subsidiary directory entries and "+(portal === "ceo" ? "1 planned portfolio entity" : "no additional planned entity shown")+". Database status is not proof of legal incorporation, ownership or licensing.";
   } catch (error) {
     document.getElementById("executiveCompanyName").textContent =
       "Parent company: verification unavailable";
@@ -4486,7 +4488,7 @@ async function loadOperationsControlCentre(){
  oghOperationsCache={subsidiaries,departments,boardMembers,committees,committeeMembers,meetings,resolutions,corporateEvidence,shareClasses,shareEvents,shareholders};
  const safe=oghOpsEscape;
  document.getElementById("opsCompanyName").textContent=company.legal_name+" · "+company.status;
- document.getElementById("opsLastChecked").textContent="Verified "+new Date().toLocaleString()+" · "+(complete?"Eight expected subsidiary codes present":"Subsidiary register requires reconciliation");
+ document.getElementById("opsLastChecked").textContent="Verified "+new Date().toLocaleString()+" · "+(complete?"Eight existing subsidiary directory codes present; OGH Insurance is planned":"Subsidiary register requires reconciliation");
  document.getElementById("opsSubsidiaryCount").textContent=String(subsidiaries.length);
  document.getElementById("opsDepartmentCount").textContent=String(departments.length);
  document.getElementById("opsBoardCount").textContent=String(boardMembers.filter(x=>x.status==="active").length);
