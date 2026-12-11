@@ -144,6 +144,13 @@ jobs:
               "Corrective-action register",
               "Policy version history",
               "OGH Insurance — additional planned portfolio entity",
+              "oghInsuranceCommandWorkspace",
+              "Open Insurance Command Centre",
+              "PLANNED ENTITY · CEO DEVELOPMENT WORKSPACE",
+              "Business model pending",
+              "Insurer / underwriter",
+              "IRA · Insurer registration requirements",
+              "ogh-insurance-cinematic.webp",
               "PLANNED · NOT IN SUBSIDIARY REGISTER",
               "Nine-entity group portfolio evidence map",
               "code:\"INSURANCE\",planned:true",
@@ -182,6 +189,7 @@ jobs:
               "file_000000008fa88210a2e2bb579e36a595.png",
               "file_00000000fca471fba5edec04a19f449c.png",
               "ogh-preview-subsidiaries-q18.webp",
+              "ogh-insurance-cinematic.webp",
           ]
           for name in assets:
               asset = Path(name)
@@ -262,11 +270,13 @@ jobs:
           cp file_000000008fa88210a2e2bb579e36a595.png _site/
           cp file_00000000fca471fba5edec04a19f449c.png _site/
           cp ogh-preview-subsidiaries-q18.webp _site/
+          cp ogh-insurance-cinematic.webp _site/
           cp -R assets-source _site/assets-source
           test -s _site/index.html
           test -s _site/file_000000008fa88210a2e2bb579e36a595.png
           test -s _site/file_00000000fca471fba5edec04a19f449c.png
           test -s _site/ogh-preview-subsidiaries-q18.webp
+          test -s _site/ogh-insurance-cinematic.webp
       - name: Upload the validated Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
