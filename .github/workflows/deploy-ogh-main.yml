@@ -121,7 +121,12 @@ jobs:
               "Control assessment",
               "Accounting treatment",
               "Consolidation method remains “to be determined”",
-              "DESIGN ONLY · NOT VERIFIED · NOT APPROVED"
+              "DESIGN ONLY · NOT VERIFIED · NOT APPROVED",
+              'id="oghEntityEvidenceChecklist"',
+              "function finRenderEntityEvidenceChecklist()",
+              "Not provided",
+              "The existing corporate evidence table is linked to the parent company and does not contain a subsidiary identifier",
+              "A subsidiary-level evidence model must be designed and security-reviewed before records or uploads are enabled"
 
 
 
