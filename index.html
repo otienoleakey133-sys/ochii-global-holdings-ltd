@@ -447,7 +447,8 @@ button {cursor:pointer;}
 }
 
 .dashboard-view {display:none;}
-.dashboard-view.active {display:block;}
+.dashboard-view.active {display:block!important;visibility:visible!important;}
+.dashboard-view[hidden] {display:none!important;}
 
 /* COMPACT WELCOME */
 
@@ -4185,18 +4186,31 @@ function openDashboardView(viewId) {
   const portalAllowedViews = PORTAL_VIEW_ACCESS[activePortalRole] || [];
   if (!allowedViews.includes(viewId) || !portalAllowedViews.includes(viewId)) return;
 
-  document.querySelectorAll(".dashboard-view").forEach(view => {
-    view.classList.remove("active");
+  const allViews = Array.from(document.querySelectorAll(".dashboard-view"));
+  const selectedView = document.getElementById(viewId);
+
+  // Keep the active class and native hidden property synchronized.
+  allViews.forEach(view => {
+    const isSelected = view === selectedView;
+    view.hidden = !isSelected;
+    view.classList.toggle("active", isSelected);
+    view.setAttribute("aria-hidden", String(!isSelected));
   });
 
   document.querySelectorAll(".nav-item").forEach(button => {
     button.classList.remove("active");
   });
 
-  const selectedView = document.getElementById(viewId);
-
-  if (selectedView) {
-    selectedView.classList.add("active");
+  if (!selectedView) {
+    const content = document.querySelector(".dashboard-content");
+    if (content) {
+      const notice = document.createElement("section");
+      notice.className = "content-panel";
+      notice.innerHTML = "<h2>OGH workspace unavailable</h2><p>The requested screen could not be found. Use the navigation to return to Home or Assets.</p>";
+      content.prepend(notice);
+    }
+    console.error("OGH navigation target not found:", viewId);
+    return;
   }
 
   const topLevelViews=["homeView","businessesView","reportsView","moreView"];
