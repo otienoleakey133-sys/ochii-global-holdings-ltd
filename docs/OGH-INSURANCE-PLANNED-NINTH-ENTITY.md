@@ -9,7 +9,7 @@
 
 The OGH executive portfolio may display OGH Insurance as its ninth planned business entity. This does not establish that a company named OGH Insurance has been incorporated, that OGH Holdings owns it, that it has directors or capital, or that it is licensed to conduct insurance business.
 
-The existing `subsidiaries` table currently supports only `active`, `inactive` and `suspended` statuses. It does not support a `planned` state. For that reason, OGH Insurance is displayed in the CEO portfolio as a visibly labelled planning entry and is not inserted into the live subsidiary register. It is not available for employee assignments, finance postings, procurement, asset custody, consolidation or subsidiary operations.
+The existing `subsidiaries` table currently supports only `active`, `inactive` and `suspended` statuses; it does not support a `planned` state. The current authenticated role also has no INSERT grant on this table, despite an RLS insert policy. For that reason, OGH Insurance is displayed in the CEO portfolio as a visibly labelled planning entry and is not inserted into the live subsidiary register or written around the existing access controls. It is not available for employee assignments, finance postings, procurement, asset custody, consolidation or subsidiary operations.
 
 A future live subsidiary record requires a separately reviewed status-model change and a narrowly scoped production data-entry approval. The global production-write lock remains disabled.
 
