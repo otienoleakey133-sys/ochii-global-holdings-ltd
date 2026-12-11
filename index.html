@@ -6005,7 +6005,7 @@ function grRenderGroupReporting(){
   return count?'<tr><td>Parent / group-level records</td><td>—</td><td>'+parentBudgets.length+'</td><td>'+parentJournals.length+'</td><td>'+parentRequests.length+'</td><td>'+parentOrders.length+'</td><td>'+parentAssets.length+'</td><td>'+parentMaintenance.length+'</td></tr>':"";
  })();
  const table=document.getElementById("grSubsidiaryTable");
- if(table)table.innerHTML=rows||groupRows?'<div class="gr-table-wrap"><table class="gr-table"><thead><tr><th>Subsidiary</th><th>Plans</th><th>Budgets</th><th>Posted journals</th><th>Requests</th><th>Orders</th><th>Assets</th><th>Maintenance</th></tr></thead><tbody>'+rows+groupRows+'</tbody></table></div>':'<div class="gr-empty">No reporting records are registered for this scope. Eight subsidiary directory records and one planned OGH Insurance portfolio entity are shown in the group portfolio; no operating or financial performance is assumed for the planned entity.</div>';
+ if(table)table.innerHTML=rows||groupRows?'<div class="gr-table-wrap"><table class="gr-table"><thead><tr><th>Subsidiary</th><th>Plans</th><th>Budgets</th><th>Posted journals</th><th>Requests</th><th>Orders</th><th>Assets</th><th>Maintenance</th></tr></thead><tbody>'+rows+groupRows+'</tbody></table></div>':'<div class="gr-empty">No reporting records are registered for this scope. Nine subsidiary register records are shown in the group portfolio; no operating or financial performance is assumed without supporting records.</div>';
  const statusCards=[
   ["Business plans",plans,"status"],
   ["Budgets",budgets,"status"],
