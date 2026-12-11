@@ -4415,18 +4415,18 @@ async function loadCorporateRegistry(user, portal = "ceo", membership = null) {
     const result = await subsidiaryQuery;
     if (result.error) throw result.error;
     const items = result.data || [];
-    const order = ["CAPITAL_MARKETS","FINANCIAL_SERVICES","TECHNOLOGIES","ENERGY","AGRI_VENTURES","HEALTHCARE","INFRASTRUCTURE","MEDIA"];
+    const order = ["CAPITAL_MARKETS","FINANCIAL_SERVICES","TECHNOLOGIES","ENERGY","AGRI_VENTURES","HEALTHCARE","INFRASTRUCTURE","MEDIA","INSURANCE"];
     const returnedCodes = items.map(item => item.code);
     const expectedCodesPresent = order.every(code => returnedCodes.includes(code));
     const noDuplicateCodes = new Set(returnedCodes).size === returnedCodes.length;
-    if (portal === "ceo" && (items.length < 8 || !expectedCodesPresent || !noDuplicateCodes || items.some(item => order.includes(item.code) && item.status !== "active"))) {
+    if (portal === "ceo" && (items.length !== 9 || !expectedCodesPresent || !noDuplicateCodes || items.some(item => order.includes(item.code) && item.status !== "active"))) {
       throw new Error("The CEO corporate registry is missing one or more approved baseline subsidiaries, contains duplicate codes, or has an inactive baseline subsidiary.");
     }
     if (portal === "employee" && (items.length !== 1 || items[0].id !== membership.subsidiary_id || items[0].status !== "active" || !order.includes(items[0].code))) {
       throw new Error("Your assigned subsidiary could not be verified as one active OGH business unit.");
     }
-    const icons = {CAPITAL_MARKETS:"📈",FINANCIAL_SERVICES:"🏦",TECHNOLOGIES:"💻",ENERGY:"⚡",AGRI_VENTURES:"🌱",HEALTHCARE:"🏥",INFRASTRUCTURE:"🏗️",MEDIA:"🎥"};
-    const descriptions = {CAPITAL_MARKETS:"Capital markets, investment and market opportunities.",FINANCIAL_SERVICES:"Financial services and financial solutions.",TECHNOLOGIES:"Technology, digital systems and innovation.",ENERGY:"Energy development and sustainable power.",AGRI_VENTURES:"Agriculture, food systems and agribusiness.",HEALTHCARE:"Healthcare services and medical innovation.",INFRASTRUCTURE:"Infrastructure, construction and development.",MEDIA:"Media, communication and content development."};
+    const icons = {CAPITAL_MARKETS:"📈",FINANCIAL_SERVICES:"🏦",TECHNOLOGIES:"💻",ENERGY:"⚡",AGRI_VENTURES:"🌱",HEALTHCARE:"🏥",INFRASTRUCTURE:"🏗️",MEDIA:"🎥",INSURANCE:"🛡️"};
+    const descriptions = {CAPITAL_MARKETS:"Capital markets, investment and market opportunities.",FINANCIAL_SERVICES:"Financial services and financial solutions.",TECHNOLOGIES:"Technology, digital systems and innovation.",ENERGY:"Energy development and sustainable power.",AGRI_VENTURES:"Agriculture, food systems and agribusiness.",HEALTHCARE:"Healthcare services and medical innovation.",INFRASTRUCTURE:"Infrastructure, construction and development.",MEDIA:"Media, communication and content development.",INSURANCE:"Insurance-sector strategy, product development and risk management."};
     items.sort((x,y)=>order.indexOf(x.code)-order.indexOf(y.code));
     const active = items.filter(x=>x.status==="active").length;
     document.getElementById("executiveCompanyName").textContent =
@@ -4436,9 +4436,9 @@ async function loadCorporateRegistry(user, portal = "ceo", membership = null) {
     document.getElementById("executiveRegistryChecked").textContent =
       "Last checked: " + new Date().toLocaleString();
     document.getElementById("executiveRegistrySummary").textContent =
-      items.length + " subsidiary directory records; 1 additional planned group entity. Database status does not establish legal incorporation or licensing.";
-    count.textContent = String(items.length + (portal === "ceo" ? 1 : 0));
-    countStatus.textContent = portal === "ceo" ? active + " active directory entries · 1 planned portfolio entity" : active + " active directory entry";
+      items.length + " active subsidiary register entries. Database status does not establish legal incorporation or licensing.";
+    count.textContent = String(items.length);
+    countStatus.textContent = portal === "ceo" ? active + " active subsidiary register entries · 0 planned entries" : active + " active subsidiary register entry";
     const safe = value => String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
     const visualPositions = {AGRI_VENTURES:"0% 0%",CAPITAL_MARKETS:"100% 0%",ENERGY:"0% 33.333%",FINANCIAL_SERVICES:"100% 33.333%",HEALTHCARE:"0% 66.667%",INFRASTRUCTURE:"100% 66.667%",MEDIA:"0% 100%",TECHNOLOGIES:"100% 100%"};
     const subsidiaryCards = items.map(x=>'<article class="sub-card" data-subsidiary-id="'+safe(x.id)+'" data-subsidiary-code="'+safe(x.code)+'"><div class="sub-visual" role="img" aria-label="'+safe(x.name)+' industry photograph" style="'+(x.code==="INSURANCE"?'background-image:linear-gradient(0deg,rgba(5,14,27,.6),rgba(5,14,27,.08)),url("./ogh-insurance-cinematic.webp");background-size:cover;background-position:center;':'background-position:'+visualPositions[x.code])+'">'+'</div><div class="sub-card-content"><div class="sub-card-heading"><span class="sub-icon">'+(icons[x.code]||"🏢")+'</span><h3>'+safe(x.name)+'</h3></div><p>'+safe(x.description||descriptions[x.code]||"Registered OGH portfolio entry.")+'</p><span class="sub-status">'+safe(x.status)+'</span><p class="metric-status">Registry code: '+safe(x.code)+'</p>'+(x.code==="INSURANCE"?'<button type="button" class="workspace-open-button" data-enter-insurance aria-label="Open OGH Insurance CEO workspace">Open Insurance Command Centre <span aria-hidden="true">↗</span></button>':'<button type="button" class="workspace-open-button" data-enter-subsidiary aria-label="Open dedicated subsidiary dashboard">Open dedicated subsidiary dashboard <span aria-hidden="true">↗</span></button>')+'</div></article>').join("");
@@ -4449,7 +4449,7 @@ async function loadCorporateRegistry(user, portal = "ceo", membership = null) {
     document.getElementById("structureCompanyStatus").textContent = "Company status: " + company.data.status;
     document.getElementById("structureCompanyId").textContent = "Company record: " + company.data.id;
     document.getElementById("structureRegistryBadge").textContent = "Supabase verified · read-only";
-    document.getElementById("structureSubsidiaryTotal").textContent = (items.length + (portal === "ceo" && !items.some(x=>x.code==="INSURANCE") ? 1 : 0)) + " group portfolio entities · " + items.length + " subsidiary register records" + (portal === "ceo" && !items.some(x=>x.code==="INSURANCE") ? " + 1 portfolio entry awaiting register reconciliation" : "");
+    document.getElementById("structureSubsidiaryTotal").textContent = items.length + " group portfolio entities · " + items.length + " subsidiary register records";
     document.getElementById("structureSubsidiaryGrid").innerHTML = subsidiaryCards + (portal === "ceo" && !items.some(x=>x.code==="INSURANCE") ? plannedInsuranceCard : "");
     status.innerHTML = "<strong>Parent-company record verified:</strong> "+safe(company.data.legal_name)+" · "+items.length+" subsidiary register entries. OGH Insurance is recorded as active in the internal subsidiary register. Database status is not proof of legal incorporation, ownership or licensing.";
   } catch (error) {
