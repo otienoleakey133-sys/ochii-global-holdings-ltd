@@ -149,7 +149,7 @@ jobs:
               "code:\"INSURANCE\",planned:true",
               "Not a verified legal entity",
               "Only licensed persons may carry on insurance business",
-              "OGH_PRODUCTION_WORKFLOWS_ENABLED remains false",,
+              "OGH_PRODUCTION_WORKFLOWS_ENABLED remains false",
               "id=\"oghGovernanceRiskFramework\"",
               "OGH Governance, Risk &amp; Internal Control Framework",
               "WORKING FRAMEWORK · NOT FORMALLY ADOPTED",
