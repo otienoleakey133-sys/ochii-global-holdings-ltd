@@ -3494,6 +3494,66 @@ button { font-size:12px; }
  <div class="section-heading"><h2>Governance, Risk &amp; Internal Controls</h2><span>F1_POLICIES · Corporate Foundation</span></div>
  <p class="subtext">CEO workspace for corporate policy records, enterprise risks and internal-control design. Register only decisions, risks and controls supported by real evidence. No sample records or assumed approvals are included.</p>
  <div class="policy-lock"><strong>Live governance writes are currently locked.</strong><span>Registers are connected for review. Create and update actions remain blocked until the production workflow is separately reviewed and authorised.</span></div>
+ <section class="content-panel" id="oghGovernanceRiskFramework">
+  <div class="eyebrow">F1_POLICIES · INTEGRATED CONTROL FRAMEWORK</div>
+  <h3>OGH Governance, Risk &amp; Internal Control Framework</h3>
+  <p><strong>WORKING FRAMEWORK · NOT FORMALLY ADOPTED · NO RISK OR CONTROL RECORDS CREATED.</strong> This framework defines how governance, risk, policy and control activities should connect. It does not assert that OGH has adopted a risk appetite, appointed risk or control owners, tested controls, or resolved any findings.</p>
+  <div class="policy-lock"><strong>Current register baseline: all six connected governance registers contain zero records.</strong><span>Policies, enterprise risks, internal controls, control assessments, corporate evidence and workflow events are currently empty. The existing workspace remains read-connected; create and update actions are blocked by the global production-write lock.</span></div>
+  <h4>1. Integrated management cycle</h4>
+  <div class="ogh-ownership-table-wrap"><table class="ogh-ownership-table"><thead><tr><th>Stage</th><th>Required activity</th><th>Management output</th></tr></thead><tbody>
+   <tr><td>1 · Govern</td><td>Set strategy, governance responsibilities, risk appetite and delegated authority after legal and constitutional review.</td><td>Adopted governance instruments and documented authority.</td></tr>
+   <tr><td>2 · Identify</td><td>Identify strategic, financial, operational, legal, technology, people, safety, environmental and reputational risks.</td><td>Evidence-based risk descriptions, causes, impacts and accountable owners.</td></tr>
+   <tr><td>3 · Assess</td><td>Assess inherent likelihood and impact; determine treatment; assess residual exposure only after considering actual controls.</td><td>Documented assessment, assumptions, review date and treatment rationale.</td></tr>
+   <tr><td>4 · Control</td><td>Design preventive, detective and corrective controls with defined frequency, evidence and accountable control ownership.</td><td>Control descriptions, objectives, operating evidence and test plans.</td></tr>
+   <tr><td>5 · Test &amp; remediate</td><td>Test design and operating effectiveness; record findings, remediation actions, due dates and closure evidence.</td><td>Assessment results and traceable corrective-action history.</td></tr>
+   <tr><td>6 · Report</td><td>Escalate material exposure, overdue reviews, ineffective controls and unresolved actions to the appropriate governance forum.</td><td>Management reporting and Board/Audit &amp; Risk oversight when duly constituted.</td></tr>
+  </tbody></table></div>
+  <h4>2. Risk assessment architecture</h4>
+  <p>Use the existing 1–5 likelihood and 1–5 impact inputs. The database calculates the score. No OGH risk-band thresholds or risk appetite limits are approved in this framework.</p>
+  <div class="ogh-ownership-table-wrap"><table class="ogh-ownership-table"><thead><tr><th>Assessment</th><th>Meaning</th><th>Required discipline</th></tr></thead><tbody>
+   <tr><td>Inherent risk</td><td>Exposure before considering the effect of controls.</td><td>Assess likelihood and impact using documented facts and assumptions.</td></tr>
+   <tr><td>Control response</td><td>Existing or proposed measures that prevent, detect or correct the risk.</td><td>Do not treat a planned control as operating or effective without evidence.</td></tr>
+   <tr><td>Residual risk</td><td>Remaining exposure after relevant controls are considered.</td><td>Enter only after a reasoned assessment; do not automatically subtract a control score.</td></tr>
+   <tr><td>Treatment</td><td>Avoid, reduce, transfer or accept.</td><td>Acceptance authority and escalation thresholds require formal approval; do not infer them.</td></tr>
+  </tbody></table></div>
+  <h4>3. Minimum control design standard</h4>
+  <div class="ogh-ownership-table-wrap"><table class="ogh-ownership-table"><thead><tr><th>Control dimension</th><th>Required definition</th><th>Evidence expectation</th></tr></thead><tbody>
+   <tr><td>Objective and risk</td><td>What failure or exposure the control addresses and which risk it supports.</td><td>Traceable risk/control relationship.</td></tr>
+   <tr><td>Control activity</td><td>Specific action, trigger, performer and exception handling.</td><td>Record, system log, reconciliation or other reliable artefact.</td></tr>
+   <tr><td>Type and frequency</td><td>Preventive/detective/corrective; manual/automated; daily, monthly, event-driven or other suitable frequency.</td><td>Evidence covering the period and population being tested.</td></tr>
+   <tr><td>Ownership</td><td>Responsible operating role and escalation route.</td><td>Role assignment supported by actual authority; no placeholder people.</td></tr>
+   <tr><td>Testing</td><td>Test method, scope, sample, outcome, findings and assessor.</td><td>Retained evidence and a reproducible conclusion.</td></tr>
+   <tr><td>Remediation</td><td>Finding severity, action, accountable owner, due date, status and closure validation.</td><td>Separate, traceable action record and closure evidence.</td></tr>
+  </tbody></table></div>
+  <h4>4. Governance oversight and escalation</h4>
+  <ul>
+   <li>The Board, once lawfully constituted, should oversee strategy, risk appetite, material exposures and the effectiveness of the control environment.</li>
+   <li>An Audit &amp; Risk Committee may support that oversight if formally established with approved terms of reference; no committee is currently asserted as constituted.</li>
+   <li>The CEO/management function coordinates the framework and ensures material matters are escalated through valid authority.</li>
+   <li>Risk owners and control owners must be assigned only when actual roles, responsibilities and authority are established.</li>
+   <li>Material incidents, suspected fraud, regulatory breaches, data/security incidents and significant control failures require prompt documented escalation under approved procedures.</li>
+  </ul>
+  <h4>5. Current database coverage and implementation gaps</h4>
+  <div class="ogh-ownership-table-wrap"><table class="ogh-ownership-table"><thead><tr><th>Existing register</th><th>Current model coverage</th><th>Known limitation to resolve</th></tr></thead><tbody>
+   <tr><td>Corporate policies</td><td>Policy code, category, purpose, scope, owner, version label, status and review dates.</td><td>No dedicated evidence foreign key or immutable policy-version history.</td></tr>
+   <tr><td>Enterprise risks</td><td>Risk description, category, causes, impact, inherent/residual scoring, treatment and review date.</td><td>No subsidiary/entity scope field and no direct risk-to-control relationship.</td></tr>
+   <tr><td>Internal controls</td><td>Objective, description, type, frequency, owner, implementation status and test dates.</td><td>No subsidiary/entity scope field and no direct risk-to-control relationship.</td></tr>
+   <tr><td>Control assessments</td><td>Control reference, date, method, scope, sample, outcome, findings and evidence reference.</td><td>No dedicated corrective-action register or formal closure workflow.</td></tr>
+   <tr><td>Corporate evidence</td><td>Parent-company evidence with optional workstream/milestone linkage.</td><td>No subsidiary identifier; do not use it as a subsidiary evidence store.</td></tr>
+   <tr><td>Workflow events</td><td>Generic company/entity event history.</td><td>Not a substitute for structured remediation, policy versioning or evidence relationships.</td></tr>
+  </tbody></table></div>
+  <div class="policy-lock"><strong>Implementation gate: data-model and security review required before enabling connected workflows.</strong><span>Any future changes must define risk-to-control mapping, entity-level scope, policy/evidence linkage, remediation records, audit behaviour and RLS together. Existing tables are RLS-enabled, but their current company-level scope is not sufficient to claim subsidiary-level governance. No schema or security change is made by this framework.</span></div>
+  <h4>6. Proposed management reporting</h4>
+  <ul>
+   <li>Top inherent and residual exposures, with scoring rationale and last review date.</li>
+   <li>Risks without treatment plans, owners or current review dates.</li>
+   <li>Control coverage by risk, implementation status and overdue test date.</li>
+   <li>Control assessment outcomes, findings and unresolved remediation actions.</li>
+   <li>Policies by status, next review date, missing approval evidence and overdue review.</li>
+   <li>Evidence gaps and material incidents requiring management or Board attention.</li>
+  </ul>
+  <p><strong>Next implementation sequence:</strong> approve the governance policy architecture; design the missing relationships and remediation model; review RLS, grants, triggers and audit; then separately authorise narrowly scoped record workflows. The global production-write lock remains disabled.</p>
+ </section>
  <div class="policy-kpis">
   <article class="overview-card"><div class="metric-value" id="polKpiPolicies">—</div><div class="metric-label">Corporate policies</div></article>
   <article class="overview-card"><div class="metric-value" id="polKpiRisks">—</div><div class="metric-label">Enterprise risks</div></article>
