@@ -4294,16 +4294,48 @@ async function loadDepartmentsRegistry(){
 
 let activeSubsidiaryDashboardId = null;
 function openGroupDashboard(){activeSubsidiaryDashboardId=null;document.getElementById("oghInsuranceCommandWorkspace").hidden=true;document.getElementById("subsidiaryStandardWorkspace").hidden=false;openDashboardView("businessesView");}
-document.addEventListener("click",event=>{
+document.addEventListener("click",async event=>{
  const button=event.target.closest("[data-enter-insurance]");if(!button||activePortalRole!=="ceo")return;
- activeSubsidiaryDashboardId=null;
+ const companyId="6b643edf-ec87-49ef-aa30-07b698df8b95";
  document.getElementById("subsidiaryDashboardName").textContent="OGH Insurance";
  document.getElementById("subsidiaryDashboardDescription").textContent="CEO development workspace for the ninth active internal group entity.";
  document.getElementById("subsidiaryDashboardCode").textContent="Subsidiary code: INSURANCE · ACTIVE INTERNAL ENTITY";
- document.getElementById("subsidiaryDashboardStatus").textContent="Register status: active internal subsidiary · legal incorporation and insurance licensing not verified";
+ document.getElementById("subsidiaryDashboardStatus").textContent="Loading verified Insurance registers…";
  document.getElementById("oghInsuranceCommandWorkspace").hidden=false;
- document.getElementById("subsidiaryStandardWorkspace").hidden=true;
+ document.getElementById("subsidiaryStandardWorkspace").hidden=false;
  openDashboardView("subsidiaryDashboardView");
+ try{
+  const sub=await client.from("subsidiaries").select("id").eq("company_id",companyId).eq("code","INSURANCE").single();
+  if(sub.error)throw sub.error;
+  const id=sub.data.id;activeSubsidiaryDashboardId=id;renderSubsidiaryBlueprint("INSURANCE");
+  const [d,p,m,b,a]=await Promise.all([
+   client.from("departments").select("id,name,description,status").eq("company_id",companyId).eq("subsidiary_id",id).order("name"),
+   client.from("projects").select("id,project_name,description,status,start_date,target_date").eq("company_id",companyId).eq("subsidiary_id",id).order("created_at",{ascending:false}),
+   client.from("memberships").select("id").eq("company_id",companyId).eq("subsidiary_id",id).eq("user_id",activeSessionUserId).eq("status","active"),
+   client.from("ogh_budgets").select("id").eq("company_id",companyId).eq("subsidiary_id",id),
+   client.from("ogh_assets").select("id").eq("company_id",companyId).eq("subsidiary_id",id)
+  ]);
+  if(d.error)throw d.error;if(p.error)throw p.error;if(m.error)throw m.error;if(b.error)throw b.error;if(a.error)throw a.error;
+  if(activeSubsidiaryDashboardId!==id)return;
+  const ds=d.data||[],ps=p.data||[],ms=m.data||[],bs=b.data||[],as=a.data||[];
+  const activeDepartments=ds.filter(x=>String(x.status||"").toLowerCase()==="active").length;
+  const activeProjects=ps.filter(x=>["active","in_progress"].includes(String(x.status||"").toLowerCase())).length;
+  const safe=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  document.getElementById("subsidiaryDepartmentCount").textContent=activeDepartments;
+  document.getElementById("subsidiaryProjectCount").textContent=activeProjects;
+  document.getElementById("subsidiaryMemberCount").textContent=ms.length;
+  document.getElementById("subsidiaryBudgetRecordCount").textContent=bs.length;
+  document.getElementById("subsidiaryAssetRecordCount").textContent=as.length;
+  document.getElementById("subsidiaryInvestmentBar").style.width=(bs.length+as.length>0?"100%":"0%");
+  document.getElementById("subsidiaryInvestmentStatus").textContent=(bs.length||as.length)?("Verified register entries: "+bs.length+" budget(s) and "+as.length+" asset(s). This is not a measure of capital deployed."):"No budget or asset records are currently registered for OGH Insurance.";
+  document.getElementById("subsidiaryPerformanceDetail").textContent="Verified records currently visible: "+activeDepartments+" active department(s), "+activeProjects+" active / in-progress project(s), "+bs.length+" budget(s) and "+as.length+" asset(s). Revenue, costs, cash flow and profitability are not reported until supported by posted accounting records.";
+  document.getElementById("subsidiaryDepartments").innerHTML=ds.length?'<ul>'+ds.map(x=>'<li><strong>'+safe(x.name)+'</strong> · '+safe(x.status||"Status not recorded")+(x.description?' — '+safe(x.description):"")+'</li>').join("")+'</ul>':"<p>No department records are currently visible for OGH Insurance.</p>";
+  document.getElementById("subsidiaryProjects").innerHTML=ps.length?'<ul>'+ps.map(x=>'<li><strong>'+safe(x.project_name)+'</strong> · '+safe(x.status||"Status not recorded")+(x.target_date?' · Target '+safe(x.target_date):"")+(x.description?' — '+safe(x.description):"")+'</li>').join("")+'</ul>':"<p>No project records are currently visible for OGH Insurance.</p>";
+  document.getElementById("subsidiaryDashboardStatus").textContent="OGH Insurance registers checked · active internal entity · legal permissions not verified";
+ }catch(error){
+  document.getElementById("subsidiaryDashboardStatus").textContent="Insurance registers could not be verified under this account.";
+  console.error("OGH Insurance subsidiary dashboard:",error);
+ }
 });
 document.getElementById("backToGroupDashboard")?.addEventListener("click",openGroupDashboard);
 document.addEventListener("click",async event=>{
