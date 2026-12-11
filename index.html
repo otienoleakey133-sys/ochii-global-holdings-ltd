@@ -307,6 +307,7 @@ button {cursor:pointer;}
 @media(max-width:600px){.ogh-ownership-principles,.ogh-ownership-checks{grid-template-columns:1fr}.ogh-ownership-draft{padding:12px}}
 
 /* OGH INSURANCE COMMAND CENTRE */
+.investment-track{height:10px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin:12px 0 8px;border:1px solid var(--border)}.investment-track-fill{height:100%;background:linear-gradient(90deg,#92713c,#e0bf79);transition:width .2s ease}
 .insurance-hero{min-height:220px;display:flex;align-items:flex-end;padding:20px;border:1px solid rgba(216,180,106,.4);border-radius:14px;margin:0 0 16px;background:linear-gradient(90deg,rgba(4,13,25,.92),rgba(4,13,25,.25)),url("./ogh-insurance-cinematic.webp") center/cover no-repeat}
 .insurance-hero h2{margin:6px 0;color:white;font-size:clamp(22px,4vw,32px)}.insurance-hero p{max-width:620px;color:#e1e8f1;font-size:12px;line-height:1.7}.insurance-eyebrow{color:var(--gold);font-size:9px;font-weight:800;letter-spacing:1.5px}.insurance-state{display:inline-block;padding:6px 9px;border:1px solid var(--gold);border-radius:20px;color:#f4d89e;font-size:9px;font-weight:800}.insurance-kpis,.insurance-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 18px}.insurance-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}.insurance-kpi,.insurance-card,.insurance-stage{padding:13px;border:1px solid var(--border);border-radius:10px;background:rgba(255,255,255,.025)}.insurance-kpi b{display:block;color:white;font-size:13px;margin-bottom:5px}.insurance-kpi span,.insurance-card p,.insurance-card li,.insurance-stage span{color:var(--muted);font-size:10px;line-height:1.7}.insurance-card h4{margin:0 0 7px;color:var(--gold);font-size:12px}.insurance-gate{margin:13px 0;padding:12px;border-left:3px solid var(--gold);background:rgba(216,180,106,.08);color:#dce5ef;font-size:11px;line-height:1.7}.insurance-roadmap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.insurance-stage b{display:block;color:var(--text);font-size:11px;margin-bottom:6px}.insurance-source-links{display:flex;gap:14px;flex-wrap:wrap;font-size:10px}.insurance-source-links a{color:#8fc4ff}
 @media(max-width:700px){.insurance-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.insurance-grid,.insurance-roadmap{grid-template-columns:1fr}.insurance-hero{min-height:210px;padding:15px}}
@@ -4321,22 +4322,31 @@ document.addEventListener("click",async event=>{
  openDashboardView("subsidiaryDashboardView");
  try{
   const companyId="6b643edf-ec87-49ef-aa30-07b698df8b95";
-  const [d,p,m]=await Promise.all([
+  const [d,p,m,b,a]=await Promise.all([
    client.from("departments").select("id,name,description,status").eq("company_id",companyId).eq("subsidiary_id",id).order("name"),
    client.from("projects").select("id,project_name,description,status,start_date,target_date").eq("company_id",companyId).eq("subsidiary_id",id).order("created_at",{ascending:false}),
-   client.from("memberships").select("id,user_id,role,status,subsidiary_id").eq("company_id",companyId).eq("subsidiary_id",id).eq("user_id",activeSessionUserId).eq("status","active")
+   client.from("memberships").select("id,user_id,role,status,subsidiary_id").eq("company_id",companyId).eq("subsidiary_id",id).eq("user_id",activeSessionUserId).eq("status","active"),
+   client.from("ogh_budgets").select("id,budget_code,budget_name,status").eq("company_id",companyId).eq("subsidiary_id",id),
+   client.from("ogh_assets").select("id,asset_code,asset_name,asset_status,acquisition_cost,currency_code").eq("company_id",companyId).eq("subsidiary_id",id)
   ]);
-  if(d.error)throw d.error;if(p.error)throw p.error;if(m.error)throw m.error;if(activeSubsidiaryDashboardId!==id)return;
+  if(d.error)throw d.error;if(p.error)throw p.error;if(m.error)throw m.error;if(b.error)throw b.error;if(a.error)throw a.error;if(activeSubsidiaryDashboardId!==id)return;
   const safe=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const ds=d.data||[],ps=p.data||[],ms=m.data||[];
+  const ds=d.data||[],ps=p.data||[],ms=m.data||[],bs=b.data||[],as=a.data||[];
+  const activeDepartmentCount=ds.filter(x=>String(x.status||"").toLowerCase()==="active").length;
+  const activeProjectCount=ps.filter(x=>["active","in_progress"].includes(String(x.status||"").toLowerCase())).length;
   const memberIds=[...new Set(ms.map(x=>x.user_id).filter(Boolean))];
   const profileResult=memberIds.length?await client.from("profiles").select("id,full_name,job_title").in("id",memberIds):{data:[],error:null};
   if(profileResult.error)throw profileResult.error;
   if(activeSubsidiaryDashboardId!==id)return;
   const profileMap=new Map((profileResult.data||[]).map(x=>[x.id,x]));
-  document.getElementById("subsidiaryDepartmentCount").textContent=ds.length;
-  document.getElementById("subsidiaryProjectCount").textContent=ps.length;
+  document.getElementById("subsidiaryDepartmentCount").textContent=activeDepartmentCount;
+  document.getElementById("subsidiaryProjectCount").textContent=activeProjectCount;
   document.getElementById("subsidiaryMemberCount").textContent=ms.length;
+  const budgetCount=document.getElementById("subsidiaryBudgetRecordCount");if(budgetCount)budgetCount.textContent=bs.length;
+  const assetCount=document.getElementById("subsidiaryAssetRecordCount");if(assetCount)assetCount.textContent=as.length;
+  const investmentBar=document.getElementById("subsidiaryInvestmentBar");if(investmentBar)investmentBar.style.width=(bs.length+as.length>0?"100%":"0%");
+  const investmentStatus=document.getElementById("subsidiaryInvestmentStatus");if(investmentStatus)investmentStatus.textContent=(bs.length||as.length)?("Verified register entries: "+bs.length+" budget(s) and "+as.length+" asset(s). This is not a measure of capital deployed."):"No budget or asset records are currently registered for this subsidiary.";
+  const performanceDetail=document.getElementById("subsidiaryPerformanceDetail");if(performanceDetail)performanceDetail.textContent="Verified records currently visible: "+activeDepartmentCount+" active department(s), "+activeProjectCount+" active / in-progress project(s), "+bs.length+" budget(s) and "+as.length+" asset(s). Revenue, costs, cash flow and profitability are not reported until supported by posted accounting records."; 
   document.getElementById("subsidiaryDepartments").innerHTML=ds.length?'<ul>'+ds.map(x=>'<li><strong>'+safe(x.name)+'</strong> · '+safe(x.status||"Status not recorded")+(x.description?' — '+safe(x.description):"")+'</li>').join("")+'</ul>':"<p>No department records are currently visible for this subsidiary.</p>";
   document.getElementById("subsidiaryProjects").innerHTML=ps.length?'<ul>'+ps.map(x=>'<li><strong>'+safe(x.project_name)+'</strong> · '+safe(x.status||"Status not recorded")+(x.target_date?' · Target '+safe(x.target_date):"")+(x.description?' — '+safe(x.description):"")+'</li>').join("")+'</ul>':"<p>No project records are currently visible for this subsidiary.</p>";
   document.getElementById("subsidiaryWorkforce").innerHTML=ms.length?'<div class="hr-directory">'+ms.map(x=>{const person=profileMap.get(x.user_id);return '<article class="hr-person"><h4>'+safe(person?.full_name||"Profile details restricted or unavailable")+'</h4><p><strong>Job title:</strong> '+safe(person?.job_title||"Job title not recorded")+'</p><span class="hr-role">'+safe(String(x.role||"member").replace(/_/g," "))+'</span><p><strong>Membership:</strong> '+safe(x.status||"Status not recorded")+'</p></article>';}).join("")+'</div>':"<p>No active subsidiary membership records are currently visible.</p>";
