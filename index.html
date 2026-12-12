@@ -5158,6 +5158,84 @@ document.getElementById("logoutButton")
   }
 });
 
+
+/* OCHII AI CHAT BEHAVIOUR */
+let ochiiAiConversationId = null;
+function getOCHIIVisitorSessionId() {
+  let id = localStorage.getItem("ochii_ai_visitor_session");
+  if (!id) {
+    id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, c => {
+      const r = Math.random() * 16 | 0; return (c === "x" ? r : (r & 3 | 8)).toString(16);
+    });
+    localStorage.setItem("ochii_ai_visitor_session", id);
+  }
+  return id;
+}
+function appendOCHIIMessage(role, content, sources = []) {
+  const list = document.getElementById("ochiiAiMessages");
+  const item = document.createElement("div");
+  item.className = "ochii-ai-message " + role;
+  item.textContent = content;
+  if (sources.length) {
+    const sourceLine = document.createElement("small");
+    sourceLine.textContent = "Verified OGH references: " + sources.map(s => s.title).join(" · ");
+    item.appendChild(sourceLine);
+  }
+  list.appendChild(item);
+  list.scrollTop = list.scrollHeight;
+  return item;
+}
+document.getElementById("ochiiAiOpenButton")?.addEventListener("click", () => {
+  openDashboardView("ochiiAiView");
+  document.getElementById("ochiiAiInput")?.focus();
+});
+document.querySelectorAll("[data-ochii-prompt]").forEach(button => {
+  button.addEventListener("click", () => {
+    const input = document.getElementById("ochiiAiInput");
+    input.value = button.getAttribute("data-ochii-prompt") || "";
+    input.focus();
+  });
+});
+document.getElementById("ochiiAiForm")?.addEventListener("submit", async event => {
+  event.preventDefault();
+  const input = document.getElementById("ochiiAiInput");
+  const send = document.getElementById("ochiiAiSend");
+  const message = input.value.trim();
+  if (!message || !client) return;
+  appendOCHIIMessage("user", message);
+  input.value = "";
+  send.disabled = true;
+  send.textContent = "Thinking…";
+  const pending = appendOCHIIMessage("assistant", "OCHII AI is checking the approved OGH knowledge base…");
+  try {
+    const { data: sessionData } = await client.auth.getSession();
+    const accessToken = sessionData?.session?.access_token;
+    const { data, error } = await client.functions.invoke("ochii-ai-chat", {
+      body: {
+        message,
+        conversation_id: ochiiAiConversationId,
+        visitor_session_id: getOCHIIVisitorSessionId()
+      },
+      headers: accessToken ? { Authorization: "Bearer " + accessToken } : {}
+    });
+    if (error) throw error;
+    if (!data || !data.answer) throw new Error(data?.error || "OCHII AI did not return an answer.");
+    ochiiAiConversationId = data.conversation_id || ochiiAiConversationId;
+    pending.textContent = data.answer;
+    if (Array.isArray(data.sources) && data.sources.length) {
+      const sourceLine = document.createElement("small");
+      sourceLine.textContent = "Verified OGH references: " + data.sources.map(s => s.title).join(" · ");
+      pending.appendChild(sourceLine);
+    }
+  } catch (error) {
+    pending.textContent = "I could not complete that request. " + (error?.message || "Please try again or contact OGH support.");
+  } finally {
+    send.disabled = false;
+    send.textContent = "Send";
+    input.focus();
+  }
+});
+
 /* CENTRAL AUTHENTICATION + DATABASE IDENTITY VERIFICATION */
 
 async function activateVerifiedSession(user) {
