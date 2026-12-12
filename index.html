@@ -4322,7 +4322,7 @@ async function loadSubsidiaryFramework(subsidiaryId,code){
   const record=result.data,data=record.framework_data||{};
   const safe=value=>String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
   const sections=Array.isArray(data.sections)?data.sections:[];
-  const visibleSections=code==="INSURANCE"?sections.slice(7,10):sections;
+  const visibleSections=code==="INSURANCE"?[sections[7],sections[9]].filter(Boolean):sections;
   grid.innerHTML=visibleSections.map(section=>'<article class="sub-framework-card"><h3>'+safe(section.title)+'</h3><p>'+safe(section.summary)+'</p>'+(Array.isArray(section.items)&&section.items.length?'<ul>'+section.items.map(item=>'<li>'+safe(item)+'</li>').join("")+'</ul>':"")+'</article>').join("");
   const proposedDepartments=Array.isArray(data.proposed_departments)?data.proposed_departments:[];
   const proposedProjects=Array.isArray(data.proposed_projects)?data.proposed_projects:[];
