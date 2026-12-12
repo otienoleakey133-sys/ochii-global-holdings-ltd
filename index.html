@@ -3806,7 +3806,6 @@ button { font-size:12px; }
  </div>
  <section class="f2-business-panel active" data-asset-panel="register">
   <h3>Productive asset register</h3><p class="finance-hint">Capture asset identity, subsidiary/department, acquisition source, cost and currency, useful life, depreciation method, service status, location, custodian, ownership and evidence references.</p>
-  <div id="insuranceAssetRegisterVisual" class="insurance-asset-visual" hidden><img src="./ogh-insurance-cinematic.webp" alt="The same OGH Insurance overview photograph showing members seated together discussing" loading="lazy"><div><strong>OGH Insurance · Asset Register</strong><p>Insurance workspace visual. This photograph is illustrative and does not represent verified ownership or registered assets.</p></div></div>
   <form class="f2-business-form" data-asset-form="asset"><div class="f2-business-grid">
    <label>Asset code<input required maxlength="60" placeholder="e.g. OGH-AST-001"></label><label>Asset name<input required maxlength="200"></label>
    <label>Asset category<select><option value="other">Other</option><option value="land">Land</option><option value="building">Building</option><option value="plant_machinery">Plant &amp; machinery</option><option value="motor_vehicle">Motor vehicle</option><option value="furniture_fittings">Furniture &amp; fittings</option><option value="computer_equipment">Computer equipment</option><option value="software_intangible">Software / intangible</option><option value="infrastructure">Infrastructure</option><option value="agricultural_equipment">Agricultural equipment</option><option value="energy_equipment">Energy equipment</option><option value="medical_equipment">Medical equipment</option></select></label>
@@ -4309,7 +4308,7 @@ async function loadDepartmentsRegistry(){
 }
 
 let activeSubsidiaryDashboardId = null;
-function openGroupDashboard(){activeSubsidiaryDashboardId=null;document.getElementById("oghInsuranceCommandWorkspace").hidden=true;document.getElementById("insuranceAssetPortfolioVisual").hidden=true;document.getElementById("subsidiaryStandardWorkspace").hidden=false;openDashboardView("businessesView");}
+function openGroupDashboard(){activeSubsidiaryDashboardId=null;document.getElementById("oghInsuranceCommandWorkspace").hidden=true;document.getElementById("subsidiaryStandardWorkspace").hidden=false;openDashboardView("businessesView");}
 document.addEventListener("click",async event=>{
  const button=event.target.closest("[data-enter-insurance]");if(!button||activePortalRole!=="ceo")return;
  const companyId="6b643edf-ec87-49ef-aa30-07b698df8b95";
@@ -4319,7 +4318,7 @@ document.addEventListener("click",async event=>{
  document.getElementById("subsidiaryDashboardStatus").textContent="Loading verified Insurance registers…";
  document.getElementById("oghInsuranceCommandWorkspace").hidden=false;
  document.getElementById("subsidiaryStandardWorkspace").hidden=false;
- document.getElementById("insuranceAssetPortfolioVisual").hidden=false;
+ 
  openDashboardView("subsidiaryDashboardView");
  try{
   const sub=await client.from("subsidiaries").select("id").eq("company_id",companyId).eq("code","INSURANCE").single();
@@ -4361,7 +4360,7 @@ document.addEventListener("click",async event=>{
  const id=card.dataset.subsidiaryId,code=card.dataset.subsidiaryCode;
  const name=card.querySelector("h3")?.textContent||"OGH Subsidiary";
  const description=card.querySelector(".sub-card-content > p")?.textContent||"Dedicated subsidiary workspace.";
- if(!id)return;activeSubsidiaryDashboardId=id;document.getElementById("oghInsuranceCommandWorkspace").hidden=true;document.getElementById("insuranceAssetPortfolioVisual").hidden=true;document.getElementById("subsidiaryStandardWorkspace").hidden=false;renderSubsidiaryBlueprint(code);
+ if(!id)return;activeSubsidiaryDashboardId=id;document.getElementById("oghInsuranceCommandWorkspace").hidden=true;document.getElementById("subsidiaryStandardWorkspace").hidden=false;renderSubsidiaryBlueprint(code);
  document.getElementById("subsidiaryDashboardName").textContent=name;
  document.getElementById("subsidiaryDashboardDescription").textContent=description;
  document.getElementById("subsidiaryDashboardCode").textContent="Registry code: "+code;
@@ -6263,18 +6262,11 @@ let f2AssetData={assets:[],movements:[],maintenance:[],subsidiaries:[],departmen
 function f2AssetSafe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function f2AssetEmpty(t){return '<div class="proc-empty">'+f2AssetSafe(t)+'</div>';}
 function f2AssetOptions(sel,rows,label,empty){document.querySelectorAll('#oghAssetsWorkspace '+sel).forEach(el=>{const prior=el.value;el.innerHTML='<option value="">'+f2AssetSafe(empty)+'</option>'+rows.map(x=>'<option value="'+f2AssetSafe(x.id)+'">'+f2AssetSafe(label(x))+'</option>').join('');if(rows.some(x=>x.id===prior))el.value=prior;});}
-function f2AssetInsuranceVisual(){
- const visual=document.getElementById('insuranceAssetRegisterVisual');
- const select=document.querySelector('#oghAssetsWorkspace [data-asset-form="asset"] [data-asset-subsidiary]');
- const subsidiary=f2AssetData.subsidiaries.find(x=>x.id===select?.value);
- if(visual)visual.hidden=subsidiary?.code!=='INSURANCE';
-}
 function f2AssetRender(){
  const d=f2AssetData;const total=d.assets.reduce((a,x)=>a+Number(x.acquisition_cost||0),0);
  const k={f2AssetCount:d.assets.length,f2AssetValue:total.toLocaleString(undefined,{maximumFractionDigits:2}),f2AssetInService:d.assets.filter(x=>x.asset_status==='in_service').length,f2AssetMaintenance:d.maintenance.filter(x=>['planned','scheduled','in_progress'].includes(x.status)).length,f2AssetMovements:d.movements.length};
  Object.entries(k).forEach(([id,v])=>{const e=document.getElementById(id);if(e)e.textContent=v;});
  f2AssetOptions('[data-asset-subsidiary]',d.subsidiaries,x=>x.name,'Holding company / group');
- f2AssetInsuranceVisual();
  f2AssetOptions('[data-asset-department]',d.departments,x=>x.name,'No department selected');
  f2AssetOptions('[data-asset-supplier]',d.suppliers,x=>x.legal_name,'No supplier linked');
  f2AssetOptions('[data-asset-order]',d.orders,x=>x.purchase_order_code,'No purchase order linked');
@@ -6302,7 +6294,6 @@ async function loadF2AssetsWorkspace(){
  f2AssetRender();st.innerHTML='<h3>Asset registers loaded</h3><p>Counts reflect database records only. No acquisition, ownership, depreciation or maintenance activity has been inferred.</p>';
  }catch(e){st.innerHTML='<h3>Asset registers unavailable</h3><p>'+f2AssetSafe(e.message||'Database request failed.')+'</p>';console.error('OGH F2 assets',e);}
 }
-document.querySelector('#oghAssetsWorkspace [data-asset-form="asset"] [data-asset-subsidiary]')?.addEventListener('change',f2AssetInsuranceVisual);
 document.querySelectorAll('#oghAssetsWorkspace [data-asset-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#oghAssetsWorkspace [data-asset-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('#oghAssetsWorkspace [data-asset-panel]').forEach(p=>{const on=p.dataset.assetPanel===b.dataset.assetTab;p.classList.toggle('active',on);p.hidden=!on;});}));
 document.querySelectorAll('#oghAssetsWorkspace [data-asset-form]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const msg=f.querySelector('[data-asset-msg]');if(msg)msg.textContent=OGH_PRODUCTION_WORKFLOWS_ENABLED&&activePortalRole==='ceo'?'This asset workflow still requires separate configuration and testing.':'Development write lock is active. No asset record was saved.';}));
 async function loadF2ProcurementWorkspace(){
