@@ -4195,10 +4195,10 @@ let activePortalMembership = null;
 let activePortalRole = null;
 
 const PORTAL_VIEW_ACCESS = {
-  public: ["publicView","ochiiAiView"],
-  stakeholder: ["stakeholderView","ochiiAiView"],
-  ceo: ["homeView","businessesView","subsidiaryDashboardView","structureView","departmentsView","projectsView","hrView","reportsView","auditView","moreView","ceoOfficeView","operationsView","tradingView","settingsView","accessView","ochiiAiView"],
-  employee: ["homeView","businessesView","subsidiaryDashboardView","departmentsView","projectsView","hrView","reportsView","moreView","tradingView","settingsView","ochiiAiView"]
+  public: ["publicView"],
+  stakeholder: ["stakeholderView"],
+  ceo: ["homeView","businessesView","subsidiaryDashboardView","structureView","departmentsView","projectsView","hrView","reportsView","auditView","moreView","ceoOfficeView","operationsView","tradingView","settingsView","accessView"],
+  employee: ["homeView","businessesView","subsidiaryDashboardView","departmentsView","projectsView","hrView","reportsView","moreView","tradingView","settingsView"]
 };
 
 function applyPortalNavigation(portal) {
@@ -4258,7 +4258,7 @@ function openDashboardView(viewId) {
     "ceoOfficeView","operationsView","tradingView","settingsView","accessView"
   ];
   const portalAllowedViews = PORTAL_VIEW_ACCESS[activePortalRole] || [];
-  if (!allowedViews.includes(viewId) || !portalAllowedViews.includes(viewId)) {
+  if (!allowedViews.includes(viewId) || (viewId !== "ochiiAiView" && !portalAllowedViews.includes(viewId))) {
     console.warn("OGH blocked dashboard route", {viewId, activePortalRole});
     return;
   }
