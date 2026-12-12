@@ -2228,6 +2228,26 @@ button { font-size:12px; }
 
 /* OGH SUBSIDIARY HELP & SUPPORT CENTRE */
 .ogh-support-centre{display:grid;gap:13px;margin-top:10px}.ogh-support-intro{padding:13px;border:1px solid rgba(216,180,106,.25);border-radius:10px;background:linear-gradient(120deg,rgba(216,180,106,.10),rgba(20,43,66,.5))}.ogh-support-intro strong{display:block;color:var(--gold);font-size:13px;margin-bottom:5px}.ogh-support-intro p,.ogh-support-card p{margin:5px 0;color:var(--muted);font-size:11px;line-height:1.6}.ogh-support-search{width:100%;padding:11px 12px;border:1px solid rgba(216,180,106,.3);border-radius:8px;background:#091625;color:var(--text);font:inherit;font-size:11px}.ogh-support-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.ogh-support-card{min-width:0;padding:12px;border:1px solid rgba(255,255,255,.09);border-radius:9px;background:rgba(255,255,255,.035)}.ogh-support-card h5{margin:0 0 6px;color:var(--gold);font-size:11px}.ogh-support-faq{display:grid;gap:6px}.ogh-support-faq details{border:1px solid rgba(255,255,255,.09);border-radius:8px;background:rgba(255,255,255,.025);padding:10px}.ogh-support-faq summary{color:#dbe6f2;font-size:11px;font-weight:700;cursor:pointer;line-height:1.5}.ogh-support-faq details p{margin:8px 0 0;color:var(--muted);font-size:10px;line-height:1.65}.ogh-support-request{display:grid;gap:9px;padding:13px;border:1px solid rgba(216,180,106,.22);border-radius:10px;background:rgba(4,13,25,.55)}.ogh-support-request label{display:grid;gap:5px;color:var(--muted);font-size:10px}.ogh-support-request select,.ogh-support-request textarea{width:100%;padding:10px;border:1px solid rgba(255,255,255,.15);border-radius:7px;background:#091625;color:var(--text);font:inherit;font-size:11px}.ogh-support-request textarea{min-height:86px;resize:vertical}.ogh-support-actions{display:flex;gap:8px;flex-wrap:wrap}.ogh-support-actions button{padding:10px 12px;border:1px solid rgba(216,180,106,.4);border-radius:7px;background:rgba(216,180,106,.1);color:var(--gold);font-size:10px;font-weight:800;cursor:pointer}.ogh-support-status{min-height:18px;color:var(--muted);font-size:10px;line-height:1.5}.ogh-support-disclaimer{padding:10px;border-left:3px solid var(--gold);background:rgba(216,180,106,.06);color:var(--muted);font-size:10px;line-height:1.6}@media(max-width:600px){.ogh-support-grid{grid-template-columns:1fr}}
+
+/* CEO COMMAND CENTRE LEFT-SIDE QUICK MENU — MATCHES SUBSIDIARY NAVIGATION */
+#oghCeoQuickMenu{position:fixed;z-index:1801;left:18px;right:auto;top:118px;font-family:inherit;display:none}
+#oghCeoQuickMenu.is-visible{display:block}
+#oghCeoMenuToggle{display:inline-flex;align-items:center;gap:9px;padding:11px 15px;border:1px solid rgba(216,180,106,.48);border-radius:12px;background:linear-gradient(135deg,#172b43,#0a1728);color:#f4e4bf;font-size:12px;font-weight:800;letter-spacing:.25px;box-shadow:0 12px 34px rgba(0,0,0,.34);backdrop-filter:blur(14px)}
+#oghCeoMenuToggle .ogh-menu-glyph{font-size:17px;line-height:1}
+#oghCeoMenuPanel{position:absolute;left:0;right:auto;top:calc(100% + 10px);width:min(360px,calc(100vw - 28px));max-height:min(72vh,690px);overflow:auto;padding:14px;border:1px solid rgba(216,180,106,.3);border-radius:17px;background:linear-gradient(180deg,rgba(13,29,47,.99),rgba(5,14,25,.99));box-shadow:0 24px 70px rgba(0,0,0,.52);display:none}
+#oghCeoMenuPanel.open{display:block;animation:oghMenuIn .16s ease-out}
+#oghCeoMenuPanel .ceo-command-menu{display:block;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+#oghCeoMenuPanel .ceo-command-menu-head{padding:4px 3px 13px;border-bottom:1px solid rgba(255,255,255,.09);margin-bottom:10px}
+#oghCeoMenuPanel .ceo-command-menu-head h3{font-size:14px;margin:5px 0}
+#oghCeoMenuPanel .ceo-command-menu-head p{font-size:10px}
+#oghCeoMenuPanel .ceo-menu-groups{grid-template-columns:1fr;gap:8px}
+#oghCeoMenuPanel .ceo-menu-group{padding:10px;border-radius:9px}
+#oghCeoMenuPanel .ceo-menu-group h4{font-size:10px;margin-bottom:7px}
+#oghCeoMenuPanel .ceo-menu-links{gap:5px}
+#oghCeoMenuPanel .ceo-menu-links button{min-height:38px;padding:8px 10px;border-radius:8px;font-size:10px}
+#oghCeoMenuPanel .ceo-menu-note{font-size:9px}
+@media(max-width:700px){#oghCeoQuickMenu{top:calc(72px + env(safe-area-inset-top));left:12px}#oghCeoMenuToggle{padding:10px 12px;font-size:11px}#oghCeoMenuPanel{max-height:72vh;width:min(350px,calc(100vw - 24px))}}
+@media(min-width:1100px){#oghCeoMenuPanel{width:370px}}
 </style>
 </head>
 
@@ -6715,6 +6735,31 @@ document.getElementById("f2OfferingList")?.addEventListener("click",e=>{const ed
 })();
 </script>
 
+
+<script>
+/* OGH CEO COMMAND CENTRE LEFT QUICK MENU — PRESERVES EXISTING CEO SHORTCUT TARGETS */
+(function(){
+ const view=document.getElementById("ceoOfficeView");
+ const original=view?.querySelector(".ceo-command-menu");
+ if(!view||!original||document.getElementById("oghCeoQuickMenu"))return;
+ const shell=document.createElement("div");shell.id="oghCeoQuickMenu";
+ shell.innerHTML='<button type="button" id="oghCeoMenuToggle" aria-expanded="false" aria-controls="oghCeoMenuPanel"><span class="ogh-menu-glyph" aria-hidden="true">☰</span><span>CEO COMMAND MENU</span></button><div id="oghCeoMenuPanel" aria-label="CEO Command Centre section shortcuts"><div class="ogh-subsidiary-menu-head"><div><strong>Executive workspace shortcuts</strong><small>Jump directly to governance, finance, operations and strategic programmes.</small></div><button type="button" id="oghCeoMenuClose" aria-label="Close menu">×</button></div></div>';
+ document.body.appendChild(shell);
+ const toggle=shell.querySelector("#oghCeoMenuToggle"),panel=shell.querySelector("#oghCeoMenuPanel");
+ panel.appendChild(original);
+ const close=()=>{panel.classList.remove("open");toggle.setAttribute("aria-expanded","false");};
+ toggle.addEventListener("click",()=>{const open=!panel.classList.contains("open");panel.classList.toggle("open",open);toggle.setAttribute("aria-expanded",String(open));});
+ shell.querySelector("#oghCeoMenuClose").addEventListener("click",close);
+ original.addEventListener("click",e=>{if(e.target.closest("[data-ceo-jump]"))close();});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape")close();});
+ document.addEventListener("click",e=>{if(panel.classList.contains("open")&&!shell.contains(e.target))close();});
+ const sync=()=>{const isCeo=typeof activePortalRole!=="undefined"&&activePortalRole==="ceo";const visible=isCeo&&view.classList.contains("active")&&!view.hidden&&getComputedStyle(view).display!=="none";shell.classList.toggle("is-visible",visible);if(!visible)close();};
+ const observer=new MutationObserver(sync);observer.observe(view,{attributes:true,attributeFilter:["class","hidden","style"]});
+ const dashboard=document.getElementById("dashboardPage");if(dashboard)observer.observe(dashboard,{attributes:true,attributeFilter:["class","hidden","style"]});
+ document.addEventListener("click",e=>{if(e.target.closest("#ceoOfficeView")&&e.target.closest("[data-ceo-jump]"))window.setTimeout(sync,0);});
+ sync();
+})();
+</script>
 </body>
 </html>
 
