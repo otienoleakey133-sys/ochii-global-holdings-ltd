@@ -312,6 +312,19 @@ button {cursor:pointer;}
 .insurance-hero h2{margin:6px 0;color:white;font-size:clamp(22px,4vw,32px)}.insurance-hero p{max-width:620px;color:#e1e8f1;font-size:12px;line-height:1.7}.insurance-eyebrow{color:var(--gold);font-size:9px;font-weight:800;letter-spacing:1.5px}.insurance-state{display:inline-block;padding:6px 9px;border:1px solid var(--gold);border-radius:20px;color:#f4d89e;font-size:9px;font-weight:800}.insurance-kpis,.insurance-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 18px}.insurance-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}.insurance-kpi,.insurance-card,.insurance-stage{padding:13px;border:1px solid var(--border);border-radius:10px;background:rgba(255,255,255,.025)}.insurance-kpi b{display:block;color:white;font-size:13px;margin-bottom:5px}.insurance-kpi span,.insurance-card p,.insurance-card li,.insurance-stage span{color:var(--muted);font-size:10px;line-height:1.7}.insurance-card h4{margin:0 0 7px;color:var(--gold);font-size:12px}.insurance-gate{margin:13px 0;padding:12px;border-left:3px solid var(--gold);background:rgba(216,180,106,.08);color:#dce5ef;font-size:11px;line-height:1.7}.insurance-roadmap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.insurance-stage b{display:block;color:var(--text);font-size:11px;margin-bottom:6px}.insurance-source-links{display:flex;gap:14px;flex-wrap:wrap;font-size:10px}.insurance-source-links a{color:#8fc4ff}
 .insurance-asset-visual{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(220px,1fr);gap:14px;align-items:center;margin:0 0 16px;padding:12px;border:1px solid rgba(216,180,106,.35);border-radius:12px;background:rgba(5,17,30,.72)}.insurance-asset-visual[hidden]{display:none!important}.insurance-asset-visual img{display:block;width:100%;height:180px;object-fit:cover;border-radius:8px}.insurance-asset-visual strong{display:block;color:var(--gold);font-size:13px}.insurance-asset-visual p{margin:7px 0 0;color:#d9e2ee;font-size:11px;line-height:1.6}@media(max-width:620px){.insurance-asset-visual{grid-template-columns:1fr}.insurance-asset-visual img{height:160px}}
 @media(max-width:700px){.insurance-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.insurance-grid,.insurance-roadmap{grid-template-columns:1fr}.insurance-hero{min-height:210px;padding:15px}}
+
+/* STANDARDISED SUBSIDIARY CORPORATE FRAMEWORK */
+.sub-framework-status{margin:14px 0;padding:12px 14px;border:1px solid rgba(216,180,106,.35);border-left:3px solid var(--gold);border-radius:10px;background:rgba(216,180,106,.07);color:#dce5ef;font-size:11px;line-height:1.7}
+.sub-framework-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:12px 0 20px}
+.sub-framework-card{min-width:0;padding:15px;border:1px solid var(--border);border-radius:11px;background:linear-gradient(145deg,rgba(20,36,58,.88),rgba(8,20,34,.92))}
+.sub-framework-card h3{margin:0 0 8px;color:var(--gold);font-size:13px;line-height:1.45}
+.sub-framework-card p{margin:0 0 8px;color:#d5dfeb;font-size:11px;line-height:1.7}
+.sub-framework-card ul{margin:8px 0 0;padding-left:18px}
+.sub-framework-card li{margin:5px 0;color:var(--muted);font-size:10px;line-height:1.65}
+.sub-framework-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.sub-framework-meta span{padding:5px 8px;border:1px solid rgba(216,180,106,.3);border-radius:20px;color:#e7c77f;font-size:9px;font-weight:800}
+@media(max-width:650px){.sub-framework-grid{grid-template-columns:1fr}.sub-framework-card{padding:13px}}
+
 /* EXECUTIVE DASHBOARD */
 
 .dashboard {
@@ -4005,6 +4018,12 @@ button { font-size:12px; }
       <div class="insurance-gate"><strong>Workspace status:</strong> Planning blueprint only. No entity, ownership, board, licence, product, customer, policy, premium, claim or financial transaction has been created. Production write workflows remain disabled.</div>
     </section>
 
+    <div id="subsidiaryFrameworkWorkspace">
+      <div class="section-heading"><h2>Corporate Framework</h2><span>Subsidiary-specific · Supabase register</span></div>
+      <div id="subsidiaryFrameworkStatus" class="sub-framework-status" role="status" aria-live="polite">Loading the approved subsidiary framework record…</div>
+      <div id="subsidiaryFrameworkSections" class="sub-framework-grid"></div>
+      <div id="subsidiaryFrameworkSupplement" class="sub-framework-grid"></div>
+    </div>
     <div id="subsidiaryStandardWorkspace">
     <div class="section-heading"><h2>Departments</h2><span>Operational structure</span></div><section class="content-panel"><div id="subsidiaryDepartments"><p>Loading department records…</p></div><button type="button" class="workspace-add-button" data-open-unit-form="department">＋ Add Department</button><form id="addUnitDepartmentForm" class="unit-create-form" data-unit-create="department" hidden><label>Department name<input name="name" maxlength="160" required></label><label>Description<textarea name="description" rows="3" maxlength="1000"></textarea></label><button type="submit">Save department</button><p data-form-message role="status" aria-live="polite"></p></form></section>
     <div class="section-heading"><h2>Projects &amp; Operations</h2><span>Current work</span></div><section class="content-panel"><div id="subsidiaryProjects"><p>Loading project records…</p></div><button type="button" class="workspace-add-button" data-open-unit-form="project">＋ Add Project</button><form id="addUnitProjectForm" class="unit-create-form" data-unit-create="project" hidden><label>Project name<input name="project_name" maxlength="200" required></label><label>Description<textarea name="description" rows="3" maxlength="2000"></textarea></label><div class="workspace-form-row"><label>Start date<input name="start_date" type="date"></label><label>Target date<input name="target_date" type="date"></label></div><button type="submit">Save project</button><p data-form-message role="status" aria-live="polite"></p></form></section>
@@ -4285,6 +4304,38 @@ function renderSubsidiaryBlueprint(code){
  const pd=document.getElementById("subsidiaryProposedDepartmentCount");if(pd)pd.textContent=String(blueprint.departments.length);
  const pp=document.getElementById("subsidiaryProposedProjectCount");if(pp)pp.textContent=String(blueprint.projects.length);
 }
+async function loadSubsidiaryFramework(subsidiaryId,code){
+ const status=document.getElementById("subsidiaryFrameworkStatus");
+ const grid=document.getElementById("subsidiaryFrameworkSections");
+ const supplement=document.getElementById("subsidiaryFrameworkSupplement");
+ if(!status||!grid||!supplement||!client)return;
+ status.textContent="Retrieving this subsidiary’s framework from Supabase…";
+ grid.innerHTML="";supplement.innerHTML="";
+ try{
+  const result=await client.from("ogh_subsidiary_frameworks")
+   .select("framework_version,approval_status,framework_data,updated_at")
+   .eq("company_id","6b643edf-ec87-49ef-aa30-07b698df8b95")
+   .eq("subsidiary_id",subsidiaryId).maybeSingle();
+  if(result.error)throw result.error;
+  if(!result.data)throw new Error("No corporate framework record is registered for this subsidiary.");
+  if(activeSubsidiaryDashboardId!==subsidiaryId)return;
+  const record=result.data,data=record.framework_data||{};
+  const safe=value=>String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+  const sections=Array.isArray(data.sections)?data.sections:[];
+  const visibleSections=code==="INSURANCE"?sections.slice(7,10):sections;
+  grid.innerHTML=visibleSections.map(section=>'<article class="sub-framework-card"><h3>'+safe(section.title)+'</h3><p>'+safe(section.summary)+'</p>'+(Array.isArray(section.items)&&section.items.length?'<ul>'+section.items.map(item=>'<li>'+safe(item)+'</li>').join("")+'</ul>':"")+'</article>').join("");
+  const proposedDepartments=Array.isArray(data.proposed_departments)?data.proposed_departments:[];
+  const proposedProjects=Array.isArray(data.proposed_projects)?data.proposed_projects:[];
+  supplement.innerHTML='<article class="sub-framework-card"><h3>Proposed Department Functions</h3><p>Industry-specific design recommendations. These are not registered departments or staff appointments.</p><ul>'+proposedDepartments.map(x=>'<li>'+safe(x)+'</li>').join("")+'</ul></article><article class="sub-framework-card"><h3>Proposed Projects & Initiatives</h3><p>Development pipeline for assessment. These are not approved, funded or active projects.</p><ul>'+proposedProjects.map(x=>'<li>'+safe(x)+'</li>').join("")+'</ul></article>';
+  const updated=record.updated_at?new Date(record.updated_at).toLocaleDateString():"date not recorded";
+  status.innerHTML='<strong>Framework record verified.</strong> Version '+safe(record.framework_version)+' · '+safe(String(record.approval_status||"draft").replace(/_/g," "))+' · Last updated '+safe(updated)+'. '+safe(data.status||"Draft for review.")+' No proposed activity is authorised by this planning document.';
+ }catch(error){
+  if(activeSubsidiaryDashboardId!==subsidiaryId)return;
+  status.textContent="The subsidiary framework could not be retrieved. No sample framework has been substituted. "+String(error?.message||"Please check the authorised Supabase connection.");
+  grid.innerHTML="";supplement.innerHTML="";
+  console.error("OGH subsidiary framework:",error);
+ }
+}
 async function loadDepartmentsRegistry(){
  const status=document.getElementById("departmentsRegistryStatus"),grid=document.getElementById("departmentsRegistryGrid");
  if(!status||!grid||!client)return;
@@ -4323,7 +4374,7 @@ document.addEventListener("click",async event=>{
  try{
   const sub=await client.from("subsidiaries").select("id").eq("company_id",companyId).eq("code","INSURANCE").single();
   if(sub.error)throw sub.error;
-  const id=sub.data.id;activeSubsidiaryDashboardId=id;renderSubsidiaryBlueprint("INSURANCE");
+  const id=sub.data.id;activeSubsidiaryDashboardId=id;renderSubsidiaryBlueprint("INSURANCE");await loadSubsidiaryFramework(id,"INSURANCE");
   const [d,p,m,b,a]=await Promise.all([
    client.from("departments").select("id,name,description,status").eq("company_id",companyId).eq("subsidiary_id",id).order("name"),
    client.from("projects").select("id,project_name,description,status,start_date,target_date").eq("company_id",companyId).eq("subsidiary_id",id).order("created_at",{ascending:false}),
@@ -4360,7 +4411,7 @@ document.addEventListener("click",async event=>{
  const id=card.dataset.subsidiaryId,code=card.dataset.subsidiaryCode;
  const name=card.querySelector("h3")?.textContent||"OGH Subsidiary";
  const description=card.querySelector(".sub-card-content > p")?.textContent||"Dedicated subsidiary workspace.";
- if(!id)return;activeSubsidiaryDashboardId=id;document.getElementById("oghInsuranceCommandWorkspace").hidden=true;document.getElementById("subsidiaryStandardWorkspace").hidden=false;renderSubsidiaryBlueprint(code);
+ if(!id)return;activeSubsidiaryDashboardId=id;document.getElementById("oghInsuranceCommandWorkspace").hidden=true;document.getElementById("subsidiaryStandardWorkspace").hidden=false;renderSubsidiaryBlueprint(code);await loadSubsidiaryFramework(id,code);
  document.getElementById("subsidiaryDashboardName").textContent=name;
  document.getElementById("subsidiaryDashboardDescription").textContent=description;
  document.getElementById("subsidiaryDashboardCode").textContent="Registry code: "+code;
