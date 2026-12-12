@@ -2204,6 +2204,27 @@ button { font-size:12px; }
 .ochii-ai-disclaimer{padding:10px 14px 13px;color:var(--muted);font-size:9px;line-height:1.6}
 @media(max-width:600px){.top-actions{gap:7px}.connection{font-size:9px}.ochii-ai-launch{padding:8px 9px;font-size:10px}.ochii-ai-messages{min-height:260px;padding:12px}.ochii-ai-message{max-width:94%}.ochii-ai-composer{padding:9px}.ochii-ai-send{padding:12px}}
 
+
+/* OGH SUBSIDIARY QUICK MENU — OCHITRACKER-INSPIRED */
+#oghSubsidiaryQuickMenu{position:fixed;z-index:1800;right:18px;top:118px;font-family:inherit}
+#oghSubsidiaryMenuToggle{display:inline-flex;align-items:center;gap:9px;padding:11px 15px;border:1px solid rgba(216,180,106,.48);border-radius:12px;background:linear-gradient(135deg,#172b43,#0a1728);color:#f4e4bf;font-size:12px;font-weight:800;letter-spacing:.25px;box-shadow:0 12px 34px rgba(0,0,0,.34);backdrop-filter:blur(14px)}
+#oghSubsidiaryMenuToggle .ogh-menu-glyph{font-size:17px;line-height:1}
+#oghSubsidiaryMenuPanel{position:absolute;right:0;top:calc(100% + 10px);width:min(330px,calc(100vw - 28px));max-height:min(72vh,690px);overflow:auto;padding:14px;border:1px solid rgba(216,180,106,.3);border-radius:17px;background:linear-gradient(180deg,rgba(13,29,47,.99),rgba(5,14,25,.99));box-shadow:0 24px 70px rgba(0,0,0,.52);display:none}
+#oghSubsidiaryMenuPanel.open{display:block;animation:oghMenuIn .16s ease-out}
+@keyframes oghMenuIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+.ogh-subsidiary-menu-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:4px 3px 13px;border-bottom:1px solid rgba(255,255,255,.09);margin-bottom:10px}
+.ogh-subsidiary-menu-head strong{display:block;color:#f3d89f;font-size:13px;letter-spacing:.3px}
+.ogh-subsidiary-menu-head small{display:block;color:#91a5bd;font-size:10px;margin-top:5px;line-height:1.5}
+#oghSubsidiaryMenuClose{border:1px solid rgba(255,255,255,.12);border-radius:8px;background:rgba(255,255,255,.04);color:#dbe5f1;width:29px;height:29px;font-size:17px}
+.ogh-subsidiary-menu-group{margin:12px 0 6px;color:#8ca1ba;font-size:9px;font-weight:800;letter-spacing:1.45px;text-transform:uppercase;padding:0 5px}
+.ogh-subsidiary-menu-items{display:grid;gap:5px}
+.ogh-subsidiary-menu-link{display:flex;align-items:center;gap:10px;width:100%;min-height:39px;padding:9px 10px;border:1px solid transparent;border-radius:9px;background:transparent;color:#c2d0e1;text-align:left;font-size:11px;font-weight:650;transition:background .15s,border-color .15s,color .15s}
+.ogh-subsidiary-menu-link:hover,.ogh-subsidiary-menu-link:focus-visible{outline:none;background:rgba(37,136,255,.12);border-color:rgba(89,151,232,.25);color:#fff}
+.ogh-subsidiary-menu-link .ogh-menu-index{display:grid;place-items:center;flex:0 0 23px;height:23px;border-radius:7px;background:rgba(216,180,106,.11);color:#e6c77f;font-size:9px;font-weight:900}
+.ogh-subsidiary-menu-empty{padding:12px;color:#91a5bd;font-size:11px;line-height:1.6}
+@media(max-width:700px){#oghSubsidiaryQuickMenu{top:calc(72px + env(safe-area-inset-top));right:12px}#oghSubsidiaryMenuToggle{padding:10px 12px;font-size:11px}#oghSubsidiaryMenuPanel{max-height:72vh}}
+@media(min-width:1100px){#oghSubsidiaryMenuPanel{width:350px}}
+
 </style>
 </head>
 
@@ -6612,6 +6633,77 @@ document.getElementById("f2BusinessPlanList")?.addEventListener("click",e=>{
 });
 document.getElementById("f2OfferingList")?.addEventListener("click",e=>{const edit=e.target.closest("[data-f2-edit-offering]");if(edit)f2EditOffering(edit.dataset.f2EditOffering);});
 
+</script>
+
+
+<script>
+/* OGH SUBSIDIARY QUICK MENU — OCHITRACKER-INSPIRED */
+(function(){
+  const view=document.getElementById("subsidiaryDashboardView");
+  if(!view || document.getElementById("oghSubsidiaryQuickMenu")) return;
+  const shell=document.createElement("div");
+  shell.id="oghSubsidiaryQuickMenu";
+  shell.innerHTML='<button type="button" id="oghSubsidiaryMenuToggle" aria-expanded="false" aria-controls="oghSubsidiaryMenuPanel"><span class="ogh-menu-glyph" aria-hidden="true">☰</span><span>SUBSIDIARY MENU</span></button><div id="oghSubsidiaryMenuPanel" aria-label="Subsidiary section shortcuts"><div class="ogh-subsidiary-menu-head"><div><strong>Workspace shortcuts</strong><small>Jump directly to any section in this subsidiary.</small></div><button type="button" id="oghSubsidiaryMenuClose" aria-label="Close menu">×</button></div><div id="oghSubsidiaryMenuItems"></div></div>';
+  view.appendChild(shell);
+  const toggle=shell.querySelector("#oghSubsidiaryMenuToggle");
+  const panel=shell.querySelector("#oghSubsidiaryMenuPanel");
+  const items=shell.querySelector("#oghSubsidiaryMenuItems");
+  const close=()=>{panel.classList.remove("open");toggle.setAttribute("aria-expanded","false");};
+  const hiddenByAncestor=el=>!!el.closest("[hidden]");
+  function addItem(group,label,target,index){
+    if(!target)return;
+    const button=document.createElement("button");
+    button.type="button";button.className="ogh-subsidiary-menu-link";
+    const badge=document.createElement("span");badge.className="ogh-menu-index";badge.textContent=String(index).padStart(2,"0");
+    const text=document.createElement("span");text.textContent=label;
+    button.append(badge,text);
+    button.addEventListener("click",()=>{
+      close();
+      target.scrollIntoView({behavior:"smooth",block:"start"});
+      target.setAttribute("tabindex","-1");
+      window.setTimeout(()=>target.focus({preventScroll:true}),350);
+    });
+    group.appendChild(button);
+  }
+  function buildMenu(){
+    items.replaceChildren();
+    let index=1;
+    const core=document.createElement("div");
+    const coreLabel=document.createElement("div");coreLabel.className="ogh-subsidiary-menu-group";coreLabel.textContent="At a glance";
+    core.appendChild(coreLabel);
+    const overview=view.querySelector(".overview-grid");
+    if(overview){overview.id="oghSubMenuOverview";addItem(core,"Subsidiary overview",overview,index++);}
+    const framework=view.querySelector("#subsidiaryFrameworkWorkspace");
+    if(framework&&!hiddenByAncestor(framework))addItem(core,"Corporate framework",framework,index++);
+    if(core.querySelectorAll("button").length)items.appendChild(core);
+
+    const sections=[...view.querySelectorAll(".section-heading")].filter(h=>!hiddenByAncestor(h));
+    const group=document.createElement("div");
+    const groupLabel=document.createElement("div");groupLabel.className="ogh-subsidiary-menu-group";groupLabel.textContent="Workspace sections";
+    group.appendChild(groupLabel);
+    const seen=new Set();
+    sections.forEach((heading)=>{
+      const title=heading.querySelector("h2")?.textContent?.trim();
+      if(!title||seen.has(title.toLowerCase()))return;
+      seen.add(title.toLowerCase());
+      if(!heading.id)heading.id="oghSubMenuSection"+index;
+      addItem(group,title,heading,index++);
+    });
+    if(group.querySelectorAll("button").length)items.appendChild(group);
+    if(!items.children.length){const empty=document.createElement("div");empty.className="ogh-subsidiary-menu-empty";empty.textContent="No subsidiary sections are currently available.";items.appendChild(empty);}
+  }
+  toggle.addEventListener("click",()=>{
+    const open=!panel.classList.contains("open");
+    if(open)buildMenu();
+    panel.classList.toggle("open",open);
+    toggle.setAttribute("aria-expanded",String(open));
+  });
+  shell.querySelector("#oghSubsidiaryMenuClose").addEventListener("click",close);
+  document.addEventListener("keydown",event=>{if(event.key==="Escape")close();});
+  document.addEventListener("click",event=>{if(panel.classList.contains("open")&&!shell.contains(event.target))close();});
+  const observer=new MutationObserver(()=>{if(view.hidden||getComputedStyle(view).display==="none")close();});
+  observer.observe(view,{attributes:true,attributeFilter:["hidden","class","style"]});
+})();
 </script>
 
 </body>
