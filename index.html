@@ -4140,7 +4140,7 @@ let activePortalRole = null;
 const PORTAL_VIEW_ACCESS = {
   public: ["publicView"],
   stakeholder: ["stakeholderView"],
-  ceo: ["homeView","businessesView","subsidiaryDashboardView","structureView","departmentsView","projectsView","hrView","reportsView","auditView","moreView","ceoOfficeView","operationsView","tradingView","settingsView","accessView","accessView"],
+  ceo: ["homeView","businessesView","subsidiaryDashboardView","structureView","departmentsView","projectsView","hrView","reportsView","auditView","moreView","ceoOfficeView","operationsView","tradingView","settingsView","accessView"],
   employee: ["homeView","businessesView","subsidiaryDashboardView","departmentsView","projectsView","hrView","reportsView","moreView","tradingView","settingsView"]
 };
 
@@ -4198,7 +4198,7 @@ function openDashboardView(viewId) {
     "publicView","stakeholderView","homeView","businessesView",
     "subsidiaryDashboardView","structureView","departmentsView",
     "projectsView","hrView","reportsView","auditView","moreView",
-    "ceoOfficeView","operationsView","tradingView","settingsView"
+    "ceoOfficeView","operationsView","tradingView","settingsView","accessView"
   ];
   const portalAllowedViews = PORTAL_VIEW_ACCESS[activePortalRole] || [];
   if (!allowedViews.includes(viewId) || !portalAllowedViews.includes(viewId)) {
@@ -4253,8 +4253,6 @@ function openDashboardView(viewId) {
   if (selectedButton) selectedButton.classList.add("active");
 
   if (viewId === "operationsView") loadOperationsControlCentre();
-  if (viewId === "settingsView") loadSettingsSecurity();
-  if (viewId === "accessView") loadAccessPermissions();
   if (viewId === "settingsView") loadSettingsSecurity();
   if (viewId === "accessView") loadAccessPermissions();
   if (viewId === "ceoOfficeView") {
@@ -4574,7 +4572,6 @@ async function loadCorporateRegistry(user, portal = "ceo", membership = null) {
     const subsidiaryCards = items.map(x=>'<article class="sub-card" data-subsidiary-id="'+safe(x.id)+'" data-subsidiary-code="'+safe(x.code)+'"><div class="sub-visual" role="img" aria-label="'+safe(x.name)+' industry photograph" style="'+(x.code==="INSURANCE"?'background-image:linear-gradient(0deg,rgba(5,14,27,.6),rgba(5,14,27,.08)),url("./ogh-insurance-cinematic.webp?v=3");background-size:cover;background-position:center;':'background-position:'+visualPositions[x.code])+'">'+'</div><div class="sub-card-content"><div class="sub-card-heading"><span class="sub-icon">'+(icons[x.code]||"🏢")+'</span><h3>'+safe(x.name)+'</h3></div><p>'+safe(x.description||descriptions[x.code]||"Registered OGH portfolio entry.")+'</p><span class="sub-status">'+safe(x.status)+'</span><p class="metric-status">Registry code: '+safe(x.code)+'</p>'+(x.code==="INSURANCE"?'<button type="button" class="workspace-open-button" data-enter-insurance aria-label="Open OGH Insurance CEO workspace">Open Insurance Command Centre <span aria-hidden="true">↗</span></button>':'<button type="button" class="workspace-open-button" data-enter-subsidiary aria-label="Open dedicated subsidiary dashboard">Open dedicated subsidiary dashboard <span aria-hidden="true">↗</span></button>')+'</div></article>').join("");
     grid.innerHTML = subsidiaryCards;
     applyOGHInsuranceAssetVisual(grid);
-    applyOGHInsuranceAssetVisual(grid);
     const plannedInsuranceCard = '<article class="sub-card" data-subsidiary-code="INSURANCE"><div class="sub-visual" role="img" aria-label="OGH Insurance cinematic insurance planning image" style="background-image:linear-gradient(0deg,rgba(5,14,27,.6),rgba(5,14,27,.08)),url("./ogh-insurance-cinematic.webp?v=3");background-size:cover;background-position:center;"></div><div class="sub-card-content"><div class="sub-card-heading"><span class="sub-icon">🛡️</span><h3>OGH Insurance</h3></div><p>Dedicated insurance-sector planning workspace covering business model, regulatory readiness, product strategy, underwriting and claims design, risk, capital and future performance controls.</p><span class="sub-status">ACTIVE INTERNAL ENTITY · REGISTER FALLBACK</span><p class="metric-status">Portfolio code: INSURANCE · fallback card only if register record is unavailable</p><button type="button" class="workspace-open-button" data-enter-insurance aria-label="Open OGH Insurance CEO planning workspace">Open Insurance Command Centre <span aria-hidden="true">↗</span></button></div></article>';
     if (portal === "ceo" && !items.some(x=>x.code==="INSURANCE")) grid.insertAdjacentHTML("beforeend", plannedInsuranceCard);
     document.getElementById("structureCompanyName").textContent = company.data.legal_name;
@@ -4583,7 +4580,6 @@ async function loadCorporateRegistry(user, portal = "ceo", membership = null) {
     document.getElementById("structureRegistryBadge").textContent = "Supabase verified · read-only";
     document.getElementById("structureSubsidiaryTotal").textContent = items.length + " group portfolio entities · " + items.length + " subsidiary register records";
     document.getElementById("structureSubsidiaryGrid").innerHTML = subsidiaryCards + (portal === "ceo" && !items.some(x=>x.code==="INSURANCE") ? plannedInsuranceCard : "");
-    applyOGHInsuranceAssetVisual(document.getElementById("structureSubsidiaryGrid"));
     applyOGHInsuranceAssetVisual(document.getElementById("structureSubsidiaryGrid"));
     status.innerHTML = "<strong>Parent-company record verified:</strong> "+safe(company.data.legal_name)+" · "+items.length+" subsidiary register entries. OGH Insurance is recorded as active in the internal subsidiary register. Database status is not proof of legal incorporation, ownership or licensing.";
   } catch (error) {
