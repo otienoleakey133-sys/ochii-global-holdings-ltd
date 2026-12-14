@@ -5277,7 +5277,7 @@ async function activateVerifiedSession(user) {
     if(!membership) {
       const denial={
         ceo:"CEO access denied. This portal is reserved for the verified parent-level OGH owner account.",
-        employee:"Employee access denied. An active staff or manager appointment with an approved subsidiary scope is required.",
+        employee:"Employee access denied. An active staff, manager or subsidiary administrator appointment with an approved subsidiary scope is required.",
         stakeholder:"Stakeholder access denied. An active OGH stakeholder/viewer appointment is required."
       };
       throw new Error(denial[selectedPortal]||"No active appointment was found for this portal.");
@@ -6825,6 +6825,12 @@ document.getElementById("f2OfferingList")?.addEventListener("click",e=>{const ed
   if(framework)framework.hidden=activePortalRole!=="ceo";
   root.querySelectorAll("[data-open-unit-form]").forEach(el=>{el.hidden=!manager;});
   if(!manager)root.querySelectorAll("form[data-unit-create]").forEach(el=>{el.hidden=true;});
+  const metricGrid=root.querySelector('[data-ogh-panel="overview"] .overview-grid');
+  if(metricGrid)[...metricGrid.children].forEach(card=>{
+   const label=card.querySelector(".metric-label")?.textContent||"";
+   if(/proposed departments|proposed projects|financial performance/i.test(label))card.hidden=true;
+   if(/your active appointment/i.test(label))card.querySelector(".metric-label").textContent=activePortalRole==="ceo"?"Group-level access":"Your OGH access";
+  });
   const active=root.querySelector("#oghSubsidiaryTabs [data-ogh-tab]:not([hidden])");
   if(active&&active.getAttribute("aria-selected")!=="true")active.click();
   const gov=root.querySelector("#oghSubsidiaryGovernancePanel");
