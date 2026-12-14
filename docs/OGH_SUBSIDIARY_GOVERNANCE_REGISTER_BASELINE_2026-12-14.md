@@ -105,6 +105,7 @@ The following migrations were applied to the OGH Supabase project:
 - `require_approved_committees_and_active_board_members`
 - `tighten_governance_evidence_types`
 - `controlled_governance_appointment_workflows`
+- `secure_verified_profile_lookup_for_membership`
 
 ## Outstanding implementation and verification
 
@@ -117,10 +118,10 @@ The internal management forms now support:
 - activating committees only with accepted board/shareholder resolution evidence; and
 - assigning active board members to committee seats only after committee activation and accepted appointment evidence.
 
-The database RPC functions are `SECURITY INVOKER`, use `search_path=pg_catalog`, and are executable by authenticated users only. Row-level security remains the effective authorization boundary. Database triggers independently enforce accepted evidence and the required active-member/active-committee relationships.
+The appointment workflow RPC functions are `SECURITY INVOKER`, use `search_path=pg_catalog`, and are executable by authenticated users only. The separate account-lookup helper is isolated in the non-exposed `ogh_private` schema as a `SECURITY DEFINER` function; it checks `auth.uid()` against an active parent-level owner/group-admin membership, returns only a verified existing account's ID/email/name, and is callable through a public `SECURITY INVOKER` wrapper granted to authenticated users only. Anonymous execution is revoked. Row-level security remains the effective authorization boundary for membership creation and changes. Database triggers independently enforce accepted evidence and the required active-member/active-committee relationships.
 
-No person has been entered as a director or committee member. No evidence record has been created. The current OGH account has one active parent-level owner membership; because the recorder cannot accept their own evidence, a second authorised group administrator or subsidiary administrator must be established before evidence recorded by the owner can be accepted.
+No person has been entered as a director or committee member. No evidence record has been created. The current OGH account has one active parent-level owner membership, zero group administrators and zero subsidiary administrators. The Access & Permissions page now calculates active administrator coverage for all nine subsidiaries, provides a direct assignment shortcut for each vacant subsidiary administrator position, and supports invited group-administrator creation plus a separate owner-confirmed activation action. Invited memberships do not grant access and no invitation email is sent. A second authorised group administrator or subsidiary administrator must be activated before evidence recorded by the owner can be independently accepted.
 
 No person should be entered as a director or committee member until their identity, authority and appointment evidence are supplied and verified. Public and stakeholder publication should use a separate approved-information layer, not direct access to these internal registers.
 
-Browser-based role testing and mobile visual verification remain required before treating the front-end changes as fully accepted.
+The Access & Permissions interface also includes a subsidiary administrator coverage register and a controlled second group-reviewer invitation/activation workflow. The verified-account lookup is tested under an owner session; anonymous execution is denied, and the public wrapper is SECURITY INVOKER. Browser-based role testing and mobile visual verification remain required before treating the front-end changes as fully accepted.
