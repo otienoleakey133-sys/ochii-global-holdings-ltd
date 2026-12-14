@@ -59,9 +59,10 @@ For subsidiary-level appointments:
 
 - A board member cannot become active without an appointment date and linked appointment evidence.
 - A board position cannot become filled unless it is approved and linked to a board member and appointment evidence.
-- A committee position cannot become filled unless it is approved and linked to a board member and appointment evidence.
-- A subsidiary committee assignment must carry linked appointment evidence.
-- Appointment evidence must be in the `accepted` review state before an appointment is activated or a seat is filled.
+- A committee cannot become active without linked, accepted committee-approval evidence.
+- A committee position cannot become filled unless its committee is active and it is linked to an active board member and accepted appointment evidence.
+- A subsidiary committee assignment must belong to an active committee, use an active board member and carry accepted appointment evidence.
+- Appointment evidence must be in the `accepted` review state before a board member or committee is activated or a seat is filled.
 - Board and committee seat records are not deleted through the authenticated application role; positions can be marked abolished or retired so the governance history is preserved.
 
 The evidence table stores a secure storage path or an external evidence reference. This baseline does not create a Storage bucket or expose evidence documents publicly.
@@ -99,6 +100,7 @@ The following migrations were applied to the OGH Supabase project:
 - `governance_appointment_evidence_and_integrity_controls`
 - `governance_register_foreign_key_indexes`
 - `preserve_governance_position_history`
+- `require_approved_committees_and_active_board_members`
 
 ## Outstanding implementation and verification
 
