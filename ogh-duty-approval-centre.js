@@ -57,6 +57,13 @@
         #${ROOT} .oda-locked-button{padding:9px 12px;border-radius:8px;border:1px solid rgba(216,180,106,.3);background:#26364a;color:#d4c29a;font-size:11px;font-weight:700;opacity:.75}
         #${ROOT} .oda-rules{display:grid;gap:7px}
         #${ROOT} .oda-rule{padding:9px 10px;border-left:2px solid #b99452;background:rgba(255,255,255,.025);font-size:11px;color:#c4d0de;line-height:1.55}
+        #${ROOT} .oda-review-box{margin-top:10px;padding:11px;border:1px solid rgba(216,180,106,.24);border-radius:9px;background:rgba(4,15,28,.42)}
+        #${ROOT} .oda-review-box h5{margin:0 0 8px;color:#f0d69d;font-size:12px}
+        #${ROOT} .oda-review-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+        #${ROOT} .oda-review-actions button{padding:8px 10px;border-radius:7px;border:1px solid rgba(216,180,106,.25);background:#26364a;color:#d4c29a;font-size:10px;font-weight:700;opacity:.72}
+        #${ROOT} .oda-confirm{display:flex;grid-template-columns:auto 1fr;align-items:start;gap:7px;margin-top:9px;font-size:10px;line-height:1.5;color:#bdcada}
+        #${ROOT} .oda-confirm input{width:auto;margin:1px 0 0}
+        #${ROOT} .oda-review-note{font-size:10px!important;color:#9fb0c4!important;margin:7px 0 0!important}
         @media(max-width:680px){#${ROOT}{padding:13px}#${ROOT} .oda-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#${ROOT} .oda-columns,#${ROOT} .oda-form{grid-template-columns:1fr}#${ROOT} .oda-wide{grid-column:auto}}
       </style>
       <div class="oda-head">
@@ -91,7 +98,24 @@
           <h4>2 · Independent approval queue</h4>
           <p>Only a different, currently authorised OGH owner or scoped HR approver may decide a submitted assignment. The creator and employee are excluded.</p>
           <div class="oda-list" id="odaApprovalList"><div class="oda-empty">Loading submitted assignments…</div></div>
-          <p><button class="oda-locked-button" type="button" disabled>Approve / return / reject — locked</button></p>
+          <div class="oda-review-box" aria-label="Controlled review decision preview">
+            <h5>Decision workspace · controlled preview</h5>
+            <form id="odaDecisionForm" class="oda-form">
+              <label class="oda-wide">Selected pending assignment
+                <select id="odaDecisionDuty" disabled><option>No pending assignment selected</option></select>
+              </label>
+              <label class="oda-wide">Decision rationale (mandatory)
+                <textarea id="odaDecisionReason" minlength="10" maxlength="2000" required disabled placeholder="Explain the evidence, policy basis, required changes or reason for rejection. Minimum 10 characters."></textarea>
+              </label>
+              <label class="oda-wide oda-confirm"><input id="odaDecisionConfirm" type="checkbox" disabled><span>I have independently reviewed the assignment, confirmed that I am not its creator or the employee, and verified my approval authority and scope.</span></label>
+              <div class="oda-wide oda-review-actions">
+                <button type="button" disabled>Approve assignment — locked</button>
+                <button type="button" disabled>Return for revision — locked</button>
+                <button type="button" disabled>Reject assignment — locked</button>
+              </div>
+            </form>
+            <p class="oda-review-note">A formal decision will require a pending assignment, an authorised independent reviewer, a reason of at least 10 characters and explicit confirmation. The database remains the final authority. All controls are disabled in this release.</p>
+          </div>
         </section>
         <section class="oda-panel">
           <h4>3 · Drafts &amp; returned assignments</h4>
