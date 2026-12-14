@@ -2466,6 +2466,13 @@ button { font-size:12px; }
       <p id="welcomeUser"></p>
     </section>
 
+    <section id="employeeCorrectiveActions" class="content-panel" data-required-role="employee" hidden>
+      <div class="section-heading"><h2>My assigned actions</h2><span>Private employee workspace</span></div>
+      <p class="finance-hint">Only corrective actions assigned to your active OGH membership appear here. Start work and submit completion evidence for independent management verification.</p>
+      <div id="employeeCorrectiveActionList" class="policy-list"><div class="policy-empty">Loading your assigned actions…</div></div>
+      <p class="policy-message" id="employeeCorrectiveActionMessage" aria-live="polite"></p>
+    </section>
+
     <section id="executiveHero" class="executive-hero" aria-label="Ochii Global Holdings executive command centre">
       <div class="hero-photo-actions">
         <button id="heroPhotoChoose" class="hero-photo-button" type="button" aria-label="Choose or change Executive dashboard background"><span class="plus" aria-hidden="true">＋</span> Change photo</button>
@@ -4306,6 +4313,7 @@ function showDashboard(user, profile) {
   const topSubtitle=document.querySelector(".top-brand small");
   if(topSubtitle)topSubtitle.textContent=activePortalRole==="public"?"Public Information Centre":activePortalRole==="stakeholder"?"Stakeholder Portal":activePortalRole==="employee"&&activePortalMembership?.role==="group_admin"?"Group Administration Portal":"Executive Command Centre";
   applyPortalNavigation(activePortalRole);
+  if(activePortalRole==="employee")loadEmployeeCorrectiveActions();
   openDashboardView(activePortalRole==="public"?"publicView":activePortalRole==="stakeholder"?"stakeholderView":"homeView");
 }
 
@@ -6519,6 +6527,34 @@ document.getElementById("polAssessmentForm")?.addEventListener("submit",async e=
  try{const r=await client.from("ogh_control_assessments").insert(p);if(r.error)throw r.error;e.currentTarget.reset();policyMsg("polAssessmentMsg","Assessment appended to the control history.");await loadPolicyWorkspace();}catch(x){policyMsg("polAssessmentMsg",x.message||"Save failed.",true);}
 });
 
+
+/* OGH EMPLOYEE ASSIGNED CORRECTIVE ACTIONS */
+function employeeActionMessage(message,error=false){const el=document.getElementById("employeeCorrectiveActionMessage");if(el){el.textContent=message;el.style.color=error?"#ffaaaa":"var(--gold)";}}
+async function loadEmployeeCorrectiveActions(){
+ const host=document.getElementById("employeeCorrectiveActionList");
+ if(!host||activePortalRole!=="employee"||!client||!activeSessionUserId)return;
+ host.innerHTML='<div class="policy-empty">Loading assigned actions…</div>';
+ try{
+  const r=await client.from("ogh_corrective_actions").select("id,action_code,title,finding,required_action,expected_outcome,priority,status,target_date,completion_summary,completion_evidence_reference").eq("company_id",FIN_COMPANY).eq("assigned_to_user_id",activeSessionUserId).order("target_date",{ascending:true}).limit(100);
+  if(r.error)throw r.error;
+  const rows=r.data||[];
+  host.innerHTML=rows.length?rows.map(a=>'<article class="policy-record"><div class="policy-record-head"><div><h4>'+finSafe(a.action_code+" · "+a.title)+'</h4><p>'+finSafe(a.priority)+' priority · Target '+finSafe(finDate(a.target_date))+'</p></div><span class="policy-pill">'+finSafe(a.status.replace(/_/g," "))+'</span></div><p>'+finSafe(a.required_action)+'</p><p>Finding: '+finSafe(a.finding||"Not recorded")+'</p>'+(a.status==="open"?'<button type="button" data-ogh-start-action="'+finSafe(a.id)+'">Start work</button>':"")+(a.status==="in_progress"?'<form class="policy-form" data-ogh-complete-action="'+finSafe(a.id)+'"><label>Completion summary<textarea name="summary" rows="2" required></textarea></label><label>Evidence reference<input name="evidence" maxlength="240" required placeholder="Reference to supporting evidence"></label><button class="primary-btn" type="submit">Submit for independent verification</button></form>':"")+(a.status==="pending_verification"?'<p>Completion submitted. Awaiting independent verification.</p>':"")+(a.status==="closed"?'<p>Verified and closed.</p>':"")+'</article>').join(""):'<div class="policy-empty">No corrective actions are currently assigned to your account.</div>';
+ }catch(err){host.innerHTML='<div class="policy-empty">Your assigned actions could not be loaded.</div>';employeeActionMessage(err.message||"Unable to load assigned actions.",true);}
+}
+document.addEventListener("click",async e=>{
+ const btn=e.target.closest("[data-ogh-start-action]");if(!btn)return;
+ if(activePortalRole!=="employee"||!client)return;
+ btn.disabled=true;
+ try{const r=await client.rpc("ogh_start_corrective_action",{p_action_id:btn.dataset.oghStartAction});if(r.error)throw r.error;employeeActionMessage("Work started. Submit completion evidence when ready.");await loadEmployeeCorrectiveActions();}
+ catch(err){employeeActionMessage(err.message||"Could not start this action.",true);btn.disabled=false;}
+});
+document.addEventListener("submit",async e=>{
+ const form=e.target.closest("form[data-ogh-complete-action]");if(!form)return;
+ e.preventDefault();if(activePortalRole!=="employee"||!client)return;
+ const v=Object.fromEntries(new FormData(form).entries()),btn=form.querySelector("button[type=submit]");if(btn)btn.disabled=true;
+ try{const r=await client.rpc("ogh_submit_corrective_action_completion",{p_action_id:form.dataset.oghCompleteAction,p_completion_summary:v.summary.trim(),p_evidence_reference:v.evidence.trim()});if(r.error)throw r.error;employeeActionMessage("Completion submitted for independent verification.");await loadEmployeeCorrectiveActions();}
+ catch(err){employeeActionMessage(err.message||"Could not submit completion.",true);if(btn)btn.disabled=false;}
+});
 
 /* OGH CEO SUBSIDIARY & DEPARTMENT STRUCTURE */
 let structureData={subsidiaries:[],profiles:[],departments:[]};
