@@ -35,7 +35,7 @@
       if(auth.error||!user)throw new Error("Sign-in required.");
       if(!force&&loadedFor===user.id)return;
       const result=await client.from("hr_employee_duty_reviews")
-        .select("id,duty_id,employee_id,decision,decision_reason,reviewer_id,decided_at")
+        .select("id,duty_id,employee_id,previous_status,resulting_status,decision,decision_reason,reviewer_id,decided_at")
         .order("decided_at",{ascending:false}).limit(300);
       if(result.error)throw result.error;
       const rows=result.data||[];
