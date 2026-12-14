@@ -65,7 +65,9 @@ For subsidiary-level appointments:
 - Appointment evidence must be in the `accepted` review state before a board member or committee is activated or a seat is filled.
 - Board and committee seat records are not deleted through the authenticated application role; positions can be marked abolished or retired so the governance history is preserved.
 
-The evidence table stores a secure storage path or an external evidence reference. This baseline does not create a Storage bucket or expose evidence documents publicly.
+The evidence table stores a secure storage path or an external evidence reference. The current management form records an external document reference; it does not upload files, create a Storage bucket or expose evidence documents publicly.
+
+Evidence is first recorded as pending. Acceptance requires a different authorised reviewer from the person who recorded it. Reviewed evidence is immutable; corrections require a new evidence record. This separation prevents a single user from submitting and accepting their own appointment evidence.
 
 ## Access controls
 
@@ -101,17 +103,23 @@ The following migrations were applied to the OGH Supabase project:
 - `governance_register_foreign_key_indexes`
 - `preserve_governance_position_history`
 - `require_approved_committees_and_active_board_members`
+- `tighten_governance_evidence_types`
+- `controlled_governance_appointment_workflows`
 
 ## Outstanding implementation and verification
 
-This baseline establishes the data model, access boundary and management summary. The next internal workflow increment should add controlled management forms for:
+The internal management forms now support:
 
-- recording appointment evidence;
-- reviewing and accepting/rejecting evidence;
-- registering proposed board members;
-- filling approved board positions;
-- activating approved committees; and
-- assigning board members to committee seats.
+- recording appointment evidence as pending;
+- reviewing and accepting/rejecting evidence through a controlled review action;
+- registering proposed board members without treating them as appointed;
+- filling board positions through an atomic database workflow;
+- activating committees only with accepted board/shareholder resolution evidence; and
+- assigning active board members to committee seats only after committee activation and accepted appointment evidence.
+
+The database RPC functions are `SECURITY INVOKER`, use `search_path=pg_catalog`, and are executable by authenticated users only. Row-level security remains the effective authorization boundary. Database triggers independently enforce accepted evidence and the required active-member/active-committee relationships.
+
+No person has been entered as a director or committee member. No evidence record has been created. The current OGH account has one active parent-level owner membership; because the recorder cannot accept their own evidence, a second authorised group administrator or subsidiary administrator must be established before evidence recorded by the owner can be accepted.
 
 No person should be entered as a director or committee member until their identity, authority and appointment evidence are supplied and verified. Public and stakeholder publication should use a separate approved-information layer, not direct access to these internal registers.
 
