@@ -96,8 +96,7 @@
   finally{b.disabled=false;}
  }
  function activate(){if(typeof activePortalRole!=="undefined"&&activePortalRole==="ceo"&&client&&$("ceoOfficeView")?.classList.contains("active")){mount();if(!loaded)load();}}
- const original=window.openDashboardView;
- if(typeof original==="function")window.openDashboardView=function(){const r=original.apply(this,arguments);if(arguments[0]==="ceoOfficeView")setTimeout(activate,100);return r;};
+ document.addEventListener("ogh:viewchange",e=>{if(e.detail?.viewId==="ceoOfficeView")setTimeout(activate,0);});
  document.addEventListener("click",e=>{if(e.target.closest('[data-view="ceoOfficeView"]'))setTimeout(activate,150);});
  const view=$("ceoOfficeView");if(view)new MutationObserver(activate).observe(view,{attributes:true,attributeFilter:["class","hidden","style"]});
  document.addEventListener("DOMContentLoaded",activate);setTimeout(activate,500);
