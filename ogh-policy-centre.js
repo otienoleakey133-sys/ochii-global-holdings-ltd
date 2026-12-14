@@ -83,7 +83,7 @@
   if(busy)return;
   if(typeof activePortalRole==="undefined"||activePortalRole!=="ceo"||!client||!FIN_COMPANY){$("ophStatus").textContent="A verified CEO session is required.";return;}
   busy=true;$("ophRefresh").disabled=true;$("ophStatus").textContent="Reading policy and evidence registers under Supabase RLS…";
-  const results=await Promise.all(TABLES.map(async t=>{const r=await client.from(t).select("*").eq("company_id",FIN_COMPANY).order("created_at",{ascending:false}).limit(500);return {table:t,data:r.data||[],error:r.error};}));
+  const results=await Promise.all(TABLES.map(async t=>{const r=await client.from(t).select("*").eq("company_id",FIN_COMPANY).order(t==="ogh_policy_documents"?"uploaded_at":"created_at",{ascending:false}).limit(500);return {table:t,data:r.data||[],error:r.error};}));
   results.forEach(x=>data[x.table]=x.data);render();
   const failed=results.filter(x=>x.error);
   $("ophStatus").textContent=failed.length?"Partial load: "+failed.map(x=>x.table+" — "+x.error.message).join(" · "):"All policy and evidence registers loaded. "+results.reduce((n,x)=>n+x.data.length,0)+" records returned.";
