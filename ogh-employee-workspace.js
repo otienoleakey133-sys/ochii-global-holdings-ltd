@@ -76,7 +76,7 @@
   }
 
   async function load(force) {
-    if (loading || !window.client) return;
+    if (loading || typeof client === "undefined" || !client) return;
     if (!force && loadedUserId && $("oghMyWorkStatus")?.dataset.loadedUser === loadedUserId) return;
     loading = true;
     const status = $("oghMyWorkStatus");
