@@ -6845,13 +6845,14 @@ document.getElementById("f2OfferingList")?.addEventListener("click",e=>{const ed
   status.textContent="Verifying subsidiary board and committee registers…";
   ["oghSubGovBoardPositions","oghSubGovCommittees","oghSubGovCommitteePositions"].forEach(k=>{const e=document.getElementById(k);if(e)e.innerHTML="";});
   try{
-   const [bp,cs,cp,bm]=await Promise.all([
+   const [bp,cs,cp,bm,ev]=await Promise.all([
     client.from("ogh_board_positions").select("id,position_code,position_title,position_status,approval_status,board_member_id").eq("company_id",companyId).eq("subsidiary_id",id).order("position_code"),
     client.from("ogh_board_committees").select("id,committee_code,committee_name,mandate,status").eq("company_id",companyId).eq("subsidiary_id",id).order("committee_name"),
     client.from("ogh_board_committee_positions").select("id,committee_id,position_code,position_title,position_status,approval_status,board_member_id").eq("company_id",companyId).eq("subsidiary_id",id).order("position_code"),
-    client.from("ogh_board_members").select("id,full_name,role_title,status").eq("company_id",companyId).eq("subsidiary_id",id)
+    client.from("ogh_board_members").select("id,full_name,role_title,status").eq("company_id",companyId).eq("subsidiary_id",id),
+    client.from("ogh_governance_appointment_evidence").select("id,title,evidence_type,external_reference,review_status,recorded_by").eq("company_id",companyId).eq("subsidiary_id",id).order("created_at",{ascending:false})
    ]);
-   for(const r of [bp,cs,cp,bm])if(r.error)throw r.error;
+   for(const r of [bp,cs,cp,bm,ev])if(r.error)throw r.error;
    if(activeSubsidiaryDashboardId!==id)return;
    const people=new Map((bm.data||[]).map(x=>[x.id,x]));
    const committees=new Map((cs.data||[]).map(x=>[x.id,x]));
@@ -6863,12 +6864,100 @@ document.getElementById("f2OfferingList")?.addEventListener("click",e=>{const ed
    document.getElementById("oghSubGovBoardPositions").innerHTML=board.map(x=>'<li><span><strong>'+safe(x.position_title)+'</strong><small class="ogh-governance-meta">'+safe(String(x.approval_status||"").replace(/_/g," "))+'</small></span><span class="ogh-governance-state">'+(x.position_status==="filled"?safe(people.get(x.board_member_id)?.full_name||"Appointment recorded"):"Vacant")+'</span></li>').join("")||"<li>No board positions registered.</li>";
    document.getElementById("oghSubGovCommittees").innerHTML=(cs.data||[]).map(x=>'<li><span><strong>'+safe(x.committee_name)+'</strong><small class="ogh-governance-meta">'+safe(x.mandate)+'</small></span><span class="ogh-governance-state">'+safe(x.status)+'</span></li>').join("")||"<li>No committees registered.</li>";
    document.getElementById("oghSubGovCommitteePositions").innerHTML=committeeSeats.map(x=>'<li><span><strong>'+safe(committees.get(x.committee_id)?.committee_name||"Committee")+' · '+safe(x.position_title)+'</strong><small class="ogh-governance-meta">'+safe(String(x.approval_status||"").replace(/_/g," "))+'</small></span><span class="ogh-governance-state">'+(x.position_status==="filled"?safe(people.get(x.board_member_id)?.full_name||"Appointment recorded"):"Vacant")+'</span></li>').join("")||"<li>No committee positions registered.</li>";
+   const evidence=ev.data||[];
+   const acceptedEvidence=evidence.filter(x=>x.review_status==="accepted");
+   const appointmentEvidence=acceptedEvidence.filter(x=>["appointment_letter","board_resolution","shareholder_resolution","regulatory_consent"].includes(x.evidence_type));
+   const committeeEvidence=acceptedEvidence.filter(x=>["board_resolution","shareholder_resolution"].includes(x.evidence_type));
+   const activeCommitteeIds=new Set((cs.data||[]).filter(x=>x.status==="active").map(x=>x.id));
+   const fillSelect=(selectId,rows,placeholder,labelFn)=>{
+    const select=document.getElementById(selectId);if(!select)return;
+    select.innerHTML='<option value="">'+safe(placeholder)+'</option>'+rows.map(x=>'<option value="'+safe(x.id)+'">'+safe(labelFn(x))+'</option>').join("");
+   };
+   fillSelect("oghSubGovBoardPositionSelect",board.filter(x=>x.position_status==="vacant"),"Choose a vacant board position",x=>x.position_title);
+   fillSelect("oghSubGovBoardMemberSelect",(bm.data||[]).filter(x=>x.status==="proposed"),"Choose a proposed board member",x=>x.full_name+" · "+x.role_title);
+   fillSelect("oghSubGovBoardEvidenceSelect",appointmentEvidence,"Choose accepted appointment evidence",x=>x.title+" · "+x.evidence_type+" · "+x.external_reference);
+   fillSelect("oghSubGovCommitteeSelect",(cs.data||[]).filter(x=>x.status==="proposed"),"Choose a proposed committee",x=>x.committee_name);
+   fillSelect("oghSubGovCommitteeEvidenceSelect",committeeEvidence,"Choose accepted approval resolution",x=>x.title+" · "+x.external_reference);
+   fillSelect("oghSubGovCommitteePositionSelect",committeeSeats.filter(x=>x.position_status==="vacant"&&activeCommitteeIds.has(x.committee_id)),"Choose a vacant position in an active committee",x=>(committees.get(x.committee_id)?.committee_name||"Committee")+" · "+x.position_title);
+   fillSelect("oghSubGovActiveBoardMemberSelect",(bm.data||[]).filter(x=>x.status==="active"),"Choose an active board member",x=>x.full_name+" · "+x.role_title);
+   fillSelect("oghSubGovCommitteeSeatEvidenceSelect",appointmentEvidence,"Choose accepted appointment evidence",x=>x.title+" · "+x.evidence_type+" · "+x.external_reference);
+   const pending=evidence.filter(x=>x.review_status==="pending");
+   const pendingList=document.getElementById("oghSubGovPendingEvidence");
+   if(pendingList)pendingList.innerHTML=pending.map(x=>{
+    const selfRecorded=x.recorded_by===activeSessionUserId;
+    return '<li><span><strong>'+safe(x.title)+'</strong><small class="ogh-governance-meta">'+safe(x.evidence_type)+' · '+safe(x.external_reference||"No reference")+(selfRecorded?' · Independent reviewer required':'')+'</small></span><span><button type="button" class="ogh-review-action" data-review-evidence="'+safe(x.id)+'" data-review-decision="accepted" '+(selfRecorded?'disabled':'')+'>Accept</button> <button type="button" class="ogh-review-action" data-review-evidence="'+safe(x.id)+'" data-review-decision="rejected">Reject</button></span></li>';
+   }).join("")||"<li>No pending evidence to review.</li>";
+   status.textContent="Register verified. Proposed structures remain subject to formal approval and supporting legal records."+(pending.length?" Pending evidence must be reviewed by a different authorised person.":"");
    status.textContent="Register verified. Proposed structures remain subject to formal approval and supporting legal records.";
   }catch(error){
    status.textContent="Governance registers could not be verified for this account. "+String(error?.message||"");
    console.error("OGH subsidiary governance register:",error);
   }
  }
+ document.addEventListener("submit",async event=>{
+  const form=event.target.closest("form[data-ogh-governance-form]");
+  if(!form)return;
+  event.preventDefault();
+  if(!canManage())return;
+  const id=activeSubsidiaryDashboardId;
+  if(!id)return;
+  const values=Object.fromEntries(new FormData(form).entries());
+  const status=document.getElementById("oghSubGovStatus");
+  const fail=error=>{if(status)status.textContent="The governance action could not be completed. "+String(error?.message||"Check the details and try again.");};
+  try{
+   let result;
+   if(form.dataset.oghGovernanceForm==="evidence"){
+    result=await client.from("ogh_governance_appointment_evidence").insert({
+     company_id:companyId,subsidiary_id:id,title:values.title.trim(),evidence_type:values.evidence_type,
+     external_reference:values.external_reference.trim(),description:(values.description||"").trim(),review_status:"pending"
+    });
+   }else if(form.dataset.oghGovernanceForm==="board-member"){
+    result=await client.from("ogh_board_members").insert({
+     company_id:companyId,subsidiary_id:id,full_name:values.full_name.trim(),role_title:values.role_title.trim(),
+     director_category:values.director_category,status:"proposed"
+    });
+   }else if(form.dataset.oghGovernanceForm==="board-seat"){
+    result=await client.rpc("ogh_assign_subsidiary_board_position",{
+     p_subsidiary_id:id,p_position_id:values.position_id,p_board_member_id:values.board_member_id,
+     p_appointment_evidence_id:values.evidence_id,p_appointment_date:values.appointment_date
+    });
+   }else if(form.dataset.oghGovernanceForm==="committee-activate"){
+    result=await client.rpc("ogh_activate_subsidiary_committee",{
+     p_subsidiary_id:id,p_committee_id:values.committee_id,p_approval_evidence_id:values.evidence_id
+    });
+   }else if(form.dataset.oghGovernanceForm==="committee-seat"){
+    result=await client.rpc("ogh_assign_subsidiary_committee_position",{
+     p_subsidiary_id:id,p_position_id:values.position_id,p_board_member_id:values.board_member_id,
+     p_appointment_evidence_id:values.evidence_id,p_committee_role:values.committee_role,p_start_date:values.start_date
+    });
+   }else{return;}
+   if(result?.error)throw result.error;
+   form.reset();
+   await loadGovernance(id);
+   if(status)status.textContent="Saved. The subsidiary governance register has been refreshed.";
+  }catch(error){fail(error);}
+ });
+ document.addEventListener("click",async event=>{
+  const review=event.target.closest("[data-review-evidence]");
+  if(!review)return;
+  if(!canManage())return;
+  const id=activeSubsidiaryDashboardId;
+  if(!id)return;
+  review.disabled=true;
+  try{
+   const result=await client.rpc("ogh_review_governance_appointment_evidence",{
+    p_evidence_id:review.dataset.reviewEvidence,p_decision:review.dataset.reviewDecision
+   });
+   if(result?.error)throw result.error;
+   await loadGovernance(id);
+   const status=document.getElementById("oghSubGovStatus");
+   if(status)status.textContent="Evidence review recorded. Accepted evidence is now available to the appointment workflow.";
+  }catch(error){
+   review.disabled=false;
+   const status=document.getElementById("oghSubGovStatus");
+   if(status)status.textContent="Evidence review failed. "+String(error?.message||"");
+  }
+ });
  document.addEventListener("click",event=>{
   if(event.target.closest("[data-enter-subsidiary]")){
    const card=event.target.closest(".sub-card");
