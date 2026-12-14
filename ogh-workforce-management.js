@@ -141,14 +141,9 @@
     mount();
     load(false);
   }
-  const original=window.openDashboardView;
-  if(typeof original==="function"){
-    window.openDashboardView=function(){
-      const result=original.apply(this,arguments);
-      if(arguments[0]==="hrView")window.setTimeout(activate,180);
-      return result;
-    };
-  }
+  document.addEventListener("ogh:viewchange",event=>{
+    if(event.detail?.viewId==="hrView")window.setTimeout(activate,0);
+  });
   document.addEventListener("click",e=>{if(e.target.closest('[data-open-view="hrView"]'))window.setTimeout(activate,220);});
   const hr=$("hrView");
   if(hr && typeof MutationObserver!=="undefined")new MutationObserver(activate).observe(hr,{attributes:true,attributeFilter:["class","hidden","style"]});
