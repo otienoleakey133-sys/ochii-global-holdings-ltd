@@ -3298,7 +3298,7 @@ button { font-size:12px; }
     <section class="content-panel" id="oghBoardGovernanceBlueprint">
       <div class="eyebrow">F1_BOARD · CORPORATE FOUNDATION</div>
       <h3>OGH Board &amp; Committee Governance Blueprint</h3>
-      <p><strong>WORKING DESIGN · NOT ADOPTED · NO APPOINTMENTS RECORDED.</strong> This framework defines the governance system to be considered for the parent company. It does not establish a board, appoint directors, create committees or assert that any meeting or resolution has occurred.</p>
+      <p><strong>HISTORICAL DESIGN REFERENCE · NOT ADOPTED · NO APPOINTMENTS RECORDED.</strong> This blueprint remains a reference for parent-company governance only. The subsidiary-specific proposed board and committee registers are now implemented separately. Those proposed records do not establish a legally constituted board, adopt a committee charter, appoint directors or assert that any meeting or resolution has occurred.</p>
       <div class="policy-lock"><strong>Governance status: structure proposed; legal and constitutional validation outstanding.</strong><span>Board composition, director eligibility, duties, committee powers and statutory obligations must be checked against OGH's actual incorporation documents, applicable Kenyan company law and any future regulated-sector or listing requirements.</span></div>
       <h4>1. Board mandate and accountability</h4>
       <ul>
@@ -3510,9 +3510,9 @@ button { font-size:12px; }
     <li>Use short-lived signed download links, validate file type and size, and store generated object keys rather than trusting user-supplied paths.</li>
     <li>Maintain an append-only audit trail for document upload, metadata changes, review decisions, replacement and access-sensitive actions.</li>
     <li>Use distinct states: Not provided, Uploaded / unreviewed, Under review, Verified against an identified official source, Rejected, Superseded and Expired. Do not treat an uploaded document as verified.</li>
-    <li>Do not add a second-person approval requirement; retain the single-operator workflow while recording the source and basis for any verification.</li>
+    <li>Require independent second-person review before accepting appointment evidence. The person who records evidence cannot accept their own submission; if no independent reviewer is appointed, the evidence remains pending.</li>
    </ul>
-   <div class="ogh-ownership-warning"><strong>Implementation gate:</strong> Existing evidence, share-capital and shareholder tables are parent-company scoped. Before enabling entity-level records or uploads, the database relationships, RLS policies, storage policies, audit behaviour and existing foreign keys must be designed and reviewed together. No schema, policy, grant, storage bucket or record has been changed by this blueprint.</div>
+   <div class="ogh-ownership-warning"><strong>Implementation gate:</strong> This historical blueprint did not itself apply schema or data changes. The current subsidiary-scoped governance registers and appointment-evidence controls are implemented separately and documented in the OGH Subsidiary Governance Register Baseline. Evidence-file upload remains disabled until a private storage bucket and its policies are separately reviewed.</div>
    <h4>Accounting decision rules</h4>
    <ul>
     <li>Do not infer 100% ownership or a parent-subsidiary relationship from the company or subsidiary directory.</li>
