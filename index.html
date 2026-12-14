@@ -3136,6 +3136,7 @@ button { font-size:12px; }
           <label>Legal full name<input name="legal_full_name" type="text" maxlength="200" autocomplete="name" required></label>
           <label>Preferred name <span class="hr-optional">(optional)</span><input name="preferred_name" type="text" maxlength="120"></label>
           <label>Job title<input name="job_title" type="text" maxlength="160" required></label>
+          <label>Official work email <span class="hr-optional">(optional now; required before invitation)</span><input name="official_work_email" type="email" maxlength="254" autocomplete="off" placeholder="name@ogh.co.ke"></label>
           <label>Business unit<select name="subsidiary_id" id="hrSubsidiarySelect"><option value="">Group-level / not assigned</option></select></label>
           <label>Department<select name="department_id" id="hrDepartmentSelect"><option value="">No department assigned</option></select></label>
           <label>Employment type<select name="employment_type" required><option value="">Select employment type</option><option value="permanent">Permanent</option><option value="fixed_term">Fixed term</option><option value="temporary">Temporary</option><option value="intern">Internship</option><option value="consultant">Consultant</option><option value="casual">Casual</option></select></label>
@@ -3160,6 +3161,15 @@ button { font-size:12px; }
         </div>
         <div class="hr-panel-heading"><div><p>Search by employee number, name, position or organisational unit.</p></div><input id="hrEmployeeSearch" class="hr-search" type="search" placeholder="Search employees" aria-label="Search employees"></div>
         <div id="hrDirectory" class="hr-directory" aria-live="polite"><article class="hr-person"><p>Waiting for verified employee records.</p></article></div>
+      </div>
+      <div class="content-panel">
+        <div class="hr-panel-heading"><div><h3>Employee account invitation</h3><p>After an active employee record has an official work email, an authorised owner or scoped HR officer can issue a secure invitation. The server verifies the employee number, employment status, email and HR authority.</p></div></div>
+        <form id="hrEmployeeInviteForm" class="hr-form">
+          <label>Employee number<input name="employee_number" type="text" maxlength="40" autocomplete="off" placeholder="Enter the database-generated employee number" required></label>
+          <p class="hr-form-note">Invitation delivery is connected to the secure Supabase Edge Function, but remains locked by the OGH production workflow control. No email invitation can be sent from this preview.</p>
+          <button class="primary-btn hr-submit" type="submit" id="hrEmployeeInviteSubmit" disabled aria-disabled="true">Send employee invitation — locked</button>
+          <p class="hr-form-message" id="hrEmployeeInviteMessage" aria-live="polite">Awaiting formal activation of the employee invitation workflow.</p>
+        </form>
       </div>
     </section>
     <dialog id="hrEmployeeProfileDialog" aria-labelledby="hrProfileName"><div id="hrEmployeeProfileContent"></div></dialog>
@@ -5779,7 +5789,9 @@ document.getElementById("hrEmployeeForm")?.addEventListener("submit",async event
     const selected=oghHRDepartments.find(d=>d.id===departmentId);
     if(!selected || (selected.subsidiary_id && selected.subsidiary_id!==subsidiaryId)){message.textContent="The selected department does not belong to the selected business unit.";return;}
   }
-  const payload={company_id:"6b643edf-ec87-49ef-aa30-07b698df8b95",subsidiary_id:subsidiaryId,department_id:departmentId,legal_full_name:fullName,preferred_name:String(values.preferred_name||"").trim()||null,job_title:jobTitle,employment_type:values.employment_type,employment_status:values.employment_status,start_date:values.start_date,end_date:values.end_date||null};
+  const workEmail=String(values.official_work_email||"").trim().toLowerCase();
+  if(workEmail && !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(workEmail)){message.textContent="Enter a valid official work email, or leave the field blank until it is confirmed.";return;}
+  const payload={company_id:"6b643edf-ec87-49ef-aa30-07b698df8b95",subsidiary_id:subsidiaryId,department_id:departmentId,legal_full_name:fullName,preferred_name:String(values.preferred_name||"").trim()||null,job_title:jobTitle,official_work_email:workEmail||null,employment_type:values.employment_type,employment_status:values.employment_status,start_date:values.start_date,end_date:values.end_date||null};
   button.disabled=true;message.textContent="Submitting employee record to Supabase…";
   try{
     const result=await client.from("hr_employees").insert(payload);
@@ -5793,6 +5805,42 @@ document.getElementById("hrEmployeeForm")?.addEventListener("submit",async event
     message.textContent=raw.toLowerCase().includes("row-level security")||raw.toLowerCase().includes("permission denied")||raw.includes("42501")?"Registration was blocked by the HR database permissions for this account. No employee record was created.":raw;
     console.error("OGH employee registration:",error);
   }finally{button.disabled=false;}
+});
+
+document.getElementById("hrEmployeeInviteForm")?.addEventListener("submit",async event=>{
+  event.preventDefault();
+  const form=event.currentTarget;
+  const message=document.getElementById("hrEmployeeInviteMessage");
+  const button=document.getElementById("hrEmployeeInviteSubmit");
+  if(!OGH_PRODUCTION_WORKFLOWS_ENABLED){
+    if(message)message.textContent="OGH Main safety control: employee invitations are not enabled yet. No invitation was sent.";
+    return;
+  }
+  if(!client || form.dataset.ready==="false"){
+    if(message)message.textContent="The HR workspace is not ready. Verify your authorised account and refresh before trying again.";
+    return;
+  }
+  const employeeNumber=String(new FormData(form).get("employee_number")||"").trim();
+  if(!employeeNumber){if(message)message.textContent="Enter the employee number.";return;}
+  const auth=await client.auth.getUser();
+  if(auth.error || !auth.data?.user){if(message)message.textContent="Your authenticated session could not be verified. Sign in again.";return;}
+  const {data:{session},error:sessionError}=await client.auth.getSession();
+  if(sessionError || !session?.access_token){if(message)message.textContent="Your secure session token is unavailable. Sign in again.";return;}
+  if(button)button.disabled=true;
+  if(message)message.textContent="Submitting the invitation request to the secure OGH server…";
+  try{
+    const response=await fetch(SUPABASE_URL+"/functions/v1/ogh-invite-employee",{
+      method:"POST",
+      headers:{"Content-Type":"application/json","Authorization":"Bearer "+session.access_token,"apikey":SUPABASE_PUBLISHABLE_KEY},
+      body:JSON.stringify({employee_number:employeeNumber})
+    });
+    const result=await response.json();
+    if(!response.ok || !result.success)throw new Error(result.error||"The invitation request was not accepted.");
+    if(message)message.textContent=result.message||"Invitation sent to the employee's official work email.";
+    form.reset();
+  }catch(error){
+    if(message)message.textContent="Invitation not sent: "+(error.message||"The secure invitation service returned an error.");
+  }finally{if(button)button.disabled=true;}
 });
 
 /* AUDIT TRAIL — READ ONLY */
