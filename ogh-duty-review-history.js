@@ -60,7 +60,7 @@
           const e=em.get(r.employee_id),d=dm.get(r.duty_id);
           const person=e?(e.preferred_name||e.legal_full_name||"Employee"):"Employee record not visible";
           const outcome=r.decision==="approved"?"Approved":r.decision==="rejected"?"Rejected":"Returned for revision";
-          return '<article class="oda-row"><strong>'+esc(d?.duty_title||"Duty assignment")+'</strong><span>Employee: '+esc(person)+'</span><div class="oda-pills"><span class="oda-pill">'+esc(outcome)+'</span><span class="oda-pill">Reviewer identity recorded</span></div><p><strong>Decision rationale:</strong> '+esc(r.decision_reason)+'</p><p>Decision recorded: '+esc(fmt(r.decided_at))+'</p></article>';
+          return '<article class="oda-row"><strong>'+esc(d?.duty_title||"Duty assignment")+'</strong><span>Employee: '+esc(person)+'</span><div class="oda-pills"><span class="oda-pill">'+esc(outcome)+'</span><span class="oda-pill">'+esc(label(r.previous_status))+' → '+esc(label(r.resulting_status))+'</span><span class="oda-pill">Reviewer identity recorded</span></div><p><strong>Decision rationale:</strong> '+esc(r.decision_reason)+'</p><p>Decision recorded: '+esc(fmt(r.decided_at))+'</p></article>';
         }).join("");
       }
       const status=$("odaDecisionStatus");
