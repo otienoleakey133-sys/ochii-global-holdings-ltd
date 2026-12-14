@@ -27,7 +27,7 @@
  }
  function search(q){
   const query=norm(q);if(!query){close();return;}
-  if(blocked.test(q)){show([],"");return;}
+  if(blocked.test(q)){panel.innerHTML='<div class="ogh-search-empty">This search is limited to approved public information. Private and internal records are not searchable here.</div>';panel.hidden=false;input.setAttribute("aria-expanded","true");return;}
   const terms=query.split(" ").filter(x=>x.length>1);
   const ranked=catalogue.map(item=>{
    const hay=norm(item.title+" "+item.type+" "+item.text+" "+item.terms);
