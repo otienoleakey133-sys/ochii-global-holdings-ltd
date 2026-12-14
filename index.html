@@ -4446,7 +4446,7 @@ document.addEventListener("click",async event=>{
  try{
   const sub=await client.from("subsidiaries").select("id").eq("company_id",companyId).eq("code","INSURANCE").single();
   if(sub.error)throw sub.error;
-  const id=sub.data.id;activeSubsidiaryDashboardId=id;await loadSubsidiaryFramework(id,"INSURANCE");
+  const id=sub.data.id;activeSubsidiaryDashboardId=id;await loadSubsidiaryFramework(id,"INSURANCE");await window.oghLoadSubsidiaryGovernance?.(id);
   const [d,p,m,b,a]=await Promise.all([
    client.from("departments").select("id,name,description,status").eq("company_id",companyId).eq("subsidiary_id",id).order("name"),
    client.from("projects").select("id,project_name,description,status,start_date,target_date").eq("company_id",companyId).eq("subsidiary_id",id).order("created_at",{ascending:false}),
@@ -4483,7 +4483,7 @@ document.addEventListener("click",async event=>{
  const id=card.dataset.subsidiaryId,code=card.dataset.subsidiaryCode;
  const name=card.querySelector("h3")?.textContent||"OGH Subsidiary";
  const description=card.querySelector(".sub-card-content > p")?.textContent||"Dedicated subsidiary workspace.";
- if(!id)return;activeSubsidiaryDashboardId=id;document.getElementById("oghInsuranceCommandWorkspace").hidden=true;document.getElementById("subsidiaryStandardWorkspace").hidden=false;await loadSubsidiaryFramework(id,code);
+ if(!id)return;activeSubsidiaryDashboardId=id;document.getElementById("oghInsuranceCommandWorkspace").hidden=true;document.getElementById("subsidiaryStandardWorkspace").hidden=false;if(activePortalRole==="ceo")await loadSubsidiaryFramework(id,code);await window.oghLoadSubsidiaryGovernance?.(id);
  document.getElementById("subsidiaryDashboardName").textContent=name;
  document.getElementById("subsidiaryDashboardDescription").textContent=description;
  document.getElementById("subsidiaryDashboardCode").textContent="Registry code: "+code;
@@ -4630,7 +4630,7 @@ async function loadCorporateRegistry(user, portal = "ceo", membership = null) {
     countStatus.textContent = portal === "ceo" ? active + " active subsidiary register entries · 0 planned entries" : active + " active subsidiary register entry";
     const safe = value => String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
     const visualPositions = {AGRI_VENTURES:"0% 0%",CAPITAL_MARKETS:"100% 0%",ENERGY:"0% 33.333%",FINANCIAL_SERVICES:"100% 33.333%",HEALTHCARE:"0% 66.667%",INFRASTRUCTURE:"100% 66.667%",MEDIA:"0% 100%",TECHNOLOGIES:"100% 100%"};
-    const subsidiaryCards = items.map(x=>'<article class="sub-card" data-subsidiary-id="'+safe(x.id)+'" data-subsidiary-code="'+safe(x.code)+'"><div class="sub-visual" role="img" aria-label="'+safe(x.name)+' industry photograph" style="'+(x.code==="INSURANCE"?'background-image:linear-gradient(0deg,rgba(5,14,27,.6),rgba(5,14,27,.08)),url("./ogh-insurance-cinematic.webp?v=3");background-size:cover;background-position:center;':'background-position:'+visualPositions[x.code])+'">'+'</div><div class="sub-card-content"><div class="sub-card-heading"><span class="sub-icon">'+(icons[x.code]||"🏢")+'</span><h3>'+safe(x.name)+'</h3></div><p>'+safe(x.description||descriptions[x.code]||"Registered OGH portfolio entry.")+'</p><span class="sub-status">'+safe(x.status)+'</span><p class="metric-status">Registry code: '+safe(x.code)+'</p>'+(x.code==="INSURANCE"?'<button type="button" class="workspace-open-button" data-enter-insurance aria-label="Open OGH Insurance CEO workspace">Open Insurance Command Centre <span aria-hidden="true">↗</span></button>':'<button type="button" class="workspace-open-button" data-enter-subsidiary aria-label="Open dedicated subsidiary dashboard">Open dedicated subsidiary dashboard <span aria-hidden="true">↗</span></button>')+'</div></article>').join("");
+    const subsidiaryCards = items.map(x=>'<article class="sub-card" data-subsidiary-id="'+safe(x.id)+'" data-subsidiary-code="'+safe(x.code)+'"><div class="sub-visual" role="img" aria-label="'+safe(x.name)+' industry photograph" style="'+(x.code==="INSURANCE"?'background-image:linear-gradient(0deg,rgba(5,14,27,.6),rgba(5,14,27,.08)),url("./ogh-insurance-cinematic.webp?v=3");background-size:cover;background-position:center;':'background-position:'+visualPositions[x.code])+'">'+'</div><div class="sub-card-content"><div class="sub-card-heading"><span class="sub-icon">'+(icons[x.code]||"🏢")+'</span><h3>'+safe(x.name)+'</h3></div><p>'+safe(x.description||descriptions[x.code]||"Registered OGH portfolio entry.")+'</p><span class="sub-status">'+safe(x.status)+'</span><p class="metric-status">Registry code: '+safe(x.code)+'</p>'+(x.code==="INSURANCE"&&portal==="ceo"?'<button type="button" class="workspace-open-button" data-enter-insurance aria-label="Open OGH Insurance CEO workspace">Open Insurance Command Centre <span aria-hidden="true">↗</span></button>':'<button type="button" class="workspace-open-button" data-enter-subsidiary aria-label="Open dedicated subsidiary dashboard">Open subsidiary workspace <span aria-hidden="true">↗</span></button>')+'</div></article>').join("");
     grid.innerHTML = subsidiaryCards;
     applyOGHInsuranceAssetVisual(grid);
     const plannedInsuranceCard = '<article class="sub-card" data-subsidiary-code="INSURANCE"><div class="sub-visual" role="img" aria-label="OGH Insurance cinematic insurance planning image" style="background-image:linear-gradient(0deg,rgba(5,14,27,.6),rgba(5,14,27,.08)),url("./ogh-insurance-cinematic.webp?v=3");background-size:cover;background-position:center;"></div><div class="sub-card-content"><div class="sub-card-heading"><span class="sub-icon">🛡️</span><h3>OGH Insurance</h3></div><p>Dedicated insurance-sector planning workspace covering business model, regulatory readiness, product strategy, underwriting and claims design, risk, capital and future performance controls.</p><span class="sub-status">ACTIVE INTERNAL ENTITY · REGISTER FALLBACK</span><p class="metric-status">Portfolio code: INSURANCE · fallback card only if register record is unavailable</p><button type="button" class="workspace-open-button" data-enter-insurance aria-label="Open OGH Insurance CEO planning workspace">Open Insurance Command Centre <span aria-hidden="true">↗</span></button></div></article>';
@@ -4694,11 +4694,11 @@ async function loadOperationsControlCentre(){
  client.from("companies").select("id,legal_name,short_name,status").eq("id",OGH_PARENT_COMPANY_ID).single(),
  client.from("subsidiaries").select("id,code,name,description,status").eq("company_id",OGH_PARENT_COMPANY_ID).order("name"),
  client.from("departments").select("id,name,description,status,subsidiary_id").eq("company_id",OGH_PARENT_COMPANY_ID).order("name"),
- client.from("ogh_board_members").select("id,full_name,role_title,director_category,status,appointment_date,end_date").eq("company_id",OGH_PARENT_COMPANY_ID).order("full_name"),
- client.from("ogh_board_committees").select("id,committee_code,committee_name,mandate,status").eq("company_id",OGH_PARENT_COMPANY_ID).order("committee_name"),
- client.from("ogh_board_committee_members").select("id,committee_id,board_member_id,committee_role,start_date,end_date").eq("company_id",OGH_PARENT_COMPANY_ID).order("created_at"),
- client.from("ogh_board_meetings").select("id,meeting_code,title,meeting_type,scheduled_at,status").eq("company_id",OGH_PARENT_COMPANY_ID).order("scheduled_at",{ascending:false}),
- client.from("ogh_board_resolutions").select("id,resolution_code,title,status,approved_at,approval_reference").eq("company_id",OGH_PARENT_COMPANY_ID).order("created_at",{ascending:false}),
+ client.from("ogh_board_members").select("id,subsidiary_id,full_name,role_title,director_category,status,appointment_date,end_date").eq("company_id",OGH_PARENT_COMPANY_ID).order("full_name"),
+ client.from("ogh_board_committees").select("id,subsidiary_id,committee_code,committee_name,mandate,status").eq("company_id",OGH_PARENT_COMPANY_ID).order("committee_name"),
+ client.from("ogh_board_committee_members").select("id,subsidiary_id,committee_id,board_member_id,committee_role,start_date,end_date").eq("company_id",OGH_PARENT_COMPANY_ID).order("created_at"),
+ client.from("ogh_board_meetings").select("id,subsidiary_id,meeting_code,title,meeting_type,scheduled_at,status").eq("company_id",OGH_PARENT_COMPANY_ID).order("scheduled_at",{ascending:false}),
+ client.from("ogh_board_resolutions").select("id,subsidiary_id,resolution_code,title,status,approved_at,approval_reference").eq("company_id",OGH_PARENT_COMPANY_ID).order("created_at",{ascending:false}),
  client.from("ogh_corporate_evidence").select("id,workstream_id,evidence_type,title,description,external_reference,review_status,created_at").eq("company_id",OGH_PARENT_COMPANY_ID).order("created_at",{ascending:false}),
  client.from("ogh_share_capital_classes").select("id,class_code,class_name,currency_code,nominal_value,votes_per_share,status,approval_reference").eq("company_id",OGH_PARENT_COMPANY_ID).order("class_code"),
  client.from("ogh_share_capital_events").select("id,share_class_id,event_code,event_type,share_quantity,nominal_value_per_share,effective_date,status,approval_reference,evidence_id").eq("company_id",OGH_PARENT_COMPANY_ID).order("created_at",{ascending:false}),
@@ -4707,7 +4707,7 @@ async function loadOperationsControlCentre(){
  for(const r of results)if(r.error)throw r.error;
  const [company,subsidiaries,departments,boardMembers,committees,committeeMembers,meetings,resolutions,corporateEvidence,shareClasses,shareEvents,shareholders]=results.map(r=>r.data||[]);
  if(!company||company.id!==OGH_PARENT_COMPANY_ID||company.status!=="active")throw new Error("The registered OGH parent company could not be verified as active.");
- const expected=["CAPITAL_MARKETS","FINANCIAL_SERVICES","TECHNOLOGIES","ENERGY","AGRI_VENTURES","HEALTHCARE","INFRASTRUCTURE","MEDIA"],codes=subsidiaries.map(x=>x.code),complete=expected.every(x=>codes.includes(x))&&new Set(codes).size===codes.length&&subsidiaries.length===8;
+ const expected=["CAPITAL_MARKETS","FINANCIAL_SERVICES","TECHNOLOGIES","ENERGY","AGRI_VENTURES","HEALTHCARE","INFRASTRUCTURE","MEDIA","INSURANCE"],codes=subsidiaries.map(x=>x.code),complete=expected.every(x=>codes.includes(x))&&new Set(codes).size===codes.length&&subsidiaries.length===9;
  oghOperationsCache={subsidiaries,departments,boardMembers,committees,committeeMembers,meetings,resolutions,corporateEvidence,shareClasses,shareEvents,shareholders};
  const safe=oghOpsEscape;
  document.getElementById("opsCompanyName").textContent=company.legal_name+" · "+company.status;
@@ -5266,7 +5266,7 @@ async function activateVerifiedSession(user) {
     const companyId="6b643edf-ec87-49ef-aa30-07b698df8b95";
     let membershipQuery=client.from("memberships").select("id,role,status,subsidiary_id").eq("user_id",user.id).eq("company_id",companyId).eq("status","active");
     if(selectedPortal==="ceo") membershipQuery=membershipQuery.eq("role","owner").is("subsidiary_id",null);
-    else if(selectedPortal==="employee") membershipQuery=membershipQuery.in("role",["staff","manager"]).not("subsidiary_id","is",null);
+    else if(selectedPortal==="employee") membershipQuery=membershipQuery.in("role",["staff","manager","subsidiary_admin"]).not("subsidiary_id","is",null);
     const membershipResult=await membershipQuery.limit(1000);
     if(membershipResult.error) throw membershipResult.error;
     const memberships=Array.isArray(membershipResult.data)?membershipResult.data:[];
@@ -5277,7 +5277,7 @@ async function activateVerifiedSession(user) {
     if(!membership) {
       const denial={
         ceo:"CEO access denied. This portal is reserved for the verified parent-level OGH owner account.",
-        employee:"Employee access denied. An active staff or manager appointment with an approved subsidiary scope is required.",
+        employee:"Employee access denied. An active staff, manager or subsidiary administrator appointment with an approved subsidiary scope is required.",
         stakeholder:"Stakeholder access denied. An active OGH stakeholder/viewer appointment is required."
       };
       throw new Error(denial[selectedPortal]||"No active appointment was found for this portal.");
@@ -6720,6 +6720,169 @@ document.getElementById("f2OfferingList")?.addEventListener("click",e=>{const ed
  sync();
 })();
 </script>
+
+<script>
+/* OGH SIMPLE SUBSIDIARY EXPERIENCE — INTERNAL DETAIL REMAINS ROLE-RESTRICTED */
+(function(){
+ const root=document.getElementById("subsidiaryDashboardView");
+ if(!root)return;
+ const companyId="6b643edf-ec87-49ef-aa30-07b698df8b95";
+ const css=document.createElement("style");
+ css.textContent="#oghSubsidiaryTabs{display:flex;gap:7px;flex-wrap:wrap;margin:18px 0 14px;padding:8px;border:1px solid rgba(216,180,106,.22);border-radius:14px;background:rgba(8,20,35,.72)}\n"+
+ "#oghSubsidiaryTabs button{border:1px solid transparent;background:transparent;color:#c8d3e0;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:700}\n"+
+ "#oghSubsidiaryTabs button[aria-selected=true]{background:rgba(216,180,106,.15);border-color:rgba(216,180,106,.45);color:#f0d18f}\n"+
+ ".ogh-subsidiary-tab-panel{min-width:0}.ogh-subsidiary-section-group{margin:0 0 16px}\n"+
+ "#oghSubsidiaryGovernancePanel .ogh-governance-list{list-style:none;padding:0;margin:10px 0}\n"+
+ "#oghSubsidiaryGovernancePanel .ogh-governance-list li{padding:11px 0;border-bottom:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;gap:14px;align-items:flex-start}\n"+
+ "#oghSubsidiaryGovernancePanel .ogh-governance-list li:last-child{border-bottom:0}\n"+
+ "#oghSubsidiaryGovernancePanel .ogh-governance-meta{color:var(--muted);font-size:12px;display:block;margin-top:4px}\n"+
+ "#oghSubsidiaryGovernancePanel .ogh-governance-state{color:#e5c77f;font-size:12px;white-space:nowrap}\n"+
+ "@media(max-width:600px){#oghSubsidiaryTabs{gap:4px;padding:6px}#oghSubsidiaryTabs button{padding:9px 10px;font-size:12px;flex:1 1 auto}}";
+ document.head.appendChild(css);
+ let built=false;
+ const safe=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ function canManage(){
+  return activePortalRole==="ceo" || (activePortalMembership?.role==="subsidiary_admin" && activePortalMembership?.subsidiary_id===activeSubsidiaryDashboardId);
+ }
+ function category(title){
+  const t=String(title||"").toLowerCase();
+  if(t.includes("registered departments")||t.includes("projects")||t.includes("operations"))return "operations";
+  if(t.includes("your ogh access")||t.includes("people")||t.includes("workforce"))return "people";
+  if(t.includes("investments")||t.includes("performance")||t.includes("finance")||t.includes("assets"))return "finance";
+  if(t.includes("governance")||t.includes("compliance")||t.includes("corporate framework"))return "governance";
+  return "overview";
+ }
+ function makePanel(key,label){
+  const p=document.createElement("section");
+  p.className="ogh-subsidiary-tab-panel";
+  p.dataset.oghPanel=key;
+  p.setAttribute("aria-label",label);
+  p.hidden=key!=="overview";
+  return p;
+ }
+ function mount(){
+  if(!built){
+   const back=root.querySelector("#backToGroupDashboard");
+   const welcome=back?.nextElementSibling;
+   if(!back||!welcome)return;
+   const panels={
+    overview:makePanel("overview","Subsidiary overview"),
+    operations:makePanel("operations","Operations"),
+    people:makePanel("people","People"),
+    finance:makePanel("finance","Finance and assets"),
+    governance:makePanel("governance","Governance")
+   };
+   const nav=document.createElement("nav");
+   nav.id="oghSubsidiaryTabs";
+   nav.setAttribute("aria-label","Subsidiary workspace sections");
+   nav.innerHTML=[["overview","Overview"],["operations","Operations"],["people","People"],["finance","Finance & Assets"],["governance","Governance"]].map(([key,label])=>'<button type="button" data-ogh-tab="'+key+'" aria-selected="'+(key==="overview"?"true":"false")+'">'+label+'</button>').join("");
+   const remaining=[...root.children].filter(el=>el!==back&&el!==welcome);
+   remaining.forEach(el=>{
+    if(el.id==="subsidiaryFrameworkWorkspace"){panels.governance.appendChild(el);return;}
+    if(el.id==="oghInsuranceCommandWorkspace"){panels.governance.appendChild(el);return;}
+    if(el.id==="subsidiaryStandardWorkspace"){
+     let group=null;
+     [...el.children].forEach(child=>{
+      if(child.classList.contains("section-heading")){
+       const title=child.querySelector("h2")?.textContent||"";
+       const key=category(title);
+       group=document.createElement("div");
+       group.className="ogh-subsidiary-section-group";
+       group.dataset.oghSectionGroup=key;
+       panels[key].appendChild(group);
+       group.appendChild(child);
+      }else if(group){group.appendChild(child);}
+      else{panels.overview.appendChild(child);}
+     });
+     panels.overview.appendChild(el);
+     return;
+    }
+    if(el.classList.contains("section-heading")&&/subsidiary overview/i.test(el.textContent)){panels.overview.appendChild(el);return;}
+    if(el.classList.contains("overview-grid")){panels.overview.appendChild(el);return;}
+    panels.overview.appendChild(el);
+   });
+   const governance=document.createElement("section");
+   governance.id="oghSubsidiaryGovernancePanel";
+   governance.className="content-panel";
+   governance.innerHTML='<div class="section-heading"><h2>Board &amp; Committee Register</h2><span>Authorised management only</span></div><p id="oghSubGovStatus">Loading the subsidiary governance register…</p><div class="overview-grid"><article class="overview-card"><div class="metric-value" id="oghSubGovBoardSeatCount">—</div><div class="metric-label">Board positions</div></article><article class="overview-card"><div class="metric-value" id="oghSubGovCommitteeCount">—</div><div class="metric-label">Committees</div></article><article class="overview-card"><div class="metric-value" id="oghSubGovVacancyCount">—</div><div class="metric-label">Vacant seats</div></article></div><h3>Board positions</h3><ul class="ogh-governance-list" id="oghSubGovBoardPositions"></ul><h3>Committees</h3><ul class="ogh-governance-list" id="oghSubGovCommittees"></ul><h3>Committee positions</h3><ul class="ogh-governance-list" id="oghSubGovCommitteePositions"></ul><p class="subtext">Vacant positions and proposed committees are planning registers, not evidence of a legally constituted board, adopted committee charter or appointed person. A position can be marked filled only with an authorised appointment and supporting evidence.</p>';
+   panels.governance.appendChild(governance);
+   root.insertBefore(nav,welcome.nextSibling);
+   Object.values(panels).forEach(p=>root.appendChild(p));
+   nav.addEventListener("click",event=>{
+    const button=event.target.closest("[data-ogh-tab]");
+    if(!button||button.hidden)return;
+    const key=button.dataset.oghTab;
+    Object.values(panels).forEach(p=>p.hidden=p.dataset.oghPanel!==key);
+    nav.querySelectorAll("button").forEach(b=>b.setAttribute("aria-selected",String(b===button)));
+   });
+   built=true;
+  }
+  const manager=canManage();
+  const visible={overview:true,operations:true,people:true,finance:activePortalRole==="ceo",governance:manager};
+  const nav=document.getElementById("oghSubsidiaryTabs");
+  nav?.querySelectorAll("[data-ogh-tab]").forEach(button=>{button.hidden=!visible[button.dataset.oghTab];});
+  const framework=root.querySelector("#subsidiaryFrameworkWorkspace");
+  if(framework)framework.hidden=activePortalRole!=="ceo";
+  root.querySelectorAll("[data-open-unit-form]").forEach(el=>{el.hidden=!manager;});
+  if(!manager)root.querySelectorAll("form[data-unit-create]").forEach(el=>{el.hidden=true;});
+  const metricGrid=root.querySelector('[data-ogh-panel="overview"] .overview-grid');
+  if(metricGrid)[...metricGrid.children].forEach(card=>{
+   const label=card.querySelector(".metric-label")?.textContent||"";
+   if(/proposed departments|proposed projects|financial performance/i.test(label))card.hidden=true;
+   if(/your active appointment/i.test(label))card.querySelector(".metric-label").textContent=activePortalRole==="ceo"?"Group-level access":"Your OGH access";
+  });
+  const active=root.querySelector("#oghSubsidiaryTabs [data-ogh-tab]:not([hidden])");
+  if(active&&active.getAttribute("aria-selected")!=="true")active.click();
+  const gov=root.querySelector("#oghSubsidiaryGovernancePanel");
+  if(gov)gov.hidden=!manager;
+ }
+ async function loadGovernance(id){
+  if(!client||!id||!canManage())return;
+  mount();
+  const status=document.getElementById("oghSubGovStatus");
+  if(!status)return;
+  status.textContent="Verifying subsidiary board and committee registers…";
+  ["oghSubGovBoardPositions","oghSubGovCommittees","oghSubGovCommitteePositions"].forEach(k=>{const e=document.getElementById(k);if(e)e.innerHTML="";});
+  try{
+   const [bp,cs,cp,bm]=await Promise.all([
+    client.from("ogh_board_positions").select("id,position_code,position_title,position_status,approval_status,board_member_id").eq("company_id",companyId).eq("subsidiary_id",id).order("position_code"),
+    client.from("ogh_board_committees").select("id,committee_code,committee_name,mandate,status").eq("company_id",companyId).eq("subsidiary_id",id).order("committee_name"),
+    client.from("ogh_board_committee_positions").select("id,committee_id,position_code,position_title,position_status,approval_status,board_member_id").eq("company_id",companyId).eq("subsidiary_id",id).order("position_code"),
+    client.from("ogh_board_members").select("id,full_name,role_title,status").eq("company_id",companyId).eq("subsidiary_id",id)
+   ]);
+   for(const r of [bp,cs,cp,bm])if(r.error)throw r.error;
+   if(activeSubsidiaryDashboardId!==id)return;
+   const people=new Map((bm.data||[]).map(x=>[x.id,x]));
+   const committees=new Map((cs.data||[]).map(x=>[x.id,x]));
+   const board=bp.data||[],committeeSeats=cp.data||[];
+   const vacancies=board.filter(x=>x.position_status==="vacant").length+committeeSeats.filter(x=>x.position_status==="vacant").length;
+   document.getElementById("oghSubGovBoardSeatCount").textContent=String(board.length);
+   document.getElementById("oghSubGovCommitteeCount").textContent=String((cs.data||[]).length);
+   document.getElementById("oghSubGovVacancyCount").textContent=String(vacancies);
+   document.getElementById("oghSubGovBoardPositions").innerHTML=board.map(x=>'<li><span><strong>'+safe(x.position_title)+'</strong><small class="ogh-governance-meta">'+safe(String(x.approval_status||"").replace(/_/g," "))+'</small></span><span class="ogh-governance-state">'+(x.position_status==="filled"?safe(people.get(x.board_member_id)?.full_name||"Appointment recorded"):"Vacant")+'</span></li>').join("")||"<li>No board positions registered.</li>";
+   document.getElementById("oghSubGovCommittees").innerHTML=(cs.data||[]).map(x=>'<li><span><strong>'+safe(x.committee_name)+'</strong><small class="ogh-governance-meta">'+safe(x.mandate)+'</small></span><span class="ogh-governance-state">'+safe(x.status)+'</span></li>').join("")||"<li>No committees registered.</li>";
+   document.getElementById("oghSubGovCommitteePositions").innerHTML=committeeSeats.map(x=>'<li><span><strong>'+safe(committees.get(x.committee_id)?.committee_name||"Committee")+' · '+safe(x.position_title)+'</strong><small class="ogh-governance-meta">'+safe(String(x.approval_status||"").replace(/_/g," "))+'</small></span><span class="ogh-governance-state">'+(x.position_status==="filled"?safe(people.get(x.board_member_id)?.full_name||"Appointment recorded"):"Vacant")+'</span></li>').join("")||"<li>No committee positions registered.</li>";
+   status.textContent="Register verified. Proposed structures remain subject to formal approval and supporting legal records.";
+  }catch(error){
+   status.textContent="Governance registers could not be verified for this account. "+String(error?.message||"");
+   console.error("OGH subsidiary governance register:",error);
+  }
+ }
+ document.addEventListener("click",event=>{
+  if(event.target.closest("[data-enter-subsidiary]")){
+   const card=event.target.closest(".sub-card");
+   if(!card)return;
+   mount();
+  }
+  if(event.target.closest("[data-enter-insurance]")){
+   mount();
+   document.querySelector('#oghSubsidiaryTabs [data-ogh-tab="governance"]')?.click();
+  }
+ });
+ window.oghLoadSubsidiaryGovernance=loadGovernance;
+})();
+</script>
+
 </body>
 </html>
 
