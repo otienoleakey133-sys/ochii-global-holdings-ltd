@@ -2474,7 +2474,7 @@ button { font-size:12px; }
       <div class="executive-hero-content">
         <p class="executive-hero-kicker">Strategic Capital &amp; Innovation</p>
         <h2>Global Vision. Lasting Impact.</h2>
-        <p>One group. Eight business units. A connected platform for governance, performance and responsible growth.</p>
+        <p>One group. Nine business units. A connected platform for governance, performance and responsible growth.</p>
       </div>
       <input id="hrPhotoInput" class="hero-photo-input" type="file" accept="image/jpeg,image/png,image/webp,image/avif" aria-label="Choose an OGH dashboard background photo">
     </section>
@@ -2537,17 +2537,16 @@ button { font-size:12px; }
   <section id="businessesView" class="dashboard-view">
 
     <div class="section-heading">
-      <h2>Assets &amp; Business Units</h2>
+      <h2>Companies</h2>
       <span>Expandable corporate portfolio</span>
     </div>
 
     <p class="subtext">
-      Explore the independent business units operating under
-      Ochii Global Holdings Ltd.
+      Browse the OGH business directory and explore the companies and business units within the group.
     </p>
 
     <section id="subsidiaryGrid" class="subsidiary-grid" aria-live="polite"></section>
-    <section id="addSubsidiaryPanel" class="content-panel asset-expansion-panel" hidden><div class="asset-expansion-heading"><div><h3>Expand OGH business portfolio</h3><p>Add a future subsidiary or business unit. Supabase will verify your group-level management authority before saving.</p></div><span class="asset-expansion-scope">CEO-authorised</span></div><button type="button" class="workspace-add-button" id="openAddSubsidiary">＋ Add Asset / Business</button><form id="addSubsidiaryForm" class="unit-create-form" hidden><label>Business name<input name="name" maxlength="160" required placeholder="e.g. OGH Insurance"></label><label>Unique registry code<input name="code" maxlength="40" required pattern="[A-Za-z0-9_-]+" placeholder="e.g. INSURANCE"></label><label>Description<textarea name="description" rows="3" maxlength="1000" placeholder="Business purpose and scope"></textarea></label><button type="submit">Save new business</button><p data-form-message role="status" aria-live="polite"></p></form></section>
+    <section id="addSubsidiaryPanel" class="content-panel asset-expansion-panel" hidden><div class="asset-expansion-heading"><div><h3>Expand OGH business portfolio</h3><p>Add a future subsidiary or business unit. Supabase will verify your group-level management authority before saving.</p></div><span class="asset-expansion-scope">CEO-authorised</span></div><button type="button" class="workspace-add-button" id="openAddSubsidiary">＋ Add Company / Business Unit</button><form id="addSubsidiaryForm" class="unit-create-form" hidden><label>Business name<input name="name" maxlength="160" required placeholder="e.g. OGH Insurance"></label><label>Unique registry code<input name="code" maxlength="40" required pattern="[A-Za-z0-9_-]+" placeholder="e.g. INSURANCE"></label><label>Description<textarea name="description" rows="3" maxlength="1000" placeholder="Business purpose and scope"></textarea></label><button type="submit">Save new business</button><p data-form-message role="status" aria-live="polite"></p></form></section>
     <div id="registryStatus" class="foundation-note registry-status" role="status" aria-live="polite">Corporate registry: waiting for authenticated database access.</div>
 
     <div class="content-panel asset-workspace-shortcut">
@@ -3255,7 +3254,7 @@ button { font-size:12px; }
     </div>
     <p class="subtext">A read-only executive overview of OGH corporate governance, capital markets preparation and strategic execution. Figures below are returned from the existing OGH database under the signed-in CEO account's access policies. Empty registers remain empty; no sample records are displayed.</p>
     <nav class="ceo-command-menu" aria-label="CEO Command Centre navigation">
-      <div class="ceo-command-menu-head"><div><span class="ceo-menu-eyebrow">EXECUTIVE NAVIGATION</span><h3>Command Centre Menu</h3><p>Open any corporate register, operating workspace or strategic programme directly.</p></div><span class="ceo-menu-count">20 SHORTCUTS</span></div>
+      <div class="ceo-command-menu-head"><div><span class="ceo-menu-eyebrow">EXECUTIVE NAVIGATION</span><h3>Command Centre Menu</h3><p>Open any corporate register, operating workspace or strategic programme directly.</p></div><span class="ceo-menu-count">18 SHORTCUTS</span></div>
       <div class="ceo-menu-groups">
         <section class="ceo-menu-group"><h4>Corporate Foundation</h4><div class="ceo-menu-links">
           <button type="button" data-ceo-jump="ceoBoardCount">Board &amp; Committee Governance</button>
@@ -3267,10 +3266,8 @@ button { font-size:12px; }
         </div></section>
         <section class="ceo-menu-group"><h4>Commercial Operations</h4><div class="ceo-menu-links">
           <button type="button" data-ceo-jump="oghBusinessPlanningWorkspace">Subsidiary Business Planning</button><button type="button" data-ceo-jump="oghProcurementWorkspace">Procurement &amp; Contract Management</button><button type="button" data-ceo-jump="oghAssetsWorkspace">Productive Asset Management</button>
-          <button type="button" data-ceo-jump="oghFinanceWorkspace" data-fin-tab="budgets">Group &amp; Subsidiary Budgets</button>
-          <button type="button" data-ceo-jump="finReportWarnings" data-fin-tab="reports">Financial Statements &amp; Reporting</button><button type="button" data-ceo-jump="oghGroupReportingWorkspace">Group Performance &amp; Reporting</button>
-          <button type="button" data-ceo-jump="roadmapPhases">Commercial Operations Phase</button>
-        </div></section>
+           <button type="button" data-ceo-jump="finReportWarnings" data-fin-tab="reports">Financial Statements &amp; Reporting</button><button type="button" data-ceo-jump="oghGroupReportingWorkspace">Group Performance &amp; Reporting</button>
+         </div></section>
         <section class="ceo-menu-group"><h4>Strategic Roadmap &amp; Listing</h4><div class="ceo-menu-links">
           <button type="button" data-ceo-jump="roadmapPhases">Corporate Roadmap — Four Strategic Phases</button>
           <button type="button" data-ceo-jump="roadmap-phase-1">Phase 1 · Corporate Foundation</button>
@@ -4159,7 +4156,7 @@ button { font-size:12px; }
 
 <nav class="main-navigation" aria-label="Main dashboard navigation">
   <button class="nav-item active" type="button" data-view="homeView"><span>⌂</span>Home</button>
-  <button class="nav-item" type="button" data-view="businessesView"><span>▦</span>Assets</button>
+  <button class="nav-item" type="button" data-view="businessesView"><span>▦</span>Companies</button>
   <button class="nav-item" type="button" data-view="reportsView"><span>▤</span>Reports</button>
   <button class="nav-item" type="button" data-view="moreView"><span>☰</span>More</button>
 </nav>
