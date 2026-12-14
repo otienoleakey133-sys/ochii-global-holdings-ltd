@@ -6737,6 +6737,7 @@ document.getElementById("f2OfferingList")?.addEventListener("click",e=>{const ed
  "#oghSubsidiaryGovernancePanel .ogh-governance-list li:last-child{border-bottom:0}\n"+
  "#oghSubsidiaryGovernancePanel .ogh-governance-meta{color:var(--muted);font-size:12px;display:block;margin-top:4px}\n"+
  "#oghSubsidiaryGovernancePanel .ogh-governance-state{color:#e5c77f;font-size:12px;white-space:nowrap}\n"+
+ ".ogh-review-action{padding:6px 9px;border-radius:7px;border:1px solid rgba(216,180,106,.35);background:rgba(216,180,106,.1);color:#e5c77f;font-size:11px;font-weight:700}.ogh-review-action:disabled{opacity:.45;cursor:not-allowed}\n"+
  ".ogh-management-tools{margin:18px 0;border:1px solid rgba(216,180,106,.25);border-radius:12px;padding:12px;background:rgba(7,18,32,.55)}.ogh-management-tools>summary{color:#e5c77f;font-weight:700;cursor:pointer;padding:6px}.ogh-management-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:12px}.ogh-management-grid form{display:grid;gap:9px;padding:12px;border:1px solid rgba(255,255,255,.09);border-radius:10px;background:rgba(255,255,255,.025)}.ogh-management-grid h4{margin:0 0 4px}.ogh-management-grid label{display:grid;gap:5px;font-size:12px;color:#c8d3e0}.ogh-management-grid input,.ogh-management-grid select,.ogh-management-grid textarea{width:100%;min-width:0;padding:9px;border-radius:8px;border:1px solid rgba(216,180,106,.3);background:#0b1a2d;color:#f5f7fa}.ogh-management-grid button{padding:10px;border-radius:8px;border:1px solid rgba(216,180,106,.5);background:rgba(216,180,106,.13);color:#f0d18f;font-weight:700}.ogh-management-grid small{color:var(--muted);font-size:11px}\n"+
  "@media(max-width:600px){#oghSubsidiaryTabs{gap:4px;padding:6px}#oghSubsidiaryTabs button{padding:9px 10px;font-size:12px;flex:1 1 auto}}";
  document.head.appendChild(css);
@@ -6888,7 +6889,6 @@ document.getElementById("f2OfferingList")?.addEventListener("click",e=>{const ed
     return '<li><span><strong>'+safe(x.title)+'</strong><small class="ogh-governance-meta">'+safe(x.evidence_type)+' · '+safe(x.external_reference||"No reference")+(selfRecorded?' · Independent reviewer required':'')+'</small></span><span><button type="button" class="ogh-review-action" data-review-evidence="'+safe(x.id)+'" data-review-decision="accepted" '+(selfRecorded?'disabled':'')+'>Accept</button> <button type="button" class="ogh-review-action" data-review-evidence="'+safe(x.id)+'" data-review-decision="rejected">Reject</button></span></li>';
    }).join("")||"<li>No pending evidence to review.</li>";
    status.textContent="Register verified. Proposed structures remain subject to formal approval and supporting legal records."+(pending.length?" Pending evidence must be reviewed by a different authorised person.":"");
-   status.textContent="Register verified. Proposed structures remain subject to formal approval and supporting legal records.";
   }catch(error){
    status.textContent="Governance registers could not be verified for this account. "+String(error?.message||"");
    console.error("OGH subsidiary governance register:",error);
