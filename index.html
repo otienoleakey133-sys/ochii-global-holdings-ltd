@@ -4419,6 +4419,7 @@ function openDashboardView(viewId) {
     loadF2ProcurementWorkspace();
     loadF2AssetsWorkspace();
   }
+  document.dispatchEvent(new CustomEvent("ogh:viewchange",{detail:{viewId}}));
   window.scrollTo({top:0,behavior:"auto"});
 }
 
@@ -7159,14 +7160,15 @@ document.getElementById("f2OfferingList")?.addEventListener("click",e=>{const ed
 })();
 </script>
 
-<script src="./ogh-policy-centre.js?v=1" defer></script>
-<script src="./ogh-operating-rhythm.js?v=2" defer></script>
-<script src="./ogh-charter-framework.js?v=1" defer></script>
+<script src="./ogh-policy-centre.js?v=2" defer></script>
+<script src="./ogh-operating-rhythm.js?v=3" defer></script>
+<script src="./ogh-charter-framework.js?v=2" defer></script>
 
-  <script src="./ogh-employee-workspace.js?v=2" defer></script>
-  <script src="./ogh-workforce-management.js?v=1" defer></script>
-  <script src="./ogh-duty-approval-centre.js?v=2" defer></script>
-  <script src="./ogh-duty-review-history.js?v=2" defer></script>
+  <script src="./ogh-employee-workspace.js?v=3" defer></script>
+  <script src="./ogh-workforce-management.js?v=2" defer></script>
+  <script src="./ogh-duty-approval-centre.js?v=3" defer></script>
+  <script src="./ogh-duty-review-history.js?v=3" defer></script>
+  <script src="./ogh-ui-consistency.js?v=1" defer></script>
 </body>
 </html>
 
