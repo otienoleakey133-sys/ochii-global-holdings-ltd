@@ -3696,6 +3696,7 @@ button { font-size:12px; }
   <button data-pol-tab="risks" type="button">Enterprise risks</button>
   <button data-pol-tab="controls" type="button">Internal controls</button>
   <button data-pol-tab="assessments" type="button">Control tests</button>
+  <button data-pol-tab="followups" type="button">Follow-up queue</button>
  </div>
  <section class="policy-panel active" data-pol-panel="policies">
   <h3>Corporate policy register</h3>
@@ -3790,13 +3791,18 @@ button { font-size:12px; }
   </form>
   <div id="polAssessmentList" class="policy-list"></div>
  </section>
+ <section class="policy-panel" data-pol-panel="followups" hidden>
+  <h3>Management follow-up queue</h3>
+  <p class="finance-hint">This queue is derived from recorded control assessments marked partially effective or ineffective. It highlights follow-up needs only; it is not a corrective-action register and does not imply that remediation has been assigned, completed or independently verified.</p>
+  <div id="polFollowupList" class="policy-list"><div class="policy-empty">Load the governance registers to calculate follow-ups.</div></div>
+ </section>
  <div id="polWorkspaceStatus" class="content-panel"><h3>Connecting to governance registers…</h3><p>Access is checked through the authenticated CEO session and existing Supabase row-level security.</p></div>
 </section>
 
     
 <section id="oghStructureWorkspace" class="structure-workspace">
  <div class="section-heading"><h2>Subsidiary &amp; Department Structure</h2><span>F1_STRUCTURE · Corporate Foundation</span></div>
- <p class="subtext">Group-level view of the eight registered subsidiaries, their operating profiles and department structures. A subsidiary's database registry status is not proof of incorporation or commercial operation.</p>
+ <p class="subtext">Group-level view of the nine registered subsidiaries, their operating profiles and department structures. A subsidiary's database registry status is not proof of incorporation or commercial operation.</p>
  <div class="structure-lock"><strong>Live structure writes are currently locked.</strong><span>Review screens are connected to OGH records. Creating or updating subsidiary profiles and department records remains blocked while production workflows are disabled.</span></div>
  <div class="structure-kpis">
   <article class="overview-card"><div class="metric-value" id="strKpiSubs">—</div><div class="metric-label">Registered subsidiaries</div></article>
@@ -6385,6 +6391,9 @@ function policyRender(){
  document.getElementById("polControlList").innerHTML=d.controls.length?d.controls.map(c=>'<article class="policy-record"><div class="policy-record-head"><div><h4>'+finSafe(c.control_code+" · "+c.title)+'</h4><p>'+finSafe(c.control_type)+' · '+finSafe(c.frequency.replace(/_/g," "))+' · Owner: '+finSafe(c.control_owner||"Not assigned")+'</p></div><span class="policy-pill">'+finSafe(c.implementation_status.replace(/_/g," "))+'</span></div><p>'+finSafe(c.control_objective||c.description||"No objective recorded.")+'</p><p>Last tested: '+finSafe(finDate(c.last_tested_on))+' · Next test: '+finSafe(finDate(c.next_test_due))+'</p><button type="button" data-pol-edit-control="'+finSafe(c.id)+'">Edit record</button><button type="button" data-pol-assess-control="'+finSafe(c.id)+'">Record test</button></article>').join(""):'<div class="policy-empty">No internal controls have been registered.</div>';
  const controlName=id=>d.controls.find(c=>c.id===id)?.control_code||"Control";
  document.getElementById("polAssessmentList").innerHTML=d.assessments.length?d.assessments.map(a=>'<article class="policy-record"><div class="policy-record-head"><div><h4>'+finSafe(controlName(a.control_id))+' · '+finSafe(finDate(a.assessment_date))+'</h4><p>'+finSafe(a.test_method)+' · Sample size: '+finSafe(a.sample_size??"Not recorded")+'</p></div><span class="policy-pill">'+finSafe(a.outcome.replace(/_/g," "))+'</span></div><p>'+finSafe(a.findings||"No findings recorded.")+'</p><p>Evidence: '+finSafe(a.evidence_reference||"Not linked")+' · Remediation due: '+finSafe(finDate(a.remediation_due_date))+'</p></article>').join(""):'<div class="policy-empty">No control assessments have been recorded.</div>';
+ const followups=d.assessments.filter(a=>["partially_effective","ineffective"].includes(a.outcome)).sort((a,b)=>String(a.remediation_due_date||"9999-12-31").localeCompare(String(b.remediation_due_date||"9999-12-31")));
+ const today=new Date();today.setHours(0,0,0,0);
+ document.getElementById("polFollowupList").innerHTML=followups.length?followups.map(a=>{const due=a.remediation_due_date?new Date(a.remediation_due_date+"T00:00:00"):null;const overdue=due&&due<today;const dueLabel=due?finDate(a.remediation_due_date):"Due date not recorded";const flag=overdue?"Due date passed":due?"Follow-up date set":"Date required";return '<article class="policy-record"><div class="policy-record-head"><div><h4>'+finSafe(controlName(a.control_id))+' · '+finSafe(a.outcome.replace(/_/g," "))+'</h4><p>Assessment: '+finSafe(finDate(a.assessment_date))+' · '+finSafe(a.test_method)+'</p></div><span class="policy-pill">'+finSafe(flag)+'</span></div><p>'+finSafe(a.findings||"No findings recorded.")+'</p><p>Remediation due: '+finSafe(dueLabel)+' · Evidence: '+finSafe(a.evidence_reference||"Not linked")+'</p><button type="button" data-pol-followup-control="'+finSafe(a.control_id)+'">Open control record</button></article>';}).join(""):'<div class="policy-empty">No recorded assessments currently indicate a remediation follow-up.</div>';
  policySelectControl();
 }
 function policyEdit(formId,row){
@@ -6399,6 +6408,7 @@ document.addEventListener("click",e=>{
  const er=e.target.closest("[data-pol-edit-risk]");if(er){policyEdit("polRiskForm",policyData.risks.find(x=>x.id===er.dataset.polEditRisk));document.querySelector('[data-pol-tab="risks"]').click();return;}
  const ec=e.target.closest("[data-pol-edit-control]");if(ec){policyEdit("polControlForm",policyData.controls.find(x=>x.id===ec.dataset.polEditControl));document.querySelector('[data-pol-tab="controls"]').click();return;}
  const at=e.target.closest("[data-pol-assess-control]");if(at){document.querySelector('[data-pol-tab="assessments"]').click();document.getElementById("polAssessmentControl").value=at.dataset.polAssessControl;document.getElementById("polAssessmentForm").scrollIntoView({behavior:"smooth",block:"start"});}
+ const fq=e.target.closest("[data-pol-followup-control]");if(fq){const row=policyData.controls.find(x=>x.id===fq.dataset.polFollowupControl);if(row){policyEdit("polControlForm",row);document.querySelector('[data-pol-tab="controls"]').click();}}
 });
 document.getElementById("polPolicyClear")?.addEventListener("click",()=>policyReset(document.getElementById("polPolicyForm")));
 document.getElementById("polRiskClear")?.addEventListener("click",()=>policyReset(document.getElementById("polRiskForm")));
