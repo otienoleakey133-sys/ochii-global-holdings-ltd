@@ -99,6 +99,8 @@ All CEO governance writes remain blocked by `OGH_PRODUCTION_WORKFLOWS_ENABLED = 
 - `ogh_corrective_action_assignment_role_scope_hardening`
 - `ogh_risk_control_relationship_audit`
 - `ogh_corrective_action_assignee_start_workflow`
+- `ogh_risk_action_rls_policy_consolidation_and_rpc_hardening`
+- `ogh_risk_control_action_foreign_key_indexes`
 
 ## Verification performed
 
