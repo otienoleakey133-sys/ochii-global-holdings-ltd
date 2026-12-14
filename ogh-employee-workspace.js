@@ -201,14 +201,9 @@
     load(false);
   }
 
-  const original = window.openDashboardView;
-  if (typeof original === "function") {
-    window.openDashboardView = function () {
-      const result = original.apply(this, arguments);
-      if (arguments[0] === "hrView") window.setTimeout(activate, 180);
-      return result;
-    };
-  }
+  document.addEventListener("ogh:viewchange", event => {
+    if (event.detail?.viewId === "hrView") window.setTimeout(activate, 0);
+  });
   document.addEventListener("click", (event) => {
     if (event.target.closest('[data-open-view="hrView"]')) window.setTimeout(activate, 220);
   });
