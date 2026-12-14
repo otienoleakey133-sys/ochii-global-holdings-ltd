@@ -4259,10 +4259,10 @@ function showDashboard(user, profile) {
   const title = profile.job_title || "Authorised account";
   const emailStatus = user.email_confirmed_at ? "Email verified" : "Email confirmation pending";
   const roleLabels = {ceo:"Verified OGH CEO / Parent Owner",employee:"Verified OGH Employee",public:"Public account",stakeholder:"Stakeholder applicant"};
-  const roleLabel = roleLabels[activePortalRole] || "Verified OGH Account";
+  const roleLabel = activePortalRole==="employee"&&activePortalMembership?.role==="group_admin"?"Verified OGH Group Administrator":roleLabels[activePortalRole] || "Verified OGH Account";
   document.getElementById("welcomeUser").textContent = name + " · " + title + " · " + roleLabel + " · " + emailStatus;
   const topSubtitle=document.querySelector(".top-brand small");
-  if(topSubtitle)topSubtitle.textContent=activePortalRole==="public"?"Public Information Centre":activePortalRole==="stakeholder"?"Stakeholder Portal":"Executive Command Centre";
+  if(topSubtitle)topSubtitle.textContent=activePortalRole==="public"?"Public Information Centre":activePortalRole==="stakeholder"?"Stakeholder Portal":activePortalRole==="employee"&&activePortalMembership?.role==="group_admin"?"Group Administration Portal":"Executive Command Centre";
   applyPortalNavigation(activePortalRole);
   openDashboardView(activePortalRole==="public"?"publicView":activePortalRole==="stakeholder"?"stakeholderView":"homeView");
 }
@@ -4483,7 +4483,7 @@ document.addEventListener("click",async event=>{
  const id=card.dataset.subsidiaryId,code=card.dataset.subsidiaryCode;
  const name=card.querySelector("h3")?.textContent||"OGH Subsidiary";
  const description=card.querySelector(".sub-card-content > p")?.textContent||"Dedicated subsidiary workspace.";
- if(!id)return;activeSubsidiaryDashboardId=id;document.getElementById("oghInsuranceCommandWorkspace").hidden=true;document.getElementById("subsidiaryStandardWorkspace").hidden=false;if(activePortalRole==="ceo")await loadSubsidiaryFramework(id,code);await window.oghLoadSubsidiaryGovernance?.(id);
+ if(!id)return;activeSubsidiaryDashboardId=id;document.getElementById("oghInsuranceCommandWorkspace").hidden=true;document.getElementById("subsidiaryStandardWorkspace").hidden=false;if(activePortalRole==="ceo"||activePortalMembership?.role==="group_admin")await loadSubsidiaryFramework(id,code);await window.oghLoadSubsidiaryGovernance?.(id);
  document.getElementById("subsidiaryDashboardName").textContent=name;
  document.getElementById("subsidiaryDashboardDescription").textContent=description;
  document.getElementById("subsidiaryDashboardCode").textContent="Registry code: "+code;
@@ -4597,7 +4597,8 @@ async function loadCorporateRegistry(user, portal = "ceo", membership = null) {
       throw new Error("The active OGH parent company could not be verified.");
     }
     let subsidiaryQuery = client.from("subsidiaries").select("id,code,name,description,status").eq("company_id",companyId);
-    if (portal === "employee") {
+    const groupAdminMode=portal==="employee"&&membership?.role==="group_admin"&&membership?.subsidiary_id===null;
+    if (portal === "employee" && !groupAdminMode) {
       if (!membership || !membership.subsidiary_id) throw new Error("Your employee appointment has no verified subsidiary scope.");
       subsidiaryQuery = subsidiaryQuery.eq("id", membership.subsidiary_id);
     }
@@ -4608,10 +4609,10 @@ async function loadCorporateRegistry(user, portal = "ceo", membership = null) {
     const returnedCodes = items.map(item => item.code);
     const expectedCodesPresent = order.every(code => returnedCodes.includes(code));
     const noDuplicateCodes = new Set(returnedCodes).size === returnedCodes.length;
-    if (portal === "ceo" && (items.length !== 9 || !expectedCodesPresent || !noDuplicateCodes || items.some(item => order.includes(item.code) && item.status !== "active"))) {
+    if ((portal === "ceo" || groupAdminMode) && (items.length !== 9 || !expectedCodesPresent || !noDuplicateCodes || items.some(item => order.includes(item.code) && item.status !== "active"))) {
       throw new Error("The CEO corporate registry is missing one or more approved baseline subsidiaries, contains duplicate codes, or has an inactive baseline subsidiary.");
     }
-    if (portal === "employee" && (items.length !== 1 || items[0].id !== membership.subsidiary_id || items[0].status !== "active" || !order.includes(items[0].code))) {
+    if (portal === "employee" && !groupAdminMode && (items.length !== 1 || items[0].id !== membership.subsidiary_id || items[0].status !== "active" || !order.includes(items[0].code))) {
       throw new Error("Your assigned subsidiary could not be verified as one active OGH business unit.");
     }
     const icons = {CAPITAL_MARKETS:"📈",FINANCIAL_SERVICES:"🏦",TECHNOLOGIES:"💻",ENERGY:"⚡",AGRI_VENTURES:"🌱",HEALTHCARE:"🏥",INFRASTRUCTURE:"🏗️",MEDIA:"🎥",INSURANCE:"🛡️"};
@@ -4627,20 +4628,20 @@ async function loadCorporateRegistry(user, portal = "ceo", membership = null) {
     document.getElementById("executiveRegistrySummary").textContent =
       items.length + " active subsidiary register entries. Database status does not establish legal incorporation or licensing.";
     count.textContent = String(items.length);
-    countStatus.textContent = portal === "ceo" ? active + " active subsidiary register entries · 0 planned entries" : active + " active subsidiary register entry";
+    countStatus.textContent = (portal === "ceo" || groupAdminMode) ? active + " active subsidiary register entries · 0 planned entries" : active + " active subsidiary register entry";
     const safe = value => String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
     const visualPositions = {AGRI_VENTURES:"0% 0%",CAPITAL_MARKETS:"100% 0%",ENERGY:"0% 33.333%",FINANCIAL_SERVICES:"100% 33.333%",HEALTHCARE:"0% 66.667%",INFRASTRUCTURE:"100% 66.667%",MEDIA:"0% 100%",TECHNOLOGIES:"100% 100%"};
     const subsidiaryCards = items.map(x=>'<article class="sub-card" data-subsidiary-id="'+safe(x.id)+'" data-subsidiary-code="'+safe(x.code)+'"><div class="sub-visual" role="img" aria-label="'+safe(x.name)+' industry photograph" style="'+(x.code==="INSURANCE"?'background-image:linear-gradient(0deg,rgba(5,14,27,.6),rgba(5,14,27,.08)),url("./ogh-insurance-cinematic.webp?v=3");background-size:cover;background-position:center;':'background-position:'+visualPositions[x.code])+'">'+'</div><div class="sub-card-content"><div class="sub-card-heading"><span class="sub-icon">'+(icons[x.code]||"🏢")+'</span><h3>'+safe(x.name)+'</h3></div><p>'+safe(x.description||descriptions[x.code]||"Registered OGH portfolio entry.")+'</p><span class="sub-status">'+safe(x.status)+'</span><p class="metric-status">Registry code: '+safe(x.code)+'</p>'+(x.code==="INSURANCE"&&portal==="ceo"?'<button type="button" class="workspace-open-button" data-enter-insurance aria-label="Open OGH Insurance CEO workspace">Open Insurance Command Centre <span aria-hidden="true">↗</span></button>':'<button type="button" class="workspace-open-button" data-enter-subsidiary aria-label="Open dedicated subsidiary dashboard">Open subsidiary workspace <span aria-hidden="true">↗</span></button>')+'</div></article>').join("");
     grid.innerHTML = subsidiaryCards;
     applyOGHInsuranceAssetVisual(grid);
     const plannedInsuranceCard = '<article class="sub-card" data-subsidiary-code="INSURANCE"><div class="sub-visual" role="img" aria-label="OGH Insurance cinematic insurance planning image" style="background-image:linear-gradient(0deg,rgba(5,14,27,.6),rgba(5,14,27,.08)),url("./ogh-insurance-cinematic.webp?v=3");background-size:cover;background-position:center;"></div><div class="sub-card-content"><div class="sub-card-heading"><span class="sub-icon">🛡️</span><h3>OGH Insurance</h3></div><p>Dedicated insurance-sector planning workspace covering business model, regulatory readiness, product strategy, underwriting and claims design, risk, capital and future performance controls.</p><span class="sub-status">ACTIVE INTERNAL ENTITY · REGISTER FALLBACK</span><p class="metric-status">Portfolio code: INSURANCE · fallback card only if register record is unavailable</p><button type="button" class="workspace-open-button" data-enter-insurance aria-label="Open OGH Insurance CEO planning workspace">Open Insurance Command Centre <span aria-hidden="true">↗</span></button></div></article>';
-    if (portal === "ceo" && !items.some(x=>x.code==="INSURANCE")) grid.insertAdjacentHTML("beforeend", plannedInsuranceCard);
+    if ((portal === "ceo" || groupAdminMode) && !items.some(x=>x.code==="INSURANCE")) grid.insertAdjacentHTML("beforeend", plannedInsuranceCard);
     document.getElementById("structureCompanyName").textContent = company.data.legal_name;
     document.getElementById("structureCompanyStatus").textContent = "Company status: " + company.data.status;
     document.getElementById("structureCompanyId").textContent = "Company record: " + company.data.id;
     document.getElementById("structureRegistryBadge").textContent = "Supabase verified · read-only";
     document.getElementById("structureSubsidiaryTotal").textContent = items.length + " group portfolio entities · " + items.length + " subsidiary register records";
-    document.getElementById("structureSubsidiaryGrid").innerHTML = subsidiaryCards + (portal === "ceo" && !items.some(x=>x.code==="INSURANCE") ? plannedInsuranceCard : "");
+    document.getElementById("structureSubsidiaryGrid").innerHTML = subsidiaryCards + ((portal === "ceo" || groupAdminMode) && !items.some(x=>x.code==="INSURANCE") ? plannedInsuranceCard : "");
     applyOGHInsuranceAssetVisual(document.getElementById("structureSubsidiaryGrid"));
     status.innerHTML = "<strong>Parent-company record verified:</strong> "+safe(company.data.legal_name)+" · "+items.length+" subsidiary register entries. OGH Insurance is recorded as active in the internal subsidiary register. Database status is not proof of legal incorporation, ownership or licensing.";
   } catch (error) {
@@ -5266,18 +5267,20 @@ async function activateVerifiedSession(user) {
     const companyId="6b643edf-ec87-49ef-aa30-07b698df8b95";
     let membershipQuery=client.from("memberships").select("id,role,status,subsidiary_id").eq("user_id",user.id).eq("company_id",companyId).eq("status","active");
     if(selectedPortal==="ceo") membershipQuery=membershipQuery.eq("role","owner").is("subsidiary_id",null);
-    else if(selectedPortal==="employee") membershipQuery=membershipQuery.in("role",["staff","manager","subsidiary_admin"]).not("subsidiary_id","is",null);
+    else if(selectedPortal==="employee") membershipQuery=membershipQuery.in("role",["staff","manager","subsidiary_admin","group_admin"]);
     const membershipResult=await membershipQuery.limit(1000);
     if(membershipResult.error) throw membershipResult.error;
     const memberships=Array.isArray(membershipResult.data)?membershipResult.data:[];
     const membership=memberships[0]||null;
-    if(selectedPortal==="employee" && new Set(memberships.map(item=>item.subsidiary_id).filter(Boolean)).size!==1) {
-      throw new Error("Employee access requires exactly one active subsidiary scope. Contact the OGH administrator to resolve multiple or missing appointments.");
+    const groupAdminMode=memberships.length===1&&memberships[0].role==="group_admin"&&memberships[0].subsidiary_id===null;
+    const invalidGroupAdminScope=memberships.some(item=>item.role==="group_admin"&&!groupAdminMode);
+    if(selectedPortal==="employee"&&!groupAdminMode&&(invalidGroupAdminScope||new Set(memberships.map(item=>item.subsidiary_id).filter(Boolean)).size!==1)) {
+      throw new Error("Employee access requires exactly one active subsidiary scope, or one parent-level group administrator appointment. Contact the OGH administrator to resolve the scope.");
     }
     if(!membership) {
       const denial={
         ceo:"CEO access denied. This portal is reserved for the verified parent-level OGH owner account.",
-        employee:"Employee access denied. An active staff, manager or subsidiary administrator appointment with an approved subsidiary scope is required.",
+        employee:"Employee access denied. An active staff, manager or subsidiary administrator appointment, or one parent-level group administrator appointment, is required.",
         stakeholder:"Stakeholder access denied. An active OGH stakeholder/viewer appointment is required."
       };
       throw new Error(denial[selectedPortal]||"No active appointment was found for this portal.");
@@ -6744,7 +6747,7 @@ document.getElementById("f2OfferingList")?.addEventListener("click",e=>{const ed
  let built=false;
  const safe=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  function canManage(){
-  return activePortalRole==="ceo" || (activePortalMembership?.role==="subsidiary_admin" && activePortalMembership?.subsidiary_id===activeSubsidiaryDashboardId);
+  return activePortalRole==="ceo" || activePortalMembership?.role==="group_admin" || (activePortalMembership?.role==="subsidiary_admin" && activePortalMembership?.subsidiary_id===activeSubsidiaryDashboardId);
  }
  function category(title){
   const t=String(title||"").toLowerCase();
@@ -6820,11 +6823,11 @@ document.getElementById("f2OfferingList")?.addEventListener("click",e=>{const ed
    built=true;
   }
   const manager=canManage();
-  const visible={overview:true,operations:true,people:true,finance:activePortalRole==="ceo",governance:manager};
+  const visible={overview:true,operations:true,people:true,finance:activePortalRole==="ceo"||activePortalMembership?.role==="group_admin",governance:manager};
   const nav=document.getElementById("oghSubsidiaryTabs");
   nav?.querySelectorAll("[data-ogh-tab]").forEach(button=>{button.hidden=!visible[button.dataset.oghTab];});
   const framework=root.querySelector("#subsidiaryFrameworkWorkspace");
-  if(framework)framework.hidden=activePortalRole!=="ceo";
+  if(framework)framework.hidden=activePortalRole!=="ceo"&&activePortalMembership?.role!=="group_admin";
   root.querySelectorAll("[data-open-unit-form]").forEach(el=>{el.hidden=!manager;});
   if(!manager)root.querySelectorAll("form[data-unit-create]").forEach(el=>{el.hidden=true;});
   const metricGrid=root.querySelector('[data-ogh-panel="overview"] .overview-grid');
