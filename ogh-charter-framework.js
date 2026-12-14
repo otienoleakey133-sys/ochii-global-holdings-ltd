@@ -128,8 +128,7 @@
  function activate(){
   if(typeof activePortalRole!=="undefined"&&activePortalRole==="ceo"&&client&&$("ceoOfficeView")?.classList.contains("active")){mount();load();}
  }
- const original=window.openDashboardView;
- if(typeof original==="function")window.openDashboardView=function(){const r=original.apply(this,arguments);if(arguments[0]==="ceoOfficeView")setTimeout(activate,180);return r;};
+ document.addEventListener("ogh:viewchange",e=>{if(e.detail?.viewId==="ceoOfficeView")setTimeout(activate,0);});
  document.addEventListener("click",e=>{if(e.target.closest('[data-ceo-jump="oghStructureWorkspace"]'))setTimeout(activate,220);});
  const host=$("oghStructureWorkspace");if(host&&typeof MutationObserver!=="undefined")new MutationObserver(activate).observe(host,{attributes:true,attributeFilter:["class","hidden","style"]});
  document.addEventListener("DOMContentLoaded",activate);setTimeout(activate,800);
