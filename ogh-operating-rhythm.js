@@ -130,7 +130,7 @@
  }
  function activate(){
   const host=$("oghStructureWorkspace");
-  if(typeof activePortalRole==="undefined"||activePortalRole!=="ceo"||!client||!host||!host.classList.contains("active"))return;
+  if(typeof activePortalRole==="undefined"||activePortalRole!=="ceo"||!client||!host||!$("ceoOfficeView")?.classList.contains("active"))return;
   mount();if(!loaded)load();
  }
  const original=window.openDashboardView;
