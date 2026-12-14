@@ -8,7 +8,7 @@
  const fmt=v=>v?new Date(v).toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"}):"Not recorded";
  const empty='<div class="oph-empty">No records are currently registered in this area.</div>';
  function mount(){
-  const host=$("ceoOfficeView");if(!host||$(ID))return;
+  const host=$("oghPolicyWorkspace");if(!host||$(ID))return;
   const s=document.createElement("section");s.id=ID;s.className="content-panel";
   s.innerHTML=[
    '<style>',
