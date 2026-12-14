@@ -4446,7 +4446,7 @@ document.addEventListener("click",async event=>{
  try{
   const sub=await client.from("subsidiaries").select("id").eq("company_id",companyId).eq("code","INSURANCE").single();
   if(sub.error)throw sub.error;
-  const id=sub.data.id;activeSubsidiaryDashboardId=id;await loadSubsidiaryFramework(id,"INSURANCE");
+  const id=sub.data.id;activeSubsidiaryDashboardId=id;await loadSubsidiaryFramework(id,"INSURANCE");await window.oghLoadSubsidiaryGovernance?.(id);
   const [d,p,m,b,a]=await Promise.all([
    client.from("departments").select("id,name,description,status").eq("company_id",companyId).eq("subsidiary_id",id).order("name"),
    client.from("projects").select("id,project_name,description,status,start_date,target_date").eq("company_id",companyId).eq("subsidiary_id",id).order("created_at",{ascending:false}),
@@ -4483,7 +4483,7 @@ document.addEventListener("click",async event=>{
  const id=card.dataset.subsidiaryId,code=card.dataset.subsidiaryCode;
  const name=card.querySelector("h3")?.textContent||"OGH Subsidiary";
  const description=card.querySelector(".sub-card-content > p")?.textContent||"Dedicated subsidiary workspace.";
- if(!id)return;activeSubsidiaryDashboardId=id;document.getElementById("oghInsuranceCommandWorkspace").hidden=true;document.getElementById("subsidiaryStandardWorkspace").hidden=false;if(activePortalRole==="ceo")await loadSubsidiaryFramework(id,code);await loadGovernance(id);
+ if(!id)return;activeSubsidiaryDashboardId=id;document.getElementById("oghInsuranceCommandWorkspace").hidden=true;document.getElementById("subsidiaryStandardWorkspace").hidden=false;if(activePortalRole==="ceo")await loadSubsidiaryFramework(id,code);await window.oghLoadSubsidiaryGovernance?.(id);
  document.getElementById("subsidiaryDashboardName").textContent=name;
  document.getElementById("subsidiaryDashboardDescription").textContent=description;
  document.getElementById("subsidiaryDashboardCode").textContent="Registry code: "+code;
@@ -6794,7 +6794,7 @@ document.getElementById("f2OfferingList")?.addEventListener("click",e=>{const ed
       }else if(group){group.appendChild(child);}
       else{panels.overview.appendChild(child);}
      });
-     el.remove();
+     panels.overview.appendChild(el);
      return;
     }
     if(el.classList.contains("section-heading")&&/subsidiary overview/i.test(el.textContent)){panels.overview.appendChild(el);return;}
@@ -6823,7 +6823,7 @@ document.getElementById("f2OfferingList")?.addEventListener("click",e=>{const ed
   nav?.querySelectorAll("[data-ogh-tab]").forEach(button=>{button.hidden=!visible[button.dataset.oghTab];});
   const framework=root.querySelector("#subsidiaryFrameworkWorkspace");
   if(framework)framework.hidden=activePortalRole!=="ceo";
-  root.querySelectorAll("#subsidiaryStandardWorkspace [data-open-unit-form],#subsidiaryStandardWorkspace form[data-unit-create]").forEach(el=>{el.hidden=!manager;});
+  root.querySelectorAll("[data-open-unit-form],form[data-unit-create]").forEach(el=>{el.hidden=!manager;});
   const active=root.querySelector("#oghSubsidiaryTabs [data-ogh-tab]:not([hidden])");
   if(active&&active.getAttribute("aria-selected")!=="true")active.click();
   const gov=root.querySelector("#oghSubsidiaryGovernancePanel");
