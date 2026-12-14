@@ -2466,6 +2466,13 @@ button { font-size:12px; }
       <p id="welcomeUser"></p>
     </section>
 
+    <section id="employeeCorrectiveActions" class="content-panel" data-required-role="employee" hidden>
+      <div class="section-heading"><h2>My assigned actions</h2><span>Private employee workspace</span></div>
+      <p class="finance-hint">Only corrective actions assigned to your active OGH membership appear here. Start work and submit completion evidence for independent management verification.</p>
+      <div id="employeeCorrectiveActionList" class="policy-list"><div class="policy-empty">Loading your assigned actions…</div></div>
+      <p class="policy-message" id="employeeCorrectiveActionMessage" aria-live="polite"></p>
+    </section>
+
     <section id="executiveHero" class="executive-hero" aria-label="Ochii Global Holdings executive command centre">
       <div class="hero-photo-actions">
         <button id="heroPhotoChoose" class="hero-photo-button" type="button" aria-label="Choose or change Executive dashboard background"><span class="plus" aria-hidden="true">＋</span> Change photo</button>
@@ -3695,7 +3702,10 @@ button { font-size:12px; }
   <button class="active" data-pol-tab="policies" type="button">Policies</button>
   <button data-pol-tab="risks" type="button">Enterprise risks</button>
   <button data-pol-tab="controls" type="button">Internal controls</button>
+  <button data-pol-tab="risklinks" type="button">Risk-control links</button>
   <button data-pol-tab="assessments" type="button">Control tests</button>
+  <button data-pol-tab="actions" type="button">Corrective actions</button>
+  <button data-pol-tab="followups" type="button">Follow-up queue</button>
  </div>
  <section class="policy-panel active" data-pol-panel="policies">
   <h3>Corporate policy register</h3>
@@ -3726,6 +3736,7 @@ button { font-size:12px; }
   <p class="finance-hint">Likelihood and impact are entered on a 1–5 scale. Scores are calculated by the database; no risk-band thresholds are assumed.</p>
   <form id="polRiskForm" class="policy-form"><input type="hidden" name="id">
    <div class="policy-grid">
+    <label>Scope<select name="subsidiary_id" id="polRiskSubsidiary"><option value="">Group level</option></select></label>
     <label>Risk code<input name="risk_code" maxlength="60" required></label>
     <label>Risk title<input name="title" maxlength="180" required></label>
     <label>Category<select name="category" required><option value="">Choose category</option><option value="strategic">Strategic</option><option value="financial">Financial</option><option value="operational">Operational</option><option value="legal_regulatory">Legal &amp; regulatory</option><option value="technology_cyber">Technology &amp; cyber</option><option value="people">People</option><option value="health_safety">Health &amp; safety</option><option value="reputational">Reputational</option><option value="environmental">Environmental</option><option value="other">Other</option></select></label>
@@ -3752,6 +3763,7 @@ button { font-size:12px; }
   <h3>Internal control register</h3>
   <form id="polControlForm" class="policy-form"><input type="hidden" name="id">
    <div class="policy-grid">
+    <label>Scope<select name="subsidiary_id" id="polControlSubsidiary"><option value="">Group level</option></select></label>
     <label>Control code<input name="control_code" maxlength="60" required></label>
     <label>Control title<input name="title" maxlength="180" required></label>
     <label>Control type<select name="control_type" required><option value="">Choose type</option><option value="preventive">Preventive</option><option value="detective">Detective</option><option value="corrective">Corrective</option><option value="directive">Directive</option></select></label>
@@ -3769,6 +3781,17 @@ button { font-size:12px; }
    <p class="policy-message" id="polControlMsg"></p>
   </form>
   <div id="polControlList" class="policy-list"></div>
+ </section>
+ <section class="policy-panel" data-pol-panel="risklinks" hidden>
+  <h3>Risk-to-control relationships</h3><p class="finance-hint">Connect a registered risk to a control that prevents, detects, mitigates or supports its treatment. Group-level records can only link to group-level records; subsidiary records must share the same subsidiary.</p>
+  <form id="polRiskLinkForm" class="policy-form"><input type="hidden" name="id"><div class="policy-grid">
+   <label>Risk<select name="risk_id" id="polLinkRisk" required><option value="">Select a risk</option></select></label>
+   <label>Control<select name="control_id" id="polLinkControl" required><option value="">Select a control</option></select></label>
+   <label>Relationship<select name="relationship_type" required><option value="mitigates">Mitigates</option><option value="prevents">Prevents</option><option value="detects">Detects</option><option value="supports">Supports</option></select></label>
+   <label>Status<select name="status"><option value="active">Active</option><option value="inactive">Inactive</option></select></label>
+  </div><label>Rationale<textarea name="rationale" rows="2"></textarea></label>
+  <button class="primary-btn" type="submit">Save risk-control relationship</button><button class="secondary-btn" id="polRiskLinkClear" type="button">Clear</button><p class="policy-message" id="polRiskLinkMsg"></p></form>
+  <div id="polRiskLinkList" class="policy-list"></div>
  </section>
  <section class="policy-panel" data-pol-panel="assessments" hidden>
   <h3>Control assessment history</h3>
@@ -3790,13 +3813,37 @@ button { font-size:12px; }
   </form>
   <div id="polAssessmentList" class="policy-list"></div>
  </section>
+ <section class="policy-panel" data-pol-panel="actions" hidden>
+  <h3>Corrective-action register</h3><p class="finance-hint">Create actions from a risk, control or a partially effective / ineffective control assessment. Completion requires a summary and evidence reference. Closure requires a different authorised verifier and verification notes. Closed records are immutable.</p>
+  <form id="polActionForm" class="policy-form"><input type="hidden" name="id"><div class="policy-grid">
+   <label>Action reference<input name="action_code" maxlength="60" required></label><label>Action title<input name="title" maxlength="180" required></label>
+   <label>Source assessment<select name="source_assessment_id" id="polActionAssessment"><option value="">No assessment selected</option></select></label>
+   <label>Source control<select name="source_control_id" id="polActionControl"><option value="">No control selected</option></select></label>
+   <label>Related risk<select name="risk_id" id="polActionRisk"><option value="">No risk selected</option></select></label>
+   <label>Assigned member user ID<input name="assigned_to_user_id" maxlength="36" placeholder="Optional — active member in this scope"></label>
+   <label>Priority<select name="priority"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option><option value="critical">Critical</option></select></label>
+   <label>Target date<input name="target_date" type="date" required></label>
+   <label>Workflow status<select name="status"><option value="open">Open</option><option value="in_progress">In progress</option><option value="pending_verification">Pending verification</option><option value="closed">Closed</option><option value="cancelled">Cancelled</option></select></label>
+  </div>
+  <label>Finding<textarea name="finding" rows="2"></textarea></label><label>Root cause<textarea name="root_cause" rows="2"></textarea></label>
+  <label>Required action<textarea name="required_action" rows="3" required></textarea></label><label>Expected outcome<textarea name="expected_outcome" rows="2"></textarea></label>
+  <label>Completion summary<textarea name="completion_summary" rows="2"></textarea></label><label>Completion evidence reference<input name="completion_evidence_reference" maxlength="240"></label>
+  <label>Independent verification notes<textarea name="verification_notes" rows="2"></textarea></label>
+  <button class="primary-btn" type="submit">Save corrective action</button><button class="secondary-btn" id="polActionClear" type="button">Clear</button><p class="policy-message" id="polActionMsg"></p></form>
+  <div id="polActionList" class="policy-list"></div>
+ </section>
+ <section class="policy-panel" data-pol-panel="followups" hidden>
+  <h3>Management follow-up queue</h3>
+  <p class="finance-hint">This queue is derived from recorded control assessments marked partially effective or ineffective. It highlights follow-up needs only; it is not a corrective-action register and does not imply that remediation has been assigned, completed or independently verified.</p>
+  <div id="polFollowupList" class="policy-list"><div class="policy-empty">Load the governance registers to calculate follow-ups.</div></div>
+ </section>
  <div id="polWorkspaceStatus" class="content-panel"><h3>Connecting to governance registers…</h3><p>Access is checked through the authenticated CEO session and existing Supabase row-level security.</p></div>
 </section>
 
     
 <section id="oghStructureWorkspace" class="structure-workspace">
  <div class="section-heading"><h2>Subsidiary &amp; Department Structure</h2><span>F1_STRUCTURE · Corporate Foundation</span></div>
- <p class="subtext">Group-level view of the eight registered subsidiaries, their operating profiles and department structures. A subsidiary's database registry status is not proof of incorporation or commercial operation.</p>
+ <p class="subtext">Group-level view of the nine registered subsidiaries, their operating profiles and department structures. A subsidiary's database registry status is not proof of incorporation or commercial operation.</p>
  <div class="structure-lock"><strong>Live structure writes are currently locked.</strong><span>Review screens are connected to OGH records. Creating or updating subsidiary profiles and department records remains blocked while production workflows are disabled.</span></div>
  <div class="structure-kpis">
   <article class="overview-card"><div class="metric-value" id="strKpiSubs">—</div><div class="metric-label">Registered subsidiaries</div></article>
@@ -4266,6 +4313,7 @@ function showDashboard(user, profile) {
   const topSubtitle=document.querySelector(".top-brand small");
   if(topSubtitle)topSubtitle.textContent=activePortalRole==="public"?"Public Information Centre":activePortalRole==="stakeholder"?"Stakeholder Portal":activePortalRole==="employee"&&activePortalMembership?.role==="group_admin"?"Group Administration Portal":"Executive Command Centre";
   applyPortalNavigation(activePortalRole);
+  if(activePortalRole==="employee")loadEmployeeCorrectiveActions();
   openDashboardView(activePortalRole==="public"?"publicView":activePortalRole==="stakeholder"?"stakeholderView":"homeView");
 }
 
@@ -6340,7 +6388,7 @@ document.getElementById("grRefreshButton")?.addEventListener("click",loadGroupRe
 
 
 /* OGH CEO GOVERNANCE, RISK & INTERNAL CONTROLS */
-let policyData={policies:[],risks:[],controls:[],assessments:[]};
+let policyData={policies:[],risks:[],controls:[],assessments:[],subsidiaries:[],links:[],actions:[],actionEvents:[]};
 function policyMsg(id,message,error=false){const e=document.getElementById(id);if(e){e.textContent=message;e.style.color=error?"#ffaaaa":"var(--gold)";}}
 function policyWriteOK(id){
  if(!OGH_PRODUCTION_WORKFLOWS_ENABLED){policyMsg(id,"Safety lock active: no governance record was changed. Live production workflows remain disabled.",true);return false;}
@@ -6350,10 +6398,16 @@ function policyWriteOK(id){
 function policyValues(form){return Object.fromEntries(new FormData(form).entries());}
 function policyReset(form){form.reset();if(form.elements.id)form.elements.id.value="";if(form.elements.version_label)form.elements.version_label.value="1.0";}
 function policyText(v){return String(v??"").trim()||null;}
+function policyScopeName(id){return id?policyData.subsidiaries.find(x=>x.id===id)?.name||"Subsidiary":"Group level";}
+function policyScopeOptions(){["polRiskSubsidiary","polControlSubsidiary"].forEach(id=>{const el=document.getElementById(id);if(!el)return;const old=el.value;el.innerHTML='<option value="">Group level</option>'+policyData.subsidiaries.map(x=>'<option value="'+finSafe(x.id)+'">'+finSafe(x.name)+'</option>').join("");if(policyData.subsidiaries.some(x=>x.id===old))el.value=old;});}
 function policySelectControl(){
- const el=document.getElementById("polAssessmentControl");if(!el)return;
- const old=el.value;el.innerHTML='<option value="">Select a registered control</option>'+policyData.controls.map(c=>'<option value="'+finSafe(c.id)+'">'+finSafe(c.control_code+" · "+c.title)+'</option>').join("");
- if(policyData.controls.some(c=>c.id===old))el.value=old;
+ const fill=(id,placeholder,rows,label)=>{const el=document.getElementById(id);if(!el)return;const old=el.value;el.innerHTML='<option value="">'+placeholder+'</option>'+rows.map(x=>'<option value="'+finSafe(x.id)+'">'+finSafe(label(x))+'</option>').join("");if(rows.some(x=>x.id===old))el.value=old;};
+ fill("polAssessmentControl","Select a registered control",policyData.controls,c=>c.control_code+" · "+c.title+" · "+policyScopeName(c.subsidiary_id));
+ fill("polLinkRisk","Select a risk",policyData.risks,r=>r.risk_code+" · "+r.title+" · "+policyScopeName(r.subsidiary_id));
+ fill("polLinkControl","Select a control",policyData.controls,c=>c.control_code+" · "+c.title+" · "+policyScopeName(c.subsidiary_id));
+ fill("polActionAssessment","No assessment selected",policyData.assessments.filter(a=>["partially_effective","ineffective"].includes(a.outcome)),a=>(policyData.controls.find(c=>c.id===a.control_id)?.control_code||"Control")+" · "+a.outcome.replace(/_/g," ")+" · "+finDate(a.assessment_date));
+ fill("polActionRisk","No risk selected",policyData.risks,r=>r.risk_code+" · "+r.title+" · "+policyScopeName(r.subsidiary_id));
+ fill("polActionControl","No control selected",policyData.controls,c=>c.control_code+" · "+c.title+" · "+policyScopeName(c.subsidiary_id));
 }
 async function loadPolicyWorkspace(){
  const status=document.getElementById("polWorkspaceStatus");if(!status||activePortalRole!=="ceo"||!client)return;
@@ -6363,10 +6417,15 @@ async function loadPolicyWorkspace(){
    client.from("ogh_corporate_policies").select("*").eq("company_id",FIN_COMPANY).order("updated_at",{ascending:false}),
    client.from("ogh_enterprise_risks").select("*").eq("company_id",FIN_COMPANY).order("updated_at",{ascending:false}),
    client.from("ogh_internal_controls").select("*").eq("company_id",FIN_COMPANY).order("updated_at",{ascending:false}),
-   client.from("ogh_control_assessments").select("*").eq("company_id",FIN_COMPANY).order("assessment_date",{ascending:false}).limit(150)
+   client.from("ogh_control_assessments").select("*").eq("company_id",FIN_COMPANY).order("assessment_date",{ascending:false}).limit(150),
+   client.from("subsidiaries").select("id,name,code").eq("company_id",FIN_COMPANY).order("name"),
+   client.from("ogh_risk_control_links").select("*").eq("company_id",FIN_COMPANY).order("created_at",{ascending:false}),
+   client.from("ogh_corrective_actions").select("*").eq("company_id",FIN_COMPANY).order("target_date"),
+   client.from("ogh_corrective_action_events").select("*").eq("company_id",FIN_COMPANY).order("created_at",{ascending:false}).limit(250)
   ]);
   results.forEach(x=>{if(x.error)throw x.error;});
-  policyData={policies:results[0].data||[],risks:results[1].data||[],controls:results[2].data||[],assessments:results[3].data||[]};
+  policyData={policies:results[0].data||[],risks:results[1].data||[],controls:results[2].data||[],assessments:results[3].data||[],subsidiaries:results[4].data||[],links:results[5].data||[],actions:results[6].data||[],actionEvents:results[7].data||[]};
+  policyScopeOptions();
   policyRender();
   status.innerHTML="<h3>Governance registers loaded</h3><p>All displayed records are read from OGH Supabase registers. Empty registers remain empty.</p>";
  }catch(err){
@@ -6385,6 +6444,14 @@ function policyRender(){
  document.getElementById("polControlList").innerHTML=d.controls.length?d.controls.map(c=>'<article class="policy-record"><div class="policy-record-head"><div><h4>'+finSafe(c.control_code+" · "+c.title)+'</h4><p>'+finSafe(c.control_type)+' · '+finSafe(c.frequency.replace(/_/g," "))+' · Owner: '+finSafe(c.control_owner||"Not assigned")+'</p></div><span class="policy-pill">'+finSafe(c.implementation_status.replace(/_/g," "))+'</span></div><p>'+finSafe(c.control_objective||c.description||"No objective recorded.")+'</p><p>Last tested: '+finSafe(finDate(c.last_tested_on))+' · Next test: '+finSafe(finDate(c.next_test_due))+'</p><button type="button" data-pol-edit-control="'+finSafe(c.id)+'">Edit record</button><button type="button" data-pol-assess-control="'+finSafe(c.id)+'">Record test</button></article>').join(""):'<div class="policy-empty">No internal controls have been registered.</div>';
  const controlName=id=>d.controls.find(c=>c.id===id)?.control_code||"Control";
  document.getElementById("polAssessmentList").innerHTML=d.assessments.length?d.assessments.map(a=>'<article class="policy-record"><div class="policy-record-head"><div><h4>'+finSafe(controlName(a.control_id))+' · '+finSafe(finDate(a.assessment_date))+'</h4><p>'+finSafe(a.test_method)+' · Sample size: '+finSafe(a.sample_size??"Not recorded")+'</p></div><span class="policy-pill">'+finSafe(a.outcome.replace(/_/g," "))+'</span></div><p>'+finSafe(a.findings||"No findings recorded.")+'</p><p>Evidence: '+finSafe(a.evidence_reference||"Not linked")+' · Remediation due: '+finSafe(finDate(a.remediation_due_date))+'</p></article>').join(""):'<div class="policy-empty">No control assessments have been recorded.</div>';
+ const linkName=id=>d.risks.find(x=>x.id===id)?.risk_code||"Risk";
+ const controlLabel=id=>d.controls.find(x=>x.id===id)?.control_code||"Control";
+ document.getElementById("polRiskLinkList").innerHTML=d.links.length?d.links.map(x=>'<article class="policy-record"><div class="policy-record-head"><div><h4>'+finSafe(linkName(x.risk_id))+' ↔ '+finSafe(controlLabel(x.control_id))+'</h4><p>'+finSafe(policyScopeName(x.subsidiary_id))+' · '+finSafe(x.relationship_type)+' · '+finSafe(x.rationale||"No rationale recorded.")+'</p></div><span class="policy-pill">'+finSafe(x.status)+'</span></div><button type="button" data-pol-edit-link="'+finSafe(x.id)+'">Edit relationship</button></article>').join(""):'<div class="policy-empty">No risk-control relationships have been recorded.</div>';
+ const actionEventsById={};d.actionEvents.forEach(ev=>(actionEventsById[ev.action_id]??=[]).push(ev));
+ document.getElementById("polActionList").innerHTML=d.actions.length?d.actions.map(a=>{const history=(actionEventsById[a.id]||[]).slice(0,4);return '<article class="policy-record"><div class="policy-record-head"><div><h4>'+finSafe(a.action_code+' · '+a.title)+'</h4><p>'+finSafe(policyScopeName(a.subsidiary_id))+' · '+finSafe(a.priority)+' priority · Target '+finSafe(finDate(a.target_date))+'</p></div><span class="policy-pill">'+finSafe(a.status.replace(/_/g," "))+'</span></div><p>'+finSafe(a.required_action)+'</p><p>Finding: '+finSafe(a.finding||"Not recorded")+' · Root cause: '+finSafe(a.root_cause||"Not recorded")+'</p><p>Completion evidence: '+finSafe(a.completion_evidence_reference||"Not submitted")+' · Independent verifier: '+(a.verified_by?"Recorded":"Not yet verified")+'</p>'+(a.status!=="closed"?'<button type="button" data-pol-edit-action="'+finSafe(a.id)+'">Open / update action</button>':'<p>Closed and locked from further editing.</p>')+(history.length?'<div class="policy-history"><strong>Recent history</strong>'+history.map(ev=>'<p>'+finSafe(ev.event_type.replace(/_/g," "))+' · '+finSafe(finDate(ev.created_at))+' · '+finSafe((ev.changed_fields||[]).join(", ")||"Record created")+'</p>').join("")+'</div>':'')+'</article>';}).join(""):'<div class="policy-empty">No corrective actions have been registered.</div>';
+ const followups=d.assessments.filter(a=>["partially_effective","ineffective"].includes(a.outcome)).sort((a,b)=>String(a.remediation_due_date||"9999-12-31").localeCompare(String(b.remediation_due_date||"9999-12-31")));
+ const today=new Date();today.setHours(0,0,0,0);
+ document.getElementById("polFollowupList").innerHTML=followups.length?followups.map(a=>{const due=a.remediation_due_date?new Date(a.remediation_due_date+"T00:00:00"):null;const overdue=due&&due<today;const dueLabel=due?finDate(a.remediation_due_date):"Due date not recorded";const flag=overdue?"Due date passed":due?"Follow-up date set":"Date required";return '<article class="policy-record"><div class="policy-record-head"><div><h4>'+finSafe(controlName(a.control_id))+' · '+finSafe(a.outcome.replace(/_/g," "))+'</h4><p>Assessment: '+finSafe(finDate(a.assessment_date))+' · '+finSafe(a.test_method)+'</p></div><span class="policy-pill">'+finSafe(flag)+'</span></div><p>'+finSafe(a.findings||"No findings recorded.")+'</p><p>Remediation due: '+finSafe(dueLabel)+' · Evidence: '+finSafe(a.evidence_reference||"Not linked")+'</p><button type="button" data-pol-followup-control="'+finSafe(a.control_id)+'">Open control record</button></article>';}).join(""):'<div class="policy-empty">No recorded assessments currently indicate a remediation follow-up.</div>';
  policySelectControl();
 }
 function policyEdit(formId,row){
@@ -6399,9 +6466,14 @@ document.addEventListener("click",e=>{
  const er=e.target.closest("[data-pol-edit-risk]");if(er){policyEdit("polRiskForm",policyData.risks.find(x=>x.id===er.dataset.polEditRisk));document.querySelector('[data-pol-tab="risks"]').click();return;}
  const ec=e.target.closest("[data-pol-edit-control]");if(ec){policyEdit("polControlForm",policyData.controls.find(x=>x.id===ec.dataset.polEditControl));document.querySelector('[data-pol-tab="controls"]').click();return;}
  const at=e.target.closest("[data-pol-assess-control]");if(at){document.querySelector('[data-pol-tab="assessments"]').click();document.getElementById("polAssessmentControl").value=at.dataset.polAssessControl;document.getElementById("polAssessmentForm").scrollIntoView({behavior:"smooth",block:"start"});}
+ const el=e.target.closest("[data-pol-edit-link]");if(el){policyEdit("polRiskLinkForm",policyData.links.find(x=>x.id===el.dataset.polEditLink));document.querySelector('[data-pol-tab="risklinks"]').click();return;}
+ const act=e.target.closest("[data-pol-edit-action]");if(act){policyEdit("polActionForm",policyData.actions.find(x=>x.id===act.dataset.polEditAction));document.querySelector('[data-pol-tab="actions"]').click();return;}
+ const fq=e.target.closest("[data-pol-followup-control]");if(fq){const row=policyData.controls.find(x=>x.id===fq.dataset.polFollowupControl);if(row){policyEdit("polControlForm",row);document.querySelector('[data-pol-tab="controls"]').click();}}
 });
 document.getElementById("polPolicyClear")?.addEventListener("click",()=>policyReset(document.getElementById("polPolicyForm")));
 document.getElementById("polRiskClear")?.addEventListener("click",()=>policyReset(document.getElementById("polRiskForm")));
+document.getElementById("polRiskLinkClear")?.addEventListener("click",()=>policyReset(document.getElementById("polRiskLinkForm")));
+document.getElementById("polActionClear")?.addEventListener("click",()=>policyReset(document.getElementById("polActionForm")));
 document.getElementById("polControlClear")?.addEventListener("click",()=>policyReset(document.getElementById("polControlForm")));
 document.getElementById("polPolicyForm")?.addEventListener("submit",async e=>{
  e.preventDefault();if(!policyWriteOK("polPolicyMsg"))return;
@@ -6413,22 +6485,76 @@ document.getElementById("polRiskForm")?.addEventListener("submit",async e=>{
  e.preventDefault();if(!policyWriteOK("polRiskMsg"))return;
  const f=e.currentTarget,v=policyValues(f),rl=v.residual_likelihood?Number(v.residual_likelihood):null,ri=v.residual_impact?Number(v.residual_impact):null;
  if((rl===null)!==(ri===null)){policyMsg("polRiskMsg","Enter both residual likelihood and residual impact, or leave both unassessed.",true);return;}
- const p={company_id:FIN_COMPANY,risk_code:v.risk_code.trim(),title:v.title.trim(),category:v.category,description:v.description.trim(),causes:policyText(v.causes),potential_impact:policyText(v.potential_impact),inherent_likelihood:Number(v.inherent_likelihood),inherent_impact:Number(v.inherent_impact),treatment_strategy:v.treatment_strategy||null,treatment_plan:policyText(v.treatment_plan),residual_likelihood:rl,residual_impact:ri,status:v.status,risk_owner:policyText(v.risk_owner),next_review_date:v.next_review_date||null,notes:policyText(v.notes)};
+ const p={company_id:FIN_COMPANY,subsidiary_id:v.subsidiary_id||null,risk_code:v.risk_code.trim(),title:v.title.trim(),category:v.category,description:v.description.trim(),causes:policyText(v.causes),potential_impact:policyText(v.potential_impact),inherent_likelihood:Number(v.inherent_likelihood),inherent_impact:Number(v.inherent_impact),treatment_strategy:v.treatment_strategy||null,treatment_plan:policyText(v.treatment_plan),residual_likelihood:rl,residual_impact:ri,status:v.status,risk_owner:policyText(v.risk_owner),next_review_date:v.next_review_date||null,notes:policyText(v.notes)};
  try{const r=v.id?await client.from("ogh_enterprise_risks").update(p).eq("company_id",FIN_COMPANY).eq("id",v.id):await client.from("ogh_enterprise_risks").insert(p);if(r.error)throw r.error;policyReset(f);policyMsg("polRiskMsg","Risk record saved. Scores are calculated by the database.");await loadPolicyWorkspace();}catch(x){policyMsg("polRiskMsg",x.message||"Save failed.",true);}
 });
 document.getElementById("polControlForm")?.addEventListener("submit",async e=>{
  e.preventDefault();if(!policyWriteOK("polControlMsg"))return;
- const f=e.currentTarget,v=policyValues(f),p={company_id:FIN_COMPANY,control_code:v.control_code.trim(),title:v.title.trim(),control_objective:v.control_objective.trim(),description:v.description.trim(),control_type:v.control_type,frequency:v.frequency,control_owner:policyText(v.control_owner),implementation_status:v.implementation_status,evidence_reference:policyText(v.evidence_reference),last_tested_on:v.last_tested_on||null,next_test_due:v.next_test_due||null,notes:policyText(v.notes)};
+ const f=e.currentTarget,v=policyValues(f),p={company_id:FIN_COMPANY,subsidiary_id:v.subsidiary_id||null,control_code:v.control_code.trim(),title:v.title.trim(),control_objective:v.control_objective.trim(),description:v.description.trim(),control_type:v.control_type,frequency:v.frequency,control_owner:policyText(v.control_owner),implementation_status:v.implementation_status,evidence_reference:policyText(v.evidence_reference),last_tested_on:v.last_tested_on||null,next_test_due:v.next_test_due||null,notes:policyText(v.notes)};
  if(p.last_tested_on&&p.next_test_due&&p.next_test_due<p.last_tested_on){policyMsg("polControlMsg","Next test due cannot precede the last tested date.",true);return;}
  try{const r=v.id?await client.from("ogh_internal_controls").update(p).eq("company_id",FIN_COMPANY).eq("id",v.id):await client.from("ogh_internal_controls").insert(p);if(r.error)throw r.error;policyReset(f);policyMsg("polControlMsg","Control record saved.");await loadPolicyWorkspace();}catch(x){policyMsg("polControlMsg",x.message||"Save failed.",true);}
 });
+document.getElementById("polRiskLinkForm")?.addEventListener("submit",async e=>{
+ e.preventDefault();if(!policyWriteOK("polRiskLinkMsg"))return;
+ const f=e.currentTarget,v=policyValues(f),risk=policyData.risks.find(x=>x.id===v.risk_id);
+ if(!risk){policyMsg("polRiskLinkMsg","Select a valid risk.",true);return;}
+ const p={company_id:FIN_COMPANY,subsidiary_id:risk.subsidiary_id||null,risk_id:v.risk_id,control_id:v.control_id,relationship_type:v.relationship_type,rationale:v.rationale.trim(),status:v.status||"active"};
+ try{const r=v.id?await client.from("ogh_risk_control_links").update(p).eq("company_id",FIN_COMPANY).eq("id",v.id):await client.from("ogh_risk_control_links").insert(p);if(r.error)throw r.error;policyReset(f);policyMsg("polRiskLinkMsg","Risk-control relationship saved.");await loadPolicyWorkspace();}catch(x){policyMsg("polRiskLinkMsg",x.message||"Save failed.",true);}
+});
+document.getElementById("polActionForm")?.addEventListener("submit",async e=>{
+ e.preventDefault();if(!policyWriteOK("polActionMsg"))return;
+ const f=e.currentTarget,v=policyValues(f);
+ try{
+  let r;
+  if(v.id){
+   const p={status:v.status,assigned_to_user_id:policyText(v.assigned_to_user_id),completion_summary:policyText(v.completion_summary),completion_evidence_reference:policyText(v.completion_evidence_reference),verification_notes:policyText(v.verification_notes)};
+   r=await client.from("ogh_corrective_actions").update(p).eq("company_id",FIN_COMPANY).eq("id",v.id);
+  }else{
+   const assessment=policyData.assessments.find(x=>x.id===v.source_assessment_id);
+   const risk=policyData.risks.find(x=>x.id===v.risk_id);
+   const control=assessment?policyData.controls.find(x=>x.id===assessment.control_id):(policyData.controls.find(x=>x.id===v.source_control_id)||null);
+   const scope=assessment?assessment.subsidiary_id:(control?control.subsidiary_id:(risk?.subsidiary_id||null));
+   const p={company_id:FIN_COMPANY,subsidiary_id:scope,action_code:v.action_code.trim(),title:v.title.trim(),finding:v.finding.trim(),root_cause:v.root_cause.trim(),required_action:v.required_action.trim(),expected_outcome:v.expected_outcome.trim(),priority:v.priority,status:"open",target_date:v.target_date,source_assessment_id:v.source_assessment_id||null,source_control_id:control?.id||null,risk_id:v.risk_id||null,assigned_to_user_id:policyText(v.assigned_to_user_id)};
+   r=await client.from("ogh_corrective_actions").insert(p);
+  }
+  if(r.error)throw r.error;policyReset(f);policyMsg("polActionMsg","Corrective action saved. Check its workflow status and evidence requirements.");await loadPolicyWorkspace();
+ }catch(x){policyMsg("polActionMsg",x.message||"Save failed.",true);}
+});
 document.getElementById("polAssessmentForm")?.addEventListener("submit",async e=>{
  e.preventDefault();if(!policyWriteOK("polAssessmentMsg"))return;
- const v=policyValues(e.currentTarget),p={company_id:FIN_COMPANY,control_id:v.control_id,test_method:v.test_method.trim(),test_scope:v.test_scope.trim(),sample_size:v.sample_size===""?null:Number(v.sample_size),outcome:v.outcome,findings:v.findings.trim(),remediation_due_date:v.remediation_due_date||null,evidence_reference:policyText(v.evidence_reference)};
+ const v=policyValues(e.currentTarget),selectedControl=policyData.controls.find(c=>c.id===v.control_id),p={company_id:FIN_COMPANY,subsidiary_id:selectedControl?.subsidiary_id||null,control_id:v.control_id,test_method:v.test_method.trim(),test_scope:v.test_scope.trim(),sample_size:v.sample_size===""?null:Number(v.sample_size),outcome:v.outcome,findings:v.findings.trim(),remediation_due_date:v.remediation_due_date||null,evidence_reference:policyText(v.evidence_reference)};
  if(v.assessment_date)p.assessment_date=v.assessment_date;
  try{const r=await client.from("ogh_control_assessments").insert(p);if(r.error)throw r.error;e.currentTarget.reset();policyMsg("polAssessmentMsg","Assessment appended to the control history.");await loadPolicyWorkspace();}catch(x){policyMsg("polAssessmentMsg",x.message||"Save failed.",true);}
 });
 
+
+/* OGH EMPLOYEE ASSIGNED CORRECTIVE ACTIONS */
+function employeeActionMessage(message,error=false){const el=document.getElementById("employeeCorrectiveActionMessage");if(el){el.textContent=message;el.style.color=error?"#ffaaaa":"var(--gold)";}}
+async function loadEmployeeCorrectiveActions(){
+ const host=document.getElementById("employeeCorrectiveActionList");
+ if(!host||activePortalRole!=="employee"||!client||!activeSessionUserId)return;
+ host.innerHTML='<div class="policy-empty">Loading assigned actions…</div>';
+ try{
+  const r=await client.from("ogh_corrective_actions").select("id,action_code,title,finding,required_action,expected_outcome,priority,status,target_date,completion_summary,completion_evidence_reference").eq("company_id",FIN_COMPANY).eq("assigned_to_user_id",activeSessionUserId).order("target_date",{ascending:true}).limit(100);
+  if(r.error)throw r.error;
+  const rows=r.data||[];
+  host.innerHTML=rows.length?rows.map(a=>'<article class="policy-record"><div class="policy-record-head"><div><h4>'+finSafe(a.action_code+" · "+a.title)+'</h4><p>'+finSafe(a.priority)+' priority · Target '+finSafe(finDate(a.target_date))+'</p></div><span class="policy-pill">'+finSafe(a.status.replace(/_/g," "))+'</span></div><p>'+finSafe(a.required_action)+'</p><p>Finding: '+finSafe(a.finding||"Not recorded")+'</p>'+(a.status==="open"?'<button type="button" data-ogh-start-action="'+finSafe(a.id)+'">Start work</button>':"")+(a.status==="in_progress"?'<form class="policy-form" data-ogh-complete-action="'+finSafe(a.id)+'"><label>Completion summary<textarea name="summary" rows="2" required></textarea></label><label>Evidence reference<input name="evidence" maxlength="240" required placeholder="Reference to supporting evidence"></label><button class="primary-btn" type="submit">Submit for independent verification</button></form>':"")+(a.status==="pending_verification"?'<p>Completion submitted. Awaiting independent verification.</p>':"")+(a.status==="closed"?'<p>Verified and closed.</p>':"")+'</article>').join(""):'<div class="policy-empty">No corrective actions are currently assigned to your account.</div>';
+ }catch(err){host.innerHTML='<div class="policy-empty">Your assigned actions could not be loaded.</div>';employeeActionMessage(err.message||"Unable to load assigned actions.",true);}
+}
+document.addEventListener("click",async e=>{
+ const btn=e.target.closest("[data-ogh-start-action]");if(!btn)return;
+ if(activePortalRole!=="employee"||!client)return;
+ btn.disabled=true;
+ try{const r=await client.rpc("ogh_start_corrective_action",{p_action_id:btn.dataset.oghStartAction});if(r.error)throw r.error;employeeActionMessage("Work started. Submit completion evidence when ready.");await loadEmployeeCorrectiveActions();}
+ catch(err){employeeActionMessage(err.message||"Could not start this action.",true);btn.disabled=false;}
+});
+document.addEventListener("submit",async e=>{
+ const form=e.target.closest("form[data-ogh-complete-action]");if(!form)return;
+ e.preventDefault();if(activePortalRole!=="employee"||!client)return;
+ const v=Object.fromEntries(new FormData(form).entries()),btn=form.querySelector("button[type=submit]");if(btn)btn.disabled=true;
+ try{const r=await client.rpc("ogh_submit_corrective_action_completion",{p_action_id:form.dataset.oghCompleteAction,p_completion_summary:v.summary.trim(),p_evidence_reference:v.evidence.trim()});if(r.error)throw r.error;employeeActionMessage("Completion submitted for independent verification.");await loadEmployeeCorrectiveActions();}
+ catch(err){employeeActionMessage(err.message||"Could not submit completion.",true);if(btn)btn.disabled=false;}
+});
 
 /* OGH CEO SUBSIDIARY & DEPARTMENT STRUCTURE */
 let structureData={subsidiaries:[],profiles:[],departments:[]};
