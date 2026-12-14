@@ -3298,7 +3298,7 @@ button { font-size:12px; }
     <section class="content-panel" id="oghBoardGovernanceBlueprint">
       <div class="eyebrow">F1_BOARD · CORPORATE FOUNDATION</div>
       <h3>OGH Board &amp; Committee Governance Blueprint</h3>
-      <p><strong>WORKING DESIGN · NOT ADOPTED · NO APPOINTMENTS RECORDED.</strong> This framework defines the governance system to be considered for the parent company. It does not establish a board, appoint directors, create committees or assert that any meeting or resolution has occurred.</p>
+      <p><strong>HISTORICAL DESIGN REFERENCE · NOT ADOPTED · NO APPOINTMENTS RECORDED.</strong> This blueprint remains a reference for parent-company governance only. The subsidiary-specific proposed board and committee registers are now implemented separately. Those proposed records do not establish a legally constituted board, adopt a committee charter, appoint directors or assert that any meeting or resolution has occurred.</p>
       <div class="policy-lock"><strong>Governance status: structure proposed; legal and constitutional validation outstanding.</strong><span>Board composition, director eligibility, duties, committee powers and statutory obligations must be checked against OGH's actual incorporation documents, applicable Kenyan company law and any future regulated-sector or listing requirements.</span></div>
       <h4>1. Board mandate and accountability</h4>
       <ul>
@@ -3510,9 +3510,9 @@ button { font-size:12px; }
     <li>Use short-lived signed download links, validate file type and size, and store generated object keys rather than trusting user-supplied paths.</li>
     <li>Maintain an append-only audit trail for document upload, metadata changes, review decisions, replacement and access-sensitive actions.</li>
     <li>Use distinct states: Not provided, Uploaded / unreviewed, Under review, Verified against an identified official source, Rejected, Superseded and Expired. Do not treat an uploaded document as verified.</li>
-    <li>Do not add a second-person approval requirement; retain the single-operator workflow while recording the source and basis for any verification.</li>
+    <li>Require independent second-person review before accepting appointment evidence. The person who records evidence cannot accept their own submission; if no independent reviewer is appointed, the evidence remains pending.</li>
    </ul>
-   <div class="ogh-ownership-warning"><strong>Implementation gate:</strong> Existing evidence, share-capital and shareholder tables are parent-company scoped. Before enabling entity-level records or uploads, the database relationships, RLS policies, storage policies, audit behaviour and existing foreign keys must be designed and reviewed together. No schema, policy, grant, storage bucket or record has been changed by this blueprint.</div>
+   <div class="ogh-ownership-warning"><strong>Implementation gate:</strong> This historical blueprint did not itself apply schema or data changes. The current subsidiary-scoped governance registers and appointment-evidence controls are implemented separately and documented in the OGH Subsidiary Governance Register Baseline. Evidence-file upload remains disabled until a private storage bucket and its policies are separately reviewed.</div>
    <h4>Accounting decision rules</h4>
    <ul>
     <li>Do not infer 100% ownership or a parent-subsidiary relationship from the company or subsidiary directory.</li>
@@ -4259,10 +4259,10 @@ function showDashboard(user, profile) {
   const title = profile.job_title || "Authorised account";
   const emailStatus = user.email_confirmed_at ? "Email verified" : "Email confirmation pending";
   const roleLabels = {ceo:"Verified OGH CEO / Parent Owner",employee:"Verified OGH Employee",public:"Public account",stakeholder:"Stakeholder applicant"};
-  const roleLabel = roleLabels[activePortalRole] || "Verified OGH Account";
+  const roleLabel = activePortalRole==="employee"&&activePortalMembership?.role==="group_admin"?"Verified OGH Group Administrator":roleLabels[activePortalRole] || "Verified OGH Account";
   document.getElementById("welcomeUser").textContent = name + " · " + title + " · " + roleLabel + " · " + emailStatus;
   const topSubtitle=document.querySelector(".top-brand small");
-  if(topSubtitle)topSubtitle.textContent=activePortalRole==="public"?"Public Information Centre":activePortalRole==="stakeholder"?"Stakeholder Portal":"Executive Command Centre";
+  if(topSubtitle)topSubtitle.textContent=activePortalRole==="public"?"Public Information Centre":activePortalRole==="stakeholder"?"Stakeholder Portal":activePortalRole==="employee"&&activePortalMembership?.role==="group_admin"?"Group Administration Portal":"Executive Command Centre";
   applyPortalNavigation(activePortalRole);
   openDashboardView(activePortalRole==="public"?"publicView":activePortalRole==="stakeholder"?"stakeholderView":"homeView");
 }
@@ -4483,7 +4483,7 @@ document.addEventListener("click",async event=>{
  const id=card.dataset.subsidiaryId,code=card.dataset.subsidiaryCode;
  const name=card.querySelector("h3")?.textContent||"OGH Subsidiary";
  const description=card.querySelector(".sub-card-content > p")?.textContent||"Dedicated subsidiary workspace.";
- if(!id)return;activeSubsidiaryDashboardId=id;document.getElementById("oghInsuranceCommandWorkspace").hidden=true;document.getElementById("subsidiaryStandardWorkspace").hidden=false;if(activePortalRole==="ceo")await loadSubsidiaryFramework(id,code);await window.oghLoadSubsidiaryGovernance?.(id);
+ if(!id)return;activeSubsidiaryDashboardId=id;document.getElementById("oghInsuranceCommandWorkspace").hidden=true;document.getElementById("subsidiaryStandardWorkspace").hidden=false;if(activePortalRole==="ceo"||activePortalMembership?.role==="group_admin")await loadSubsidiaryFramework(id,code);await window.oghLoadSubsidiaryGovernance?.(id);
  document.getElementById("subsidiaryDashboardName").textContent=name;
  document.getElementById("subsidiaryDashboardDescription").textContent=description;
  document.getElementById("subsidiaryDashboardCode").textContent="Registry code: "+code;
@@ -4597,7 +4597,8 @@ async function loadCorporateRegistry(user, portal = "ceo", membership = null) {
       throw new Error("The active OGH parent company could not be verified.");
     }
     let subsidiaryQuery = client.from("subsidiaries").select("id,code,name,description,status").eq("company_id",companyId);
-    if (portal === "employee") {
+    const groupAdminMode=portal==="employee"&&membership?.role==="group_admin"&&membership?.subsidiary_id===null;
+    if (portal === "employee" && !groupAdminMode) {
       if (!membership || !membership.subsidiary_id) throw new Error("Your employee appointment has no verified subsidiary scope.");
       subsidiaryQuery = subsidiaryQuery.eq("id", membership.subsidiary_id);
     }
@@ -4608,10 +4609,10 @@ async function loadCorporateRegistry(user, portal = "ceo", membership = null) {
     const returnedCodes = items.map(item => item.code);
     const expectedCodesPresent = order.every(code => returnedCodes.includes(code));
     const noDuplicateCodes = new Set(returnedCodes).size === returnedCodes.length;
-    if (portal === "ceo" && (items.length !== 9 || !expectedCodesPresent || !noDuplicateCodes || items.some(item => order.includes(item.code) && item.status !== "active"))) {
+    if ((portal === "ceo" || groupAdminMode) && (items.length !== 9 || !expectedCodesPresent || !noDuplicateCodes || items.some(item => order.includes(item.code) && item.status !== "active"))) {
       throw new Error("The CEO corporate registry is missing one or more approved baseline subsidiaries, contains duplicate codes, or has an inactive baseline subsidiary.");
     }
-    if (portal === "employee" && (items.length !== 1 || items[0].id !== membership.subsidiary_id || items[0].status !== "active" || !order.includes(items[0].code))) {
+    if (portal === "employee" && !groupAdminMode && (items.length !== 1 || items[0].id !== membership.subsidiary_id || items[0].status !== "active" || !order.includes(items[0].code))) {
       throw new Error("Your assigned subsidiary could not be verified as one active OGH business unit.");
     }
     const icons = {CAPITAL_MARKETS:"📈",FINANCIAL_SERVICES:"🏦",TECHNOLOGIES:"💻",ENERGY:"⚡",AGRI_VENTURES:"🌱",HEALTHCARE:"🏥",INFRASTRUCTURE:"🏗️",MEDIA:"🎥",INSURANCE:"🛡️"};
@@ -4627,20 +4628,20 @@ async function loadCorporateRegistry(user, portal = "ceo", membership = null) {
     document.getElementById("executiveRegistrySummary").textContent =
       items.length + " active subsidiary register entries. Database status does not establish legal incorporation or licensing.";
     count.textContent = String(items.length);
-    countStatus.textContent = portal === "ceo" ? active + " active subsidiary register entries · 0 planned entries" : active + " active subsidiary register entry";
+    countStatus.textContent = (portal === "ceo" || groupAdminMode) ? active + " active subsidiary register entries · 0 planned entries" : active + " active subsidiary register entry";
     const safe = value => String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
     const visualPositions = {AGRI_VENTURES:"0% 0%",CAPITAL_MARKETS:"100% 0%",ENERGY:"0% 33.333%",FINANCIAL_SERVICES:"100% 33.333%",HEALTHCARE:"0% 66.667%",INFRASTRUCTURE:"100% 66.667%",MEDIA:"0% 100%",TECHNOLOGIES:"100% 100%"};
     const subsidiaryCards = items.map(x=>'<article class="sub-card" data-subsidiary-id="'+safe(x.id)+'" data-subsidiary-code="'+safe(x.code)+'"><div class="sub-visual" role="img" aria-label="'+safe(x.name)+' industry photograph" style="'+(x.code==="INSURANCE"?'background-image:linear-gradient(0deg,rgba(5,14,27,.6),rgba(5,14,27,.08)),url("./ogh-insurance-cinematic.webp?v=3");background-size:cover;background-position:center;':'background-position:'+visualPositions[x.code])+'">'+'</div><div class="sub-card-content"><div class="sub-card-heading"><span class="sub-icon">'+(icons[x.code]||"🏢")+'</span><h3>'+safe(x.name)+'</h3></div><p>'+safe(x.description||descriptions[x.code]||"Registered OGH portfolio entry.")+'</p><span class="sub-status">'+safe(x.status)+'</span><p class="metric-status">Registry code: '+safe(x.code)+'</p>'+(x.code==="INSURANCE"&&portal==="ceo"?'<button type="button" class="workspace-open-button" data-enter-insurance aria-label="Open OGH Insurance CEO workspace">Open Insurance Command Centre <span aria-hidden="true">↗</span></button>':'<button type="button" class="workspace-open-button" data-enter-subsidiary aria-label="Open dedicated subsidiary dashboard">Open subsidiary workspace <span aria-hidden="true">↗</span></button>')+'</div></article>').join("");
     grid.innerHTML = subsidiaryCards;
     applyOGHInsuranceAssetVisual(grid);
     const plannedInsuranceCard = '<article class="sub-card" data-subsidiary-code="INSURANCE"><div class="sub-visual" role="img" aria-label="OGH Insurance cinematic insurance planning image" style="background-image:linear-gradient(0deg,rgba(5,14,27,.6),rgba(5,14,27,.08)),url("./ogh-insurance-cinematic.webp?v=3");background-size:cover;background-position:center;"></div><div class="sub-card-content"><div class="sub-card-heading"><span class="sub-icon">🛡️</span><h3>OGH Insurance</h3></div><p>Dedicated insurance-sector planning workspace covering business model, regulatory readiness, product strategy, underwriting and claims design, risk, capital and future performance controls.</p><span class="sub-status">ACTIVE INTERNAL ENTITY · REGISTER FALLBACK</span><p class="metric-status">Portfolio code: INSURANCE · fallback card only if register record is unavailable</p><button type="button" class="workspace-open-button" data-enter-insurance aria-label="Open OGH Insurance CEO planning workspace">Open Insurance Command Centre <span aria-hidden="true">↗</span></button></div></article>';
-    if (portal === "ceo" && !items.some(x=>x.code==="INSURANCE")) grid.insertAdjacentHTML("beforeend", plannedInsuranceCard);
+    if ((portal === "ceo" || groupAdminMode) && !items.some(x=>x.code==="INSURANCE")) grid.insertAdjacentHTML("beforeend", plannedInsuranceCard);
     document.getElementById("structureCompanyName").textContent = company.data.legal_name;
     document.getElementById("structureCompanyStatus").textContent = "Company status: " + company.data.status;
     document.getElementById("structureCompanyId").textContent = "Company record: " + company.data.id;
     document.getElementById("structureRegistryBadge").textContent = "Supabase verified · read-only";
     document.getElementById("structureSubsidiaryTotal").textContent = items.length + " group portfolio entities · " + items.length + " subsidiary register records";
-    document.getElementById("structureSubsidiaryGrid").innerHTML = subsidiaryCards + (portal === "ceo" && !items.some(x=>x.code==="INSURANCE") ? plannedInsuranceCard : "");
+    document.getElementById("structureSubsidiaryGrid").innerHTML = subsidiaryCards + ((portal === "ceo" || groupAdminMode) && !items.some(x=>x.code==="INSURANCE") ? plannedInsuranceCard : "");
     applyOGHInsuranceAssetVisual(document.getElementById("structureSubsidiaryGrid"));
     status.innerHTML = "<strong>Parent-company record verified:</strong> "+safe(company.data.legal_name)+" · "+items.length+" subsidiary register entries. OGH Insurance is recorded as active in the internal subsidiary register. Database status is not proof of legal incorporation, ownership or licensing.";
   } catch (error) {
@@ -5266,18 +5267,20 @@ async function activateVerifiedSession(user) {
     const companyId="6b643edf-ec87-49ef-aa30-07b698df8b95";
     let membershipQuery=client.from("memberships").select("id,role,status,subsidiary_id").eq("user_id",user.id).eq("company_id",companyId).eq("status","active");
     if(selectedPortal==="ceo") membershipQuery=membershipQuery.eq("role","owner").is("subsidiary_id",null);
-    else if(selectedPortal==="employee") membershipQuery=membershipQuery.in("role",["staff","manager","subsidiary_admin"]).not("subsidiary_id","is",null);
+    else if(selectedPortal==="employee") membershipQuery=membershipQuery.in("role",["staff","manager","subsidiary_admin","group_admin"]);
     const membershipResult=await membershipQuery.limit(1000);
     if(membershipResult.error) throw membershipResult.error;
     const memberships=Array.isArray(membershipResult.data)?membershipResult.data:[];
     const membership=memberships[0]||null;
-    if(selectedPortal==="employee" && new Set(memberships.map(item=>item.subsidiary_id).filter(Boolean)).size!==1) {
-      throw new Error("Employee access requires exactly one active subsidiary scope. Contact the OGH administrator to resolve multiple or missing appointments.");
+    const groupAdminMode=memberships.length===1&&memberships[0].role==="group_admin"&&memberships[0].subsidiary_id===null;
+    const invalidGroupAdminScope=memberships.some(item=>item.role==="group_admin"&&!groupAdminMode);
+    if(selectedPortal==="employee"&&!groupAdminMode&&(invalidGroupAdminScope||new Set(memberships.map(item=>item.subsidiary_id).filter(Boolean)).size!==1)) {
+      throw new Error("Employee access requires exactly one active subsidiary scope, or one parent-level group administrator appointment. Contact the OGH administrator to resolve the scope.");
     }
     if(!membership) {
       const denial={
         ceo:"CEO access denied. This portal is reserved for the verified parent-level OGH owner account.",
-        employee:"Employee access denied. An active staff, manager or subsidiary administrator appointment with an approved subsidiary scope is required.",
+        employee:"Employee access denied. An active staff, manager or subsidiary administrator appointment, or one parent-level group administrator appointment, is required.",
         stakeholder:"Stakeholder access denied. An active OGH stakeholder/viewer appointment is required."
       };
       throw new Error(denial[selectedPortal]||"No active appointment was found for this portal.");
@@ -6737,12 +6740,14 @@ document.getElementById("f2OfferingList")?.addEventListener("click",e=>{const ed
  "#oghSubsidiaryGovernancePanel .ogh-governance-list li:last-child{border-bottom:0}\n"+
  "#oghSubsidiaryGovernancePanel .ogh-governance-meta{color:var(--muted);font-size:12px;display:block;margin-top:4px}\n"+
  "#oghSubsidiaryGovernancePanel .ogh-governance-state{color:#e5c77f;font-size:12px;white-space:nowrap}\n"+
+ ".ogh-review-action{padding:6px 9px;border-radius:7px;border:1px solid rgba(216,180,106,.35);background:rgba(216,180,106,.1);color:#e5c77f;font-size:11px;font-weight:700}.ogh-review-action:disabled{opacity:.45;cursor:not-allowed}\n"+
+ ".ogh-management-tools{margin:18px 0;border:1px solid rgba(216,180,106,.25);border-radius:12px;padding:12px;background:rgba(7,18,32,.55)}.ogh-management-tools>summary{color:#e5c77f;font-weight:700;cursor:pointer;padding:6px}.ogh-management-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:12px}.ogh-management-grid form{display:grid;gap:9px;padding:12px;border:1px solid rgba(255,255,255,.09);border-radius:10px;background:rgba(255,255,255,.025)}.ogh-management-grid h4{margin:0 0 4px}.ogh-management-grid label{display:grid;gap:5px;font-size:12px;color:#c8d3e0}.ogh-management-grid input,.ogh-management-grid select,.ogh-management-grid textarea{width:100%;min-width:0;padding:9px;border-radius:8px;border:1px solid rgba(216,180,106,.3);background:#0b1a2d;color:#f5f7fa}.ogh-management-grid button{padding:10px;border-radius:8px;border:1px solid rgba(216,180,106,.5);background:rgba(216,180,106,.13);color:#f0d18f;font-weight:700}.ogh-management-grid small{color:var(--muted);font-size:11px}\n"+
  "@media(max-width:600px){#oghSubsidiaryTabs{gap:4px;padding:6px}#oghSubsidiaryTabs button{padding:9px 10px;font-size:12px;flex:1 1 auto}}";
  document.head.appendChild(css);
  let built=false;
  const safe=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  function canManage(){
-  return activePortalRole==="ceo" || (activePortalMembership?.role==="subsidiary_admin" && activePortalMembership?.subsidiary_id===activeSubsidiaryDashboardId);
+  return activePortalRole==="ceo" || activePortalMembership?.role==="group_admin" || (activePortalMembership?.role==="subsidiary_admin" && activePortalMembership?.subsidiary_id===activeSubsidiaryDashboardId);
  }
  function category(title){
   const t=String(title||"").toLowerCase();
@@ -6804,7 +6809,7 @@ document.getElementById("f2OfferingList")?.addEventListener("click",e=>{const ed
    const governance=document.createElement("section");
    governance.id="oghSubsidiaryGovernancePanel";
    governance.className="content-panel";
-   governance.innerHTML='<div class="section-heading"><h2>Board &amp; Committee Register</h2><span>Authorised management only</span></div><p id="oghSubGovStatus">Loading the subsidiary governance register…</p><div class="overview-grid"><article class="overview-card"><div class="metric-value" id="oghSubGovBoardSeatCount">—</div><div class="metric-label">Board positions</div></article><article class="overview-card"><div class="metric-value" id="oghSubGovCommitteeCount">—</div><div class="metric-label">Committees</div></article><article class="overview-card"><div class="metric-value" id="oghSubGovVacancyCount">—</div><div class="metric-label">Vacant seats</div></article></div><h3>Board positions</h3><ul class="ogh-governance-list" id="oghSubGovBoardPositions"></ul><h3>Committees</h3><ul class="ogh-governance-list" id="oghSubGovCommittees"></ul><h3>Committee positions</h3><ul class="ogh-governance-list" id="oghSubGovCommitteePositions"></ul><p class="subtext">Vacant positions and proposed committees are planning registers, not evidence of a legally constituted board, adopted committee charter or appointed person. A position can be marked filled only with an authorised appointment and supporting evidence.</p>';
+   governance.innerHTML='<div class="section-heading"><h2>Board &amp; Committee Register</h2><span>Authorised management only</span></div><p id="oghSubGovStatus">Loading the subsidiary governance register…</p><div class="overview-grid"><article class="overview-card"><div class="metric-value" id="oghSubGovBoardSeatCount">—</div><div class="metric-label">Board positions</div></article><article class="overview-card"><div class="metric-value" id="oghSubGovCommitteeCount">—</div><div class="metric-label">Committees</div></article><article class="overview-card"><div class="metric-value" id="oghSubGovVacancyCount">—</div><div class="metric-label">Vacant seats</div></article></div><h3>Board positions</h3><ul class="ogh-governance-list" id="oghSubGovBoardPositions"></ul><h3>Committees</h3><ul class="ogh-governance-list" id="oghSubGovCommittees"></ul><h3>Committee positions</h3><ul class="ogh-governance-list" id="oghSubGovCommitteePositions"></ul><p class="subtext">Vacant positions and proposed committees are planning registers, not evidence of a legally constituted board, adopted committee charter or appointed person. A position can be marked filled only with an authorised appointment and accepted supporting evidence.</p><details class="ogh-management-tools"><summary>Manage appointments &amp; evidence</summary><div class="ogh-management-grid"><form data-ogh-governance-form="evidence"><h4>Record appointment evidence</h4><label>Evidence title<input name="title" maxlength="180" required></label><label>Evidence type<select name="evidence_type" required><option value="">Choose evidence type</option><option value="appointment_letter">Appointment letter</option><option value="board_resolution">Board resolution</option><option value="shareholder_resolution">Shareholder resolution</option><option value="regulatory_consent">Regulatory consent</option><option value="other">Other</option></select></label><label>Official document reference<input name="external_reference" maxlength="240" required></label><label>Description<textarea name="description" rows="2" maxlength="1000"></textarea></label><button type="submit">Record pending evidence</button><small>Document uploads are not enabled here. Store the document in an approved secure repository and enter its reference.</small></form><form data-ogh-governance-form="board-member"><h4>Register proposed board member</h4><label>Full legal name<input name="full_name" maxlength="180" required></label><label>Role title<input name="role_title" maxlength="120" required placeholder="Director / Chairperson"></label><label>Director category<select name="director_category" required><option value="to_be_determined">To be determined</option><option value="executive">Executive</option><option value="non_executive">Non-executive</option><option value="independent">Independent</option></select></label><button type="submit">Save proposed board member</button><small>This creates a proposed person record only. It does not appoint the person.</small></form><form data-ogh-governance-form="board-seat"><h4>Appoint to board position</h4><label>Vacant board position<select id="oghSubGovBoardPositionSelect" name="position_id" required></select></label><label>Proposed board member<select id="oghSubGovBoardMemberSelect" name="board_member_id" required></select></label><label>Accepted appointment evidence<select id="oghSubGovBoardEvidenceSelect" name="evidence_id" required></select></label><label>Appointment date<input type="date" name="appointment_date" required></label><button type="submit">Appoint and fill board seat</button></form><form data-ogh-governance-form="committee-activate"><h4>Activate a committee</h4><label>Proposed committee<select id="oghSubGovCommitteeSelect" name="committee_id" required></select></label><label>Accepted approval resolution<select id="oghSubGovCommitteeEvidenceSelect" name="evidence_id" required></select></label><button type="submit">Activate committee</button></form><form data-ogh-governance-form="committee-seat"><h4>Assign committee position</h4><label>Vacant committee position<select id="oghSubGovCommitteePositionSelect" name="position_id" required></select></label><label>Active board member<select id="oghSubGovActiveBoardMemberSelect" name="board_member_id" required></select></label><label>Accepted appointment evidence<select id="oghSubGovCommitteeSeatEvidenceSelect" name="evidence_id" required></select></label><label>Committee role<select name="committee_role" required><option value="member">Member</option><option value="chair">Chair</option><option value="secretary">Secretary</option></select></label><label>Start date<input type="date" name="start_date" required></label><button type="submit">Assign committee position</button></form></div><h4>Pending evidence review</h4><ul class="ogh-governance-list" id="oghSubGovPendingEvidence"></ul></details>';
    panels.governance.appendChild(governance);
    root.insertBefore(nav,welcome.nextSibling);
    Object.values(panels).forEach(p=>root.appendChild(p));
@@ -6818,11 +6823,11 @@ document.getElementById("f2OfferingList")?.addEventListener("click",e=>{const ed
    built=true;
   }
   const manager=canManage();
-  const visible={overview:true,operations:true,people:true,finance:activePortalRole==="ceo",governance:manager};
+  const visible={overview:true,operations:true,people:true,finance:activePortalRole==="ceo"||activePortalMembership?.role==="group_admin",governance:manager};
   const nav=document.getElementById("oghSubsidiaryTabs");
   nav?.querySelectorAll("[data-ogh-tab]").forEach(button=>{button.hidden=!visible[button.dataset.oghTab];});
   const framework=root.querySelector("#subsidiaryFrameworkWorkspace");
-  if(framework)framework.hidden=activePortalRole!=="ceo";
+  if(framework)framework.hidden=activePortalRole!=="ceo"&&activePortalMembership?.role!=="group_admin";
   root.querySelectorAll("[data-open-unit-form]").forEach(el=>{el.hidden=!manager;});
   if(!manager)root.querySelectorAll("form[data-unit-create]").forEach(el=>{el.hidden=true;});
   const metricGrid=root.querySelector('[data-ogh-panel="overview"] .overview-grid');
@@ -6844,13 +6849,14 @@ document.getElementById("f2OfferingList")?.addEventListener("click",e=>{const ed
   status.textContent="Verifying subsidiary board and committee registers…";
   ["oghSubGovBoardPositions","oghSubGovCommittees","oghSubGovCommitteePositions"].forEach(k=>{const e=document.getElementById(k);if(e)e.innerHTML="";});
   try{
-   const [bp,cs,cp,bm]=await Promise.all([
+   const [bp,cs,cp,bm,ev]=await Promise.all([
     client.from("ogh_board_positions").select("id,position_code,position_title,position_status,approval_status,board_member_id").eq("company_id",companyId).eq("subsidiary_id",id).order("position_code"),
     client.from("ogh_board_committees").select("id,committee_code,committee_name,mandate,status").eq("company_id",companyId).eq("subsidiary_id",id).order("committee_name"),
     client.from("ogh_board_committee_positions").select("id,committee_id,position_code,position_title,position_status,approval_status,board_member_id").eq("company_id",companyId).eq("subsidiary_id",id).order("position_code"),
-    client.from("ogh_board_members").select("id,full_name,role_title,status").eq("company_id",companyId).eq("subsidiary_id",id)
+    client.from("ogh_board_members").select("id,full_name,role_title,status").eq("company_id",companyId).eq("subsidiary_id",id),
+    client.from("ogh_governance_appointment_evidence").select("id,title,evidence_type,external_reference,review_status,recorded_by").eq("company_id",companyId).eq("subsidiary_id",id).order("created_at",{ascending:false})
    ]);
-   for(const r of [bp,cs,cp,bm])if(r.error)throw r.error;
+   for(const r of [bp,cs,cp,bm,ev])if(r.error)throw r.error;
    if(activeSubsidiaryDashboardId!==id)return;
    const people=new Map((bm.data||[]).map(x=>[x.id,x]));
    const committees=new Map((cs.data||[]).map(x=>[x.id,x]));
@@ -6862,12 +6868,102 @@ document.getElementById("f2OfferingList")?.addEventListener("click",e=>{const ed
    document.getElementById("oghSubGovBoardPositions").innerHTML=board.map(x=>'<li><span><strong>'+safe(x.position_title)+'</strong><small class="ogh-governance-meta">'+safe(String(x.approval_status||"").replace(/_/g," "))+'</small></span><span class="ogh-governance-state">'+(x.position_status==="filled"?safe(people.get(x.board_member_id)?.full_name||"Appointment recorded"):"Vacant")+'</span></li>').join("")||"<li>No board positions registered.</li>";
    document.getElementById("oghSubGovCommittees").innerHTML=(cs.data||[]).map(x=>'<li><span><strong>'+safe(x.committee_name)+'</strong><small class="ogh-governance-meta">'+safe(x.mandate)+'</small></span><span class="ogh-governance-state">'+safe(x.status)+'</span></li>').join("")||"<li>No committees registered.</li>";
    document.getElementById("oghSubGovCommitteePositions").innerHTML=committeeSeats.map(x=>'<li><span><strong>'+safe(committees.get(x.committee_id)?.committee_name||"Committee")+' · '+safe(x.position_title)+'</strong><small class="ogh-governance-meta">'+safe(String(x.approval_status||"").replace(/_/g," "))+'</small></span><span class="ogh-governance-state">'+(x.position_status==="filled"?safe(people.get(x.board_member_id)?.full_name||"Appointment recorded"):"Vacant")+'</span></li>').join("")||"<li>No committee positions registered.</li>";
-   status.textContent="Register verified. Proposed structures remain subject to formal approval and supporting legal records.";
+   const evidence=ev.data||[];
+   const acceptedEvidence=evidence.filter(x=>x.review_status==="accepted");
+   const appointmentEvidence=acceptedEvidence.filter(x=>["appointment_letter","board_resolution","shareholder_resolution","regulatory_consent"].includes(x.evidence_type));
+   const committeeEvidence=acceptedEvidence.filter(x=>["board_resolution","shareholder_resolution"].includes(x.evidence_type));
+   const activeCommitteeIds=new Set((cs.data||[]).filter(x=>x.status==="active").map(x=>x.id));
+   const fillSelect=(selectId,rows,placeholder,labelFn)=>{
+    const select=document.getElementById(selectId);if(!select)return;
+    select.innerHTML='<option value="">'+safe(placeholder)+'</option>'+rows.map(x=>'<option value="'+safe(x.id)+'">'+safe(labelFn(x))+'</option>').join("");
+   };
+   fillSelect("oghSubGovBoardPositionSelect",board.filter(x=>x.position_status==="vacant"),"Choose a vacant board position",x=>x.position_title);
+   fillSelect("oghSubGovBoardMemberSelect",(bm.data||[]).filter(x=>x.status==="proposed"),"Choose a proposed board member",x=>x.full_name+" · "+x.role_title);
+   fillSelect("oghSubGovBoardEvidenceSelect",appointmentEvidence,"Choose accepted appointment evidence",x=>x.title+" · "+x.evidence_type+" · "+x.external_reference);
+   fillSelect("oghSubGovCommitteeSelect",(cs.data||[]).filter(x=>x.status==="proposed"),"Choose a proposed committee",x=>x.committee_name);
+   fillSelect("oghSubGovCommitteeEvidenceSelect",committeeEvidence,"Choose accepted approval resolution",x=>x.title+" · "+x.external_reference);
+   fillSelect("oghSubGovCommitteePositionSelect",committeeSeats.filter(x=>x.position_status==="vacant"&&activeCommitteeIds.has(x.committee_id)),"Choose a vacant position in an active committee",x=>(committees.get(x.committee_id)?.committee_name||"Committee")+" · "+x.position_title);
+   fillSelect("oghSubGovActiveBoardMemberSelect",(bm.data||[]).filter(x=>x.status==="active"),"Choose an active board member",x=>x.full_name+" · "+x.role_title);
+   fillSelect("oghSubGovCommitteeSeatEvidenceSelect",appointmentEvidence,"Choose accepted appointment evidence",x=>x.title+" · "+x.evidence_type+" · "+x.external_reference);
+   const pending=evidence.filter(x=>x.review_status==="pending");
+   const pendingList=document.getElementById("oghSubGovPendingEvidence");
+   if(pendingList)pendingList.innerHTML=pending.map(x=>{
+    const selfRecorded=x.recorded_by===activeSessionUserId;
+    return '<li><span><strong>'+safe(x.title)+'</strong><small class="ogh-governance-meta">'+safe(x.evidence_type)+' · '+safe(x.external_reference||"No reference")+(selfRecorded?' · Independent reviewer required':'')+'</small></span><span><button type="button" class="ogh-review-action" data-review-evidence="'+safe(x.id)+'" data-review-decision="accepted" '+(selfRecorded?'disabled':'')+'>Accept</button> <button type="button" class="ogh-review-action" data-review-evidence="'+safe(x.id)+'" data-review-decision="rejected">Reject</button></span></li>';
+   }).join("")||"<li>No pending evidence to review.</li>";
+   status.textContent="Register verified. Proposed structures remain subject to formal approval and supporting legal records."+(pending.length?" Pending evidence must be reviewed by a different authorised person.":"");
   }catch(error){
    status.textContent="Governance registers could not be verified for this account. "+String(error?.message||"");
    console.error("OGH subsidiary governance register:",error);
   }
  }
+ document.addEventListener("submit",async event=>{
+  const form=event.target.closest("form[data-ogh-governance-form]");
+  if(!form)return;
+  event.preventDefault();
+  if(!canManage())return;
+  const id=activeSubsidiaryDashboardId;
+  if(!id)return;
+  const values=Object.fromEntries(new FormData(form).entries());
+  const status=document.getElementById("oghSubGovStatus");
+  const submitButton=form.querySelector('button[type="submit"]');
+  const originalButtonText=submitButton?.textContent||"Save";
+  if(submitButton){submitButton.disabled=true;submitButton.textContent="Saving…";}
+  const fail=error=>{if(status)status.textContent="The governance action could not be completed. "+String(error?.message||"Check the details and try again.");};
+  try{
+   let result;
+   if(form.dataset.oghGovernanceForm==="evidence"){
+    result=await client.from("ogh_governance_appointment_evidence").insert({
+     company_id:companyId,subsidiary_id:id,title:values.title.trim(),evidence_type:values.evidence_type,
+     external_reference:values.external_reference.trim(),description:(values.description||"").trim(),review_status:"pending"
+    });
+   }else if(form.dataset.oghGovernanceForm==="board-member"){
+    result=await client.from("ogh_board_members").insert({
+     company_id:companyId,subsidiary_id:id,full_name:values.full_name.trim(),role_title:values.role_title.trim(),
+     director_category:values.director_category,status:"proposed"
+    });
+   }else if(form.dataset.oghGovernanceForm==="board-seat"){
+    result=await client.rpc("ogh_assign_subsidiary_board_position",{
+     p_subsidiary_id:id,p_position_id:values.position_id,p_board_member_id:values.board_member_id,
+     p_appointment_evidence_id:values.evidence_id,p_appointment_date:values.appointment_date
+    });
+   }else if(form.dataset.oghGovernanceForm==="committee-activate"){
+    result=await client.rpc("ogh_activate_subsidiary_committee",{
+     p_subsidiary_id:id,p_committee_id:values.committee_id,p_approval_evidence_id:values.evidence_id
+    });
+   }else if(form.dataset.oghGovernanceForm==="committee-seat"){
+    result=await client.rpc("ogh_assign_subsidiary_committee_position",{
+     p_subsidiary_id:id,p_position_id:values.position_id,p_board_member_id:values.board_member_id,
+     p_appointment_evidence_id:values.evidence_id,p_committee_role:values.committee_role,p_start_date:values.start_date
+    });
+   }else{return;}
+   if(result?.error)throw result.error;
+   form.reset();
+   await loadGovernance(id);
+   if(status)status.textContent="Saved. The subsidiary governance register has been refreshed.";
+  }catch(error){fail(error);}finally{if(submitButton){submitButton.disabled=false;submitButton.textContent=originalButtonText;}}
+ });
+ document.addEventListener("click",async event=>{
+  const review=event.target.closest("[data-review-evidence]");
+  if(!review)return;
+  if(!canManage())return;
+  const id=activeSubsidiaryDashboardId;
+  if(!id)return;
+  review.disabled=true;
+  try{
+   const result=await client.rpc("ogh_review_governance_appointment_evidence",{
+    p_evidence_id:review.dataset.reviewEvidence,p_decision:review.dataset.reviewDecision
+   });
+   if(result?.error)throw result.error;
+   await loadGovernance(id);
+   const status=document.getElementById("oghSubGovStatus");
+   if(status)status.textContent="Evidence review recorded. Accepted evidence is now available to the appointment workflow.";
+  }catch(error){
+   review.disabled=false;
+   const status=document.getElementById("oghSubGovStatus");
+   if(status)status.textContent="Evidence review failed. "+String(error?.message||"");
+  }
+ });
  document.addEventListener("click",event=>{
   if(event.target.closest("[data-enter-subsidiary]")){
    const card=event.target.closest(".sub-card");
