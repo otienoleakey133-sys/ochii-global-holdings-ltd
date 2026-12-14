@@ -6903,6 +6903,9 @@ document.getElementById("f2OfferingList")?.addEventListener("click",e=>{const ed
   if(!id)return;
   const values=Object.fromEntries(new FormData(form).entries());
   const status=document.getElementById("oghSubGovStatus");
+  const submitButton=form.querySelector('button[type="submit"]');
+  const originalButtonText=submitButton?.textContent||"Save";
+  if(submitButton){submitButton.disabled=true;submitButton.textContent="Saving…";}
   const fail=error=>{if(status)status.textContent="The governance action could not be completed. "+String(error?.message||"Check the details and try again.");};
   try{
    let result;
@@ -6935,7 +6938,7 @@ document.getElementById("f2OfferingList")?.addEventListener("click",e=>{const ed
    form.reset();
    await loadGovernance(id);
    if(status)status.textContent="Saved. The subsidiary governance register has been refreshed.";
-  }catch(error){fail(error);}
+  }catch(error){fail(error);}finally{if(submitButton){submitButton.disabled=false;submitButton.textContent=originalButtonText;}}
  });
  document.addEventListener("click",async event=>{
   const review=event.target.closest("[data-review-evidence]");
