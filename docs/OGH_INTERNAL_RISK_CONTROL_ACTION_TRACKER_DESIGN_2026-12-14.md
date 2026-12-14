@@ -1,121 +1,124 @@
-# OGH Internal Risk, Control and Corrective-Action Design
+# OGH Internal Risk, Control and Corrective-Action Framework
 
-**Status:** Design proposal — not deployed to Supabase  
+**Status:** Core database lifecycle implemented; frontend changes in review; production write lock remains enabled  
 **Prepared:** 14 December 2026  
-**Scope:** Internal CEO and authorised subsidiary-management workspaces only
+**Scope:** Internal CEO, authorised subsidiary management and specifically assigned employees
 
 ## Objective
 
-Complete the management loop between enterprise risks, internal controls, control testing, remediation, evidence and independent closure. Public and stakeholder views must not expose these registers.
+Connect enterprise risks, controls, control assessments, corrective actions, completion evidence and independent verification. Public and stakeholder roles must not access these internal registers.
 
-## Existing foundation verified
+## Existing foundations preserved
 
-The current OGH database already contains:
+- `ogh_enterprise_risks` — risk descriptions, category, inherent/residual likelihood and impact, treatment and review dates.
+- `ogh_internal_controls` — control objective, type, frequency, implementation status and test dates.
+- `ogh_control_assessments` — append-oriented control test history and outcome.
+- `ogh_workflow_events` and `audit_logs` — existing operational audit infrastructure.
+- Existing membership governance triggers and role assignments.
 
-- `ogh_enterprise_risks` — company-scoped risk register with inherent and residual scoring fields.
-- `ogh_internal_controls` — company-scoped control register.
-- `ogh_control_assessments` — append-oriented control test history with outcome, findings, due date and evidence reference.
-- `ogh_corporate_policies` — policy metadata and version label.
-- `ogh_corporate_evidence` — evidence metadata and review fields.
-- `ogh_workflow_events` — company/subsidiary-scoped workflow event history.
+Existing risk, control and assessment rows were not deleted or overwritten. These registers were empty when this work began.
 
-These are existing structures. Do not replace them or loosen their current RLS policies.
+## Implemented database changes
 
-## Functional gaps to close
+### 1. Subsidiary scope
 
-1. Risks and controls need subsidiary scope, not only parent-company scope.
-2. Risks and controls need an explicit many-to-many relationship.
-3. An ineffective or partially effective assessment needs a real corrective-action record, not only a due-date note.
-4. Corrective actions need accountable assignment, target date, status, action notes, evidence, and independent verification before closure.
-5. Policy version labels need immutable revision history and supporting evidence links.
-6. Evidence should be linkable to the relevant risk, control, assessment, corrective action, policy revision, or governance decision.
-7. Management needs consolidated and subsidiary-filtered reporting without exposing internal data to public or stakeholder roles.
+Nullable `subsidiary_id` was added to enterprise risks, internal controls and control assessments. Composite foreign keys enforce company/subsidiary integrity. Null scope means parent-level group record, not access to every subsidiary.
 
-## Proposed data model
+New RLS policies allow an active parent-level owner/group administrator to manage group records and an active `subsidiary_admin` to manage records for the exact subsidiary in their membership. The existing group-admin policies were preserved. No employee, stakeholder or public read access was added to the risk/control registers.
 
-### A. Subsidiary scope
+### 2. Risk-control relationship register
 
-Add nullable `subsidiary_id` to existing risk, control and assessment records for backward compatibility. Enforce company/subsidiary consistency with composite foreign keys. A null subsidiary means parent-level scope; it must not be interpreted as access to every subsidiary.
+New table: `ogh_risk_control_links`.
 
-### B. Risk-control mapping
+It records risk/control pairs, relationship type (prevents, detects, mitigates, supports), rationale, effective dates and active/inactive status. Database trigger validation rejects links where risk, control and relationship do not share the same subsidiary scope. Updates are audited through the existing OGH operational audit mechanism. Client-side delete privileges are not granted.
 
-Create a junction register with:
-- company_id and subsidiary_id;
-- risk_id and control_id;
-- relationship type (mitigates, detects, prevents, or supports);
-- rationale and effective dates;
-- created_by and timestamps.
+### 3. Corrective-action register
 
-Use composite foreign keys so a risk from one subsidiary cannot be linked to a control belonging to another.
+New table: `ogh_corrective_actions`.
 
-### C. Corrective-action register
+It records:
+- Unique company-scoped action reference and title.
+- Source risk, control and/or assessment.
+- Finding, root cause, required action and expected outcome.
+- Priority and target date.
+- Optional assigned user, validated against an active non-viewer membership in the same company and subsidiary scope.
+- Workflow status: open, in_progress, pending_verification, closed or cancelled.
+- Completion summary and evidence reference.
+- Completion actor/time and independent verifier/time/notes.
 
-Create a dedicated register with:
-- company_id and subsidiary_id;
-- unique action reference;
-- source assessment and source control references;
-- concise finding and root-cause analysis;
-- required action and expected outcome;
-- priority and target completion date;
-- accountable membership reference (not a free-text invented person);
-- status: open, in_progress, pending_verification, closed, or cancelled;
-- completion statement and evidence references;
-- submitted_by, verified_by, verified_at, created_at and updated_at.
+Actions created from assessments are accepted only where the assessment outcome is `partially_effective` or `ineffective`. The source control and subsidiary scope are validated by database triggers.
 
-Closure must require evidence and an independent verifier. The person who submits completion must not verify their own action. Closed records must not be silently overwritten; changes should be recorded in workflow history.
+### 4. Corrective-action history
 
-### D. Policy revision history
+New table: `ogh_corrective_action_events`.
 
-Preserve the current policy register as the current metadata view. Add immutable revision records containing policy_id, version label, change summary, full policy content or controlled document reference, approval reference, effective date, evidence link, recorded_by and timestamps. A revision is not approved merely because it exists.
+Insert/update events are written by a restricted trigger function. Authenticated clients have SELECT only; they cannot insert, update or delete history rows. The action register does not grant client DELETE. Closed actions are immutable.
 
-### E. Evidence relationships
+### 5. Assignment and completion workflow
 
-Use a constrained evidence-link register rather than unconstrained polymorphic references. Each link must identify one supported entity type and its UUID, enforce company and subsidiary scope, and preserve evidence review status. Storage paths must remain private and must not be exposed as public URLs.
+- An action must start in `open`.
+- It cannot move to `in_progress` until assigned to an active non-viewer member in the same scope.
+- Only the assigned member can start work through `ogh_start_corrective_action(uuid)`.
+- Only the assigned member can submit completion through `ogh_submit_corrective_action_completion(uuid,text,text)`.
+- Completion summary and evidence reference are mandatory.
+- Submission moves the action to `pending_verification`.
+- An authorised owner, group administrator or subsidiary administrator must independently verify and close the action.
+- The verifier must be a different user from the completion submitter, and verification notes are mandatory.
+- Closed records cannot be updated or reopened; further work requires a new action.
 
-## Authorisation model
+The employee home workspace now includes an assigned-action list, start-work action and completion-submission form. The employee RLS policy exposes only actions assigned to that authenticated user and active membership.
 
-- Parent-level owner/group administrator: company-wide internal oversight.
-- Subsidiary administrator: only records for the subsidiary explicitly assigned through an active membership.
-- Employee: only specifically authorised operational records; no automatic access to risk, control, HR-sensitive or board records.
-- Stakeholder/public: no access to these internal registers.
-- No role is inferred from profile metadata or user-editable JWT metadata.
+## Security and access
 
-RLS must enforce scope in the database. Hiding a tab or button is not an access-control mechanism.
+- RLS remains enabled on all six risk/control/action tables.
+- Anonymous users have no SELECT access to corrective actions and no execute access to the privileged completion/start RPCs.
+- Authenticated users cannot delete corrective actions or write action event history.
+- The assignment check excludes viewer memberships.
+- Security-definer functions use fixed `search_path = pg_catalog`, qualified object names and restricted EXECUTE grants.
+- Existing membership governance triggers and risk/control group-admin policies were not replaced.
+- No real administrators, assignees, risk records, controls, assessments, links or corrective actions were created.
 
-## Workflow rules
+## Frontend changes
 
-1. Record a risk with evidence-backed description and inherent rating.
-2. Link one or more controls to the risk.
-3. Record control design and implementation status separately from test effectiveness.
-4. Append a control assessment; do not edit historical test results.
-5. Where the result is partially effective or ineffective, create a corrective action.
-6. Assign only to an active, authorised membership within the same company and subsidiary scope.
-7. Record action progress and completion evidence.
-8. Require a different authorised person to verify evidence and close the action.
-9. Retain the full event trail and show overdue, due-soon, unassigned and awaiting-verification queues.
+The CEO governance workspace adds:
+- Group/subsidiary scope selection for risk and control records.
+- Risk-control relationship management.
+- Corrective-action creation from a risk, control or adverse control assessment.
+- Action status, completion evidence and independent verification fields.
+- Action history display and the existing assessment follow-up queue.
 
-## Safety and implementation gates
+The employee home workspace shows only assigned actions and supports starting work and submitting completion for review.
 
-No production migration or write workflow is authorised by this design document.
+All CEO governance writes remain blocked by `OGH_PRODUCTION_WORKFLOWS_ENABLED = false`. This safety lock has not been changed.
 
-Before implementation:
-- Review the exact existing constraints, triggers, grants, indexes and policies.
-- Design additive, non-destructive migrations.
-- Keep RLS enabled and default-deny for exposed tables.
-- Add explicit company and subsidiary scope checks to every policy.
-- Use least-privilege grants and fixed search paths for any privileged database function.
-- Preserve existing membership governance protections and audit history.
-- Test owner, group-admin, subsidiary-admin, employee and anonymous access, including cross-subsidiary denial.
-- Test that action submitters cannot verify their own closure.
-- Run Supabase security and performance advisors.
-- Keep `OGH_PRODUCTION_WORKFLOWS_ENABLED` false until each workflow has passed review and received separate approval.
+## Migrations
 
-## Current frontend enhancement
+- `ogh_enterprise_risk_control_corrective_action_lifecycle`
+- `ogh_risk_assessment_scope_and_scoring_guards`
+- `ogh_corrective_action_assignee_completion_workflow`
+- `ogh_corrective_action_assignment_role_scope_hardening`
+- `ogh_risk_control_relationship_audit`
+- `ogh_corrective_action_assignee_start_workflow`
 
-The CEO governance workspace now includes a read-only **Management follow-up queue** derived from recorded control assessments with outcomes `partially_effective` or `ineffective`. It displays assessment findings, due-date signals and a shortcut to the related control. It explicitly does not claim that a corrective action has been assigned, completed or verified.
+## Verification performed
 
-The subsidiary structure description has also been corrected to refer to nine registered subsidiaries.
+- Supabase migrations applied successfully.
+- RLS is enabled on the existing risk/control/assessment tables and all three new tables.
+- Policy counts verified: enterprise risks 4, internal controls 4, control assessments 4, risk-control links 3, corrective actions 4, corrective-action events 2.
+- Privilege checks confirmed: anon cannot read corrective actions or execute completion RPCs; authenticated clients cannot delete actions or insert action-history rows; authenticated users can execute the controlled completion RPC.
+- A transaction-scoped lifecycle test created temporary risk, control, link, assessment and action records, tested database risk scoring, assignment, start, completion submission and rejection of self-verification, then rolled the transaction back. No test records remain.
+- Real browser testing and role-by-role tests with actual subsidiary-admin/employee memberships remain release gates.
 
-## Verification boundary
+## Remaining work
 
-The frontend enhancement is isolated on its feature branch and must pass repository CI before merge. The live Supabase schema and production data have not been changed by this proposal.
+1. Complete browser and mobile testing for CEO and employee views.
+2. Test cross-subsidiary denial using actual authorised subsidiary-admin accounts when appointed.
+3. Add controlled evidence-file linking to OGH's private evidence storage; current action forms record evidence references only.
+4. Add a verified-member picker instead of requiring an assignee user UUID in the CEO form.
+5. Add risk appetite/tolerance configuration and management-approved risk-band thresholds; scores are currently raw 1–25 products and no risk bands are inferred.
+6. Build subsidiary and group risk dashboards, overdue queues and management reporting.
+7. Continue policy revision history and formal evidence/approval linkage as a separate workstream.
+
+## Production boundary
+
+The database structures and controlled RPCs are deployed, but the frontend production write lock remains disabled. No actual business activity is implied by the empty registers. Do not enable production writes until CI, browser, mobile, access-scope and security-advisor checks pass and the owner separately approves activation.
