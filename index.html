@@ -6866,13 +6866,10 @@ document.getElementById("f2OfferingList")?.addEventListener("click",e=>{const ed
    const card=event.target.closest(".sub-card");
    if(!card)return;
    mount();
-   const id=card.dataset.subsidiaryId;
-   if(id)loadGovernance(id);
   }
   if(event.target.closest("[data-enter-insurance]")){
    mount();
-   const id=activeSubsidiaryDashboardId;
-   if(id)loadGovernance(id);
+   document.querySelector('#oghSubsidiaryTabs [data-ogh-tab="governance"]')?.click();
   }
  });
  window.oghLoadSubsidiaryGovernance=loadGovernance;
