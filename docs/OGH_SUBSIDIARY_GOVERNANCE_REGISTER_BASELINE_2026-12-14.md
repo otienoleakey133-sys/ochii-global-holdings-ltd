@@ -90,7 +90,7 @@ The subsidiary workspace is being simplified to five clear sections:
 4. Finance & Assets
 5. Governance
 
-Ordinary employees see the operational sections relevant to their assigned subsidiary. Finance and governance remain hidden from ordinary employee accounts. The Governance section and detailed corporate framework are available only to authorised management. The subsidiary directory continues to scope employee accounts to their single active subsidiary.
+Ordinary staff and manager memberships see the operational sections relevant to their assigned subsidiary, and their directory remains limited to that single active subsidiary. A parent-level `group_admin` signs in through the employee authentication route but receives group-wide management access, including Finance & Assets and Governance. A subsidiary-level `subsidiary_admin` receives management access only within the one subsidiary assigned to that membership. Ordinary staff and manager memberships do not receive these management permissions.
 
 The group operations completeness check now expects all nine subsidiaries, including OGH Insurance.
 
