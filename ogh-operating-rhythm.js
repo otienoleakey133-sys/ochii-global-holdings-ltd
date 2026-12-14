@@ -133,8 +133,7 @@
   if(typeof activePortalRole==="undefined"||activePortalRole!=="ceo"||!client||!host||!$("ceoOfficeView")?.classList.contains("active"))return;
   mount();if(!loaded)load();
  }
- const original=window.openDashboardView;
- if(typeof original==="function")window.openDashboardView=function(){const result=original.apply(this,arguments);if(arguments[0]==="ceoOfficeView")setTimeout(activate,160);return result;};
+ document.addEventListener("ogh:viewchange",e=>{if(e.detail?.viewId==="ceoOfficeView")setTimeout(activate,0);});
  document.addEventListener("click",e=>{if(e.target.closest('[data-ceo-jump="oghStructureWorkspace"]'))setTimeout(activate,180);});
  const host=$("oghStructureWorkspace");if(host&&typeof MutationObserver!=="undefined")new MutationObserver(activate).observe(host,{attributes:true,attributeFilter:["class","hidden","style"]});
  document.addEventListener("DOMContentLoaded",activate);setTimeout(activate,700);
