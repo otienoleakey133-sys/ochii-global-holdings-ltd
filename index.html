@@ -5790,7 +5790,7 @@ document.getElementById("hrEmployeeForm")?.addEventListener("submit",async event
     if(!selected || (selected.subsidiary_id && selected.subsidiary_id!==subsidiaryId)){message.textContent="The selected department does not belong to the selected business unit.";return;}
   }
   const workEmail=String(values.official_work_email||"").trim().toLowerCase();
-  if(workEmail && !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(workEmail)){message.textContent="Enter a valid official work email, or leave the field blank until it is confirmed.";return;}
+  if(workEmail && (!workEmail.includes("@") || workEmail.lastIndexOf(".") < workEmail.indexOf("@")+2)){message.textContent="Enter a valid official work email, or leave the field blank until it is confirmed.";return;}
   const payload={company_id:"6b643edf-ec87-49ef-aa30-07b698df8b95",subsidiary_id:subsidiaryId,department_id:departmentId,legal_full_name:fullName,preferred_name:String(values.preferred_name||"").trim()||null,job_title:jobTitle,official_work_email:workEmail||null,employment_type:values.employment_type,employment_status:values.employment_status,start_date:values.start_date,end_date:values.end_date||null};
   button.disabled=true;message.textContent="Submitting employee record to Supabase…";
   try{
