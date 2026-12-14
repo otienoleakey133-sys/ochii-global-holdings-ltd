@@ -40,7 +40,7 @@
   const buttons=[...scope.querySelectorAll("button")].filter(b=>b.hasAttribute(attr.name)&&!b.hasAttribute("data-ceo-jump"));
   const panels=[...scope.querySelectorAll("["+panelAttr+"]")];
   if(!buttons.length||!panels.length)return;
-  const activeButton=buttons.find(b=>b.classList.contains("active"))||button;
+  const activeButton=buttons.find(b=>b.classList.contains("active"))||buttons[0];
   const activeKey=activeButton.getAttribute(attr.name);
   const list=activeButton.parentElement;
   if(list){list.classList.add("ogh-standard-tablist");list.setAttribute("role","tablist");list.setAttribute("aria-orientation","horizontal");}
