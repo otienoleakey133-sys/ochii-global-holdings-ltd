@@ -6098,7 +6098,7 @@ async function loadInvestorWorkspace(){
   try{
     const {data:userData,error:userError}=await client.auth.getUser();if(userError)throw userError;
     const user=userData?.user;if(!user)throw new Error("Sign in to access your investor account.");
-    status.innerHTML="<h3>Investor workspace connected</h3><p>Signed-in identity verified. Your private account and company-scoped records are loaded under database access policies.</p>";
+    status.innerHTML=OGH_PRODUCTION_WORKFLOWS_ENABLED?"<h3>Investor workspace connected</h3><p>Signed-in identity verified. Your private account and company-scoped records are loaded under database access policies.</p>":"<h3>Investor infrastructure connected · Read-only safety mode</h3><p>Your private account, disclosures and ownership records can be reviewed. New onboarding and enquiry writes remain locked until the separate production workflow review is completed.</p>";
     const accountResult=await client.from("ogh_investor_accounts").select("id,account_reference,legal_name,contact_email,account_status,kyc_status,created_at").eq("user_id",user.id).maybeSingle();
     if(accountResult.error)throw accountResult.error;
     if(accountResult.data){
@@ -6138,14 +6138,14 @@ document.addEventListener("click",event=>{
 
 document.addEventListener("submit",async event=>{
   if(event.target.id==="investorAccountForm"){
-    event.preventDefault();const form=event.target;const button=form.querySelector('button[type="submit"]');button.disabled=true;oghInvestorMessage('[data-investor-account-message]','Creating your account…');
+    event.preventDefault();const form=event.target;const button=form.querySelector('button[type="submit"]');if(!OGH_PRODUCTION_WORKFLOWS_ENABLED){oghInvestorMessage('[data-investor-account-message]','OGH production write lock is active. No investor account was created.',true);return;}button.disabled=true;oghInvestorMessage('[data-investor-account-message]','Creating your account…');
     try{const {data,error}=await client.auth.getUser();if(error)throw error;if(!data.user)throw new Error("Sign in before creating an investor account.");
       const payload={user_id:data.user.id,company_id:OGH_PARENT_COMPANY_ID,legal_name:form.elements.legal_name.value.trim(),contact_email:form.elements.contact_email.value.trim(),contact_phone:form.elements.contact_phone.value.trim()||null,country_code:form.elements.country_code.value.trim().toUpperCase()||null};
       const result=await client.from("ogh_investor_accounts").insert(payload);if(result.error)throw result.error;form.reset();await loadInvestorWorkspace();
     }catch(error){oghInvestorMessage('[data-investor-account-message]',error.message||"Account creation failed.",true);}finally{button.disabled=false;}
   }
   if(event.target.id==="investmentEnquiryForm"){
-    event.preventDefault();const form=event.target;const button=form.querySelector('button[type="submit"]');button.disabled=true;oghInvestorMessage('[data-investment-enquiry-message]','Submitting your enquiry…');
+    event.preventDefault();const form=event.target;const button=form.querySelector('button[type="submit"]');if(!OGH_PRODUCTION_WORKFLOWS_ENABLED){oghInvestorMessage('[data-investment-enquiry-message]','OGH production write lock is active. No enquiry was submitted.',true);return;}button.disabled=true;oghInvestorMessage('[data-investment-enquiry-message]','Submitting your enquiry…');
     try{const {data,error}=await client.auth.getUser();if(error)throw error;if(!data.user)throw new Error("Sign in to submit an enquiry.");if(!form.dataset.accountId)throw new Error("Create your investor account first.");
       const q=form.elements.indicative_quantity.value;const payload={company_id:OGH_PARENT_COMPANY_ID,subsidiary_id:form.elements.subsidiary_id.value||null,investor_account_id:form.dataset.accountId,user_id:data.user.id,enquiry_type:form.elements.enquiry_type.value,share_class_id:form.elements.share_class_id.value||null,indicative_quantity:q?Number(q):null,message:form.elements.message.value.trim()};
       const result=await client.from("ogh_investment_enquiries").insert(payload);if(result.error)throw result.error;form.reset();await loadInvestorWorkspace();oghInvestorMessage('[data-investment-enquiry-message]','Enquiry received. This is not an order or share allocation.');
