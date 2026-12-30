@@ -5958,7 +5958,8 @@ document.addEventListener("click", event => {
   card.querySelectorAll("[data-subsidiary-tab]").forEach(item => item.setAttribute("aria-expanded",String(item===button)));
   panel.hidden = false;
   if (tab === "invest") {
-    content.innerHTML = '<h4>Invest in '+name.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))+'</h4><p>Investment access is being prepared. Share classes, ownership records, verified pricing, investor onboarding and regulated order execution must be established before any shares can be bought or sold.</p><div class="tool-panel-actions"><button type="button" disabled aria-disabled="true">Buy — coming later</button><button type="button" disabled aria-disabled="true">Sell — coming later</button></div><p class="tool-panel-note">Preview only. These controls do not place orders, accept funds or create share ownership.</p>';
+    const safeInvestName=name.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    content.innerHTML = '<h4>Invest in '+safeInvestName+'</h4><p>This subsidiary now has a company-scoped investor account, enquiry, share-class and controlled transaction pathway. Its share register remains separate from OGH parent-company capital.</p><div class="ogh-invest-status"><strong>Public dealing: not enabled</strong><span>Buy and sell orders remain closed until this subsidiary’s legal authority, regulatory permissions, approved share class and settlement controls are verified.</span></div><div class="tool-panel-actions"><button type="button" data-open-subsidiary-invest>Open subsidiary investor workspace</button></div><p class="tool-panel-note">The investor workspace can record enquiries and show verified holdings. It does not accept funds or create share ownership while the production write lock is active.</p>';
   } else if (tab === "performance") {
     content.innerHTML = '<h4>Performance over time · P&amp;L</h4><div class="pnl-empty"><strong>Performance data not yet connected</strong><span>No verified revenue, cost, valuation or profit-and-loss history is currently available for this subsidiary. A chart will appear after approved financial reporting data is connected.</span></div><p>Future view: selectable reporting periods, revenue, expenses, net profit/loss and a dated performance chart.</p>';
   } else {
@@ -6123,6 +6124,16 @@ async function loadInvestorWorkspace(){
     document.getElementById("investorActivityList").innerHTML=records.length?records.map(x=>'<article class="ogh-invest-record"><strong>'+oghInvestorEsc(x.kind)+' · '+oghInvestorEsc(x.title)+'</strong><span>Status: '+oghInvestorEsc(x.status)+' · '+oghInvestorEsc(new Date(x.date).toLocaleString())+'</span><p>'+oghInvestorEsc(x.detail)+'</p></article>').join(""):'<article class="ogh-invest-record"><strong>No investor activity yet</strong><p>Your enquiries and any authorised transaction records will appear here.</p></article>';
   }catch(error){status.innerHTML='<h3>Investor workspace could not be loaded</h3><p>'+oghInvestorEsc(error.message||"Database request failed")+'</p>';console.error("OGH investor workspace:",error);}
 }
+
+document.addEventListener("click",event=>{
+  const investButton=event.target.closest("[data-open-subsidiary-invest]");
+  if(!investButton)return;
+  const card=investButton.closest(".sub-card");
+  if(!card)return;
+  const target=document.getElementById("investmentSubsidiarySelect");
+  openDashboardView("investView");
+  if(target)target.value=card.dataset.subsidiaryId||"";
+});
 
 document.addEventListener("submit",async event=>{
   if(event.target.id==="investorAccountForm"){
