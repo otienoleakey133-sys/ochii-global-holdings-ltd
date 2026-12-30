@@ -170,7 +170,8 @@ create policy ogh_investor_accounts_admin_update on public.ogh_investor_accounts
 
 drop policy if exists ogh_investment_share_classes_public_read on public.ogh_investment_share_classes;
 create policy ogh_investment_share_classes_public_read on public.ogh_investment_share_classes for select to authenticated using (
-  (is_publicly_disclosed = true and status = 'active')
+  ogh_private.is_group_admin(company_id)
+  or (is_publicly_disclosed = true and status = 'active')
   or exists (select 1 from public.ogh_investment_share_ledger l where l.share_class_id = id and l.user_id = (select auth.uid()))
 );
 drop policy if exists ogh_investment_share_classes_admin_insert on public.ogh_investment_share_classes;
