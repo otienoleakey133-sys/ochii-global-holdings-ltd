@@ -4289,6 +4289,8 @@ const SUPABASE_PUBLISHABLE_KEY =
 // OGH Main is the production application. Sensitive writes remain disabled
 // until each production workflow has passed its own permission and validation review.
 const OGH_PRODUCTION_WORKFLOWS_ENABLED = false;
+// Investor account onboarding is independently permitted; share dealing remains locked.
+const OGH_INVESTOR_ACCOUNT_REGISTRATION_ENABLED = true;
 
 const SITE_URL =
   "https://otienoleakey133-sys.github.io/ochii-global-holdings-ltd/";
@@ -5974,7 +5976,7 @@ document.addEventListener("click", event => {
   panel.hidden = false;
   if (tab === "invest") {
     const safeInvestName=name.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-    content.innerHTML = '<h4>Invest in '+safeInvestName+'</h4><p>This subsidiary now has a company-scoped investor account, enquiry, share-class and controlled transaction pathway. Its share register remains separate from OGH parent-company capital.</p><div class="ogh-invest-status"><strong>Public dealing: not enabled</strong><span>Buy and sell orders remain closed until this subsidiary’s legal authority, regulatory permissions, approved share class and settlement controls are verified.</span></div><div class="tool-panel-actions"><button type="button" data-open-subsidiary-invest>Open subsidiary investor workspace</button></div><p class="tool-panel-note">The investor workspace can record enquiries and show verified holdings. It does not accept funds or create share ownership while the production write lock is active.</p>';
+    content.innerHTML = '<h4>Invest in '+safeInvestName+'</h4><p>Open a dedicated investor account for '+safeInvestName+'. Your account, application, holdings and shareholder records remain separate from the parent company and every other subsidiary.</p><div class="ogh-invest-status"><strong>Investor account registration: available</strong><span>You can create an investor account for this subsidiary using your existing OGH login. Approval and verification are handled separately for this company.</span></div><div class="ogh-invest-status"><strong>Public dealing: not enabled</strong><span>Share purchases, sales and settlement remain closed until legal authority, regulatory permissions, approved share classes and settlement controls are verified.</span></div><div class="tool-panel-actions"><button type="button" data-open-subsidiary-invest>Open '+safeInvestName+' investor account</button></div><p class="tool-panel-note">Creating an investor account does not make you a shareholder, reserve shares or accept investment funds.</p>';
   } else if (tab === "performance") {
     content.innerHTML = '<h4>Performance over time · P&amp;L</h4><div class="pnl-empty"><strong>Performance data not yet connected</strong><span>No verified revenue, cost, valuation or profit-and-loss history is currently available for this subsidiary. A chart will appear after approved financial reporting data is connected.</span></div><p>Future view: selectable reporting periods, revenue, expenses, net profit/loss and a dated performance chart.</p>';
   } else {
@@ -6197,7 +6199,7 @@ document.addEventListener("click",event=>{
 document.addEventListener("submit",async event=>{
   if(event.target.id==="investorAccountForm"){
     event.preventDefault();const form=event.target;const button=form.querySelector('button[type="submit"]');
-    if(!OGH_PRODUCTION_WORKFLOWS_ENABLED){oghInvestorMessage('[data-investor-account-message]','OGH production write lock is active. No investor account was created.',true);return;}
+    if(!OGH_INVESTOR_ACCOUNT_REGISTRATION_ENABLED){oghInvestorMessage('[data-investor-account-message]','Investor account registration is temporarily unavailable.',true);return;}
     button.disabled=true;oghInvestorMessage('[data-investor-account-message]','Creating your company-specific investor account…');
     try{
       const {data,error}=await client.auth.getUser();if(error)throw error;if(!data.user)throw new Error("Sign in before creating an investor account.");
