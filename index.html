@@ -2248,6 +2248,9 @@ button { font-size:12px; }
 #oghCeoMenuPanel .ceo-menu-note{font-size:9px}
 @media(max-width:700px){#oghCeoQuickMenu{top:calc(72px + env(safe-area-inset-top));left:12px}#oghCeoMenuToggle{padding:10px 12px;font-size:11px}#oghCeoMenuPanel{max-height:72vh;width:min(350px,calc(100vw - 24px))}}
 @media(min-width:1100px){#oghCeoMenuPanel{width:370px}}
+
+/* INVESTMENT NAVIGATION AND COMPANY-SCOPED INVESTOR PATHWAYS */
+.ogh-invest-panel{border-color:rgba(216,180,106,.32);background:linear-gradient(145deg,rgba(20,43,68,.96),rgba(8,20,34,.98))}.ogh-invest-panel h2{margin:5px 0 9px;color:var(--text);font-size:20px}.ogh-invest-panel h3{margin:18px 0 8px;color:var(--gold);font-size:13px}.ogh-invest-panel ul{padding-left:19px;color:var(--muted);font-size:12px;line-height:1.8}.ogh-invest-status{display:grid;gap:6px;margin:14px 0;padding:13px;border:1px solid rgba(216,180,106,.35);border-radius:9px;background:rgba(216,180,106,.07)}.ogh-invest-status strong{color:#f0d18f;font-size:12px}.ogh-invest-status span{color:var(--muted);font-size:11px;line-height:1.6}.ogh-invest-company-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.ogh-invest-company-grid article{min-width:0;padding:14px;border:1px solid rgba(216,180,106,.22);border-radius:10px;background:linear-gradient(145deg,#142943,#0b1929)}.ogh-invest-company-grid h3{margin:0 0 7px;font-size:12px}.ogh-invest-company-grid p{min-height:34px;color:var(--muted);font-size:10px;line-height:1.5}.ogh-invest-company-grid button{width:100%;padding:9px;border:1px solid rgba(216,180,106,.4);border-radius:7px;background:rgba(216,180,106,.1);color:var(--gold);font-size:10px;font-weight:700}.ogh-invest-panel .tool-panel-actions button:disabled{opacity:.65;cursor:not-allowed}@media(max-width:700px){.ogh-invest-company-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ogh-invest-panel{padding:16px}}@media(max-width:420px){.ogh-invest-company-grid{grid-template-columns:1fr}}
 </style>
 </head>
 
@@ -3041,6 +3044,32 @@ button { font-size:12px; }
   </section>
 
   <!-- REPORTS -->
+
+  <section id="investView" class="dashboard-view">
+    <div class="section-heading"><h2>Invest</h2><span>Parent company · Subsidiary capital</span></div>
+    <p class="subtext">Explore the investment structure of Ochii Global Holdings Ltd and its nine business subsidiaries. Parent-company shares and subsidiary shares are separate securities with separate ownership registers, approvals and legal rights.</p>
+    <section class="content-panel ogh-invest-panel">
+      <div class="eyebrow">Parent company · Ochii Global Holdings Ltd</div>
+      <h2>Invest in OGH</h2>
+      <p>The parent-company investment pathway is distinct from investments in individual subsidiaries.</p>
+      <div class="ogh-invest-status"><strong>Investment status: Not open for public dealing</strong><span>No verified public offer, live market price, executable buy/sell facility or approved settlement route is currently published here.</span></div>
+      <div class="tool-panel-actions"><button type="button" disabled aria-disabled="true">Buy OGH shares · Not open</button><button type="button" disabled aria-disabled="true">Sell OGH shares · Not open</button></div>
+      <p class="tool-panel-note">These controls are intentionally disabled. This portal does not currently accept investment funds or execute share transactions.</p>
+    </section>
+    <div class="section-heading"><h2>Subsidiary investment pathways</h2><span>Separate company registers</span></div>
+    <section class="ogh-invest-company-grid">
+      <article><h3>OGH Capital Markets</h3><p>Separate subsidiary capital and ownership pathway.</p><button type="button" data-open-view="businessesView">Open Companies</button></article>
+      <article><h3>OGH Financial Services</h3><p>Separate subsidiary capital and ownership pathway.</p><button type="button" data-open-view="businessesView">Open Companies</button></article>
+      <article><h3>OGH Healthcare Group</h3><p>Separate subsidiary capital and ownership pathway.</p><button type="button" data-open-view="businessesView">Open Companies</button></article>
+      <article><h3>OGH Infrastructure</h3><p>Separate subsidiary capital and ownership pathway.</p><button type="button" data-open-view="businessesView">Open Companies</button></article>
+      <article><h3>OGH Agri Ventures</h3><p>Separate subsidiary capital and ownership pathway.</p><button type="button" data-open-view="businessesView">Open Companies</button></article>
+      <article><h3>OGH Technologies</h3><p>Separate subsidiary capital and ownership pathway.</p><button type="button" data-open-view="businessesView">Open Companies</button></article>
+      <article><h3>OGH Energy</h3><p>Separate subsidiary capital and ownership pathway.</p><button type="button" data-open-view="businessesView">Open Companies</button></article>
+      <article><h3>OGH Media</h3><p>Separate subsidiary capital and ownership pathway.</p><button type="button" data-open-view="businessesView">Open Companies</button></article>
+      <article><h3>OGH Insurance</h3><p>Separate subsidiary capital and ownership pathway.</p><button type="button" data-open-view="businessesView">Open Companies</button></article>
+    </section>
+    <p class="subtext">Each subsidiary's Invest tab is available inside its workspace. No subsidiary shares are represented as available for sale unless the company-specific share structure and approvals are verified.</p>
+  </section>
 
   <section id="reportsView" class="dashboard-view">
 
@@ -4213,6 +4242,7 @@ button { font-size:12px; }
 <nav class="main-navigation" aria-label="Main dashboard navigation">
   <button class="nav-item active" type="button" data-view="homeView"><span>⌂</span>Home</button>
   <button class="nav-item" type="button" data-view="businessesView"><span>▦</span>Companies</button>
+  <button class="nav-item" type="button" data-view="investView"><span>◆</span>Invest</button>
   <button class="nav-item" type="button" data-view="reportsView"><span>▤</span>Reports</button>
   <button class="nav-item" type="button" data-view="moreView"><span>☰</span>More</button>
 </nav>
@@ -4294,8 +4324,8 @@ let activePortalRole = null;
 const PORTAL_VIEW_ACCESS = {
   public: ["publicView"],
   stakeholder: ["stakeholderView"],
-  ceo: ["homeView","businessesView","subsidiaryDashboardView","structureView","departmentsView","projectsView","hrView","reportsView","auditView","moreView","ceoOfficeView","operationsView","tradingView","settingsView","accessView"],
-  employee: ["homeView","businessesView","subsidiaryDashboardView","departmentsView","projectsView","hrView","reportsView","moreView","tradingView","settingsView"]
+  ceo: ["homeView","businessesView","investView","subsidiaryDashboardView","structureView","departmentsView","projectsView","hrView","reportsView","auditView","moreView","ceoOfficeView","operationsView","tradingView","settingsView","accessView"],
+  employee: ["homeView","businessesView","investView","subsidiaryDashboardView","departmentsView","projectsView","hrView","reportsView","moreView","tradingView","settingsView"]
 };
 
 function applyPortalNavigation(portal) {
@@ -4350,7 +4380,7 @@ function getErrorMessage(error) {
 
 function openDashboardView(viewId) {
   const allowedViews = [
-    "publicView","stakeholderView","homeView","businessesView","ochiiAiView",
+    "publicView","stakeholderView","homeView","businessesView","investView","ochiiAiView",
     "subsidiaryDashboardView","structureView","departmentsView",
     "projectsView","hrView","reportsView","auditView","moreView",
     "ceoOfficeView","operationsView","tradingView","settingsView","accessView"
@@ -4402,7 +4432,7 @@ function openDashboardView(viewId) {
   }
 
   document.querySelectorAll(".nav-item").forEach(button => button.classList.remove("active"));
-  const topLevelViews = ["homeView","businessesView","reportsView","moreView"];
+  const topLevelViews = ["homeView","businessesView","investView","reportsView","moreView"];
   const navTarget = topLevelViews.includes(viewId) ? viewId : (viewId === "subsidiaryDashboardView" ? "businessesView" : "moreView");
   const selectedButton = document.querySelector('.nav-item[data-view="' + navTarget + '"]');
   if (selectedButton) selectedButton.classList.add("active");
@@ -6956,12 +6986,14 @@ document.getElementById("f2OfferingList")?.addEventListener("click",e=>{const ed
     operations:makePanel("operations","Operations"),
     people:makePanel("people","People"),
     finance:makePanel("finance","Finance and assets"),
-    governance:makePanel("governance","Governance")
+    governance:makePanel("governance","Governance"),
+    invest:makePanel("invest","Invest")
    };
    const nav=document.createElement("nav");
    nav.id="oghSubsidiaryTabs";
    nav.setAttribute("aria-label","Subsidiary workspace sections");
-   nav.innerHTML=[["overview","Overview"],["operations","Operations"],["people","People"],["finance","Finance & Assets"],["governance","Governance"]].map(([key,label])=>'<button type="button" data-ogh-tab="'+key+'" aria-selected="'+(key==="overview"?"true":"false")+'">'+label+'</button>').join("");
+   nav.innerHTML=[["overview","Overview"],["operations","Operations"],["people","People"],["finance","Finance & Assets"],["invest","Invest"],["governance","Governance"]].map(([key,label])=>'<button type="button" data-ogh-tab="'+key+'" aria-selected="'+(key==="overview"?"true":"false")+'">'+label+'</button>').join("");
+   panels.invest.innerHTML='<section class="content-panel ogh-invest-panel"><div class="eyebrow">Subsidiary capital · Investor access</div><h2>Invest in this subsidiary</h2><p>Review the company-specific investment pathway, share-class information and approved investor disclosures. This register is separate from the OGH parent-company share capital.</p><div class="ogh-invest-status"><strong>Investment status: Not open for public dealing</strong><span>No verified public offer, live market price, executable buy/sell facility or approved settlement route is currently published here.</span></div><div class="tool-panel-actions"><button type="button" disabled aria-disabled="true">Buy shares · Not open</button><button type="button" disabled aria-disabled="true">Sell shares · Not open</button></div><p class="tool-panel-note">These controls are intentionally disabled. Opening an investment account or submitting an enquiry does not create share ownership, reserve shares, accept funds or execute a trade.</p><h3>Investment information</h3><ul><li>Company-specific share classes and rights, once legally verified.</li><li>Approved issue / transfer documents and shareholder disclosures.</li><li>Verified valuation and pricing only when formally established.</li><li>Investor onboarding, identity checks and authorised approvals.</li></ul><p class="subtext">For an investment enquiry, contact OGH through the authorised Investor Relations channel. Do not send money to personal accounts or rely on unofficial share offers.</p></section>';
    const remaining=[...root.children].filter(el=>el!==back&&el!==welcome);
    remaining.forEach(el=>{
     if(el.id==="subsidiaryFrameworkWorkspace"){panels.governance.appendChild(el);return;}
