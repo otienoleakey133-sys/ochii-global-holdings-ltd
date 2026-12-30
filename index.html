@@ -7152,7 +7152,7 @@ document.getElementById("f2OfferingList")?.addEventListener("click",e=>{const ed
    built=true;
   }
   const manager=canManage();
-  const visible={overview:true,operations:true,people:true,finance:activePortalRole==="ceo"||activePortalMembership?.role==="group_admin",governance:manager};
+  const visible={overview:true,operations:true,people:true,finance:activePortalRole==="ceo"||activePortalMembership?.role==="group_admin",invest:true,governance:manager};
   const nav=document.getElementById("oghSubsidiaryTabs");
   nav?.querySelectorAll("[data-ogh-tab]").forEach(button=>{button.hidden=!visible[button.dataset.oghTab];});
   const framework=root.querySelector("#subsidiaryFrameworkWorkspace");
