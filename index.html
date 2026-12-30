@@ -3052,6 +3052,10 @@ button { font-size:12px; }
   <section id="investView" class="dashboard-view">
     <div class="section-heading"><h2>Invest</h2><span>Investor accounts · Ownership · Capital</span></div>
     <p class="subtext">Manage your investor profile, submit a non-binding investment enquiry and review verified holdings and transaction records. Parent-company shares and subsidiary shares are recorded separately.</p>
+    <section class="content-panel ogh-invest-panel" id="oghInvestorScopeBanner" aria-live="polite">
+      <div class="eyebrow">Selected investment portal</div><h2 id="oghInvestorScopeTitle">Ochii Global Holdings Ltd · Parent investor portal</h2>
+      <p id="oghInvestorScopeDescription">Create or access your investor profile for the parent company. You can also select a subsidiary investment scope below; your enquiries and holdings remain separately attributed to the selected entity.</p>
+    </section>
     <div id="investorWorkspaceStatus" class="content-panel" role="status" aria-live="polite"><h3>Investor workspace</h3><p>Checking your authenticated investor account and available company disclosures…</p></div>
     <section class="content-panel ogh-invest-panel" id="investorAccountPanel">
       <div class="eyebrow">Investor onboarding</div><h2>Your investor account</h2>
@@ -6095,6 +6099,7 @@ document.addEventListener("submit",async event=>{
 
 /* INVESTOR ACCOUNT, DISCLOSURE, ENQUIRY AND HOLDING WORKSPACE */
 let oghPendingInvestmentSubsidiaryId = null;
+let oghPendingInvestmentSubsidiaryName = null;
 const oghInvestorEsc = value => String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function oghInvestorMessage(selector,message,isError=false){const el=document.querySelector(selector);if(el){el.textContent=message;el.style.color=isError?"#ffb4a8":"var(--muted)";}}
 async function loadInvestorWorkspace(){
@@ -6119,6 +6124,14 @@ async function loadInvestorWorkspace(){
     if(subs.error)throw subs.error;
     const target=document.getElementById("investmentSubsidiarySelect");target.innerHTML='<option value="">Ochii Global Holdings Ltd · Parent company</option>'+(subs.data||[]).map(x=>'<option value="'+oghInvestorEsc(x.id)+'">'+oghInvestorEsc(x.name)+'</option>').join("");
     if(oghPendingInvestmentSubsidiaryId){target.value=oghPendingInvestmentSubsidiaryId;oghPendingInvestmentSubsidiaryId=null;}
+    const scopeTitle=document.getElementById("oghInvestorScopeTitle");
+    const scopeDescription=document.getElementById("oghInvestorScopeDescription");
+    const selectedSubsidiary=(subs.data||[]).find(x=>x.id===target.value);
+    if(scopeTitle)scopeTitle.textContent=selectedSubsidiary?selectedSubsidiary.name+" · Investor portal":"Ochii Global Holdings Ltd · Parent investor portal";
+    if(scopeDescription)scopeDescription.textContent=selectedSubsidiary
+      ?"Create or access your investor profile and investment enquiries for "+selectedSubsidiary.name+". This subsidiary's share classes, holdings and transactions are kept separate from the parent company and other subsidiaries."
+      :"Create or access your investor profile for the parent company. You can select a subsidiary investment scope below; its enquiries and holdings remain separately attributed to that entity.";
+    oghPendingInvestmentSubsidiaryName=null;
     const classes=await client.from("ogh_investment_share_classes").select("id,company_id,subsidiary_id,class_code,class_name,currency_code,nominal_value,dealing_enabled").eq("is_publicly_disclosed",true).eq("status","active").order("class_name");
     if(classes.error)throw classes.error;
     const classSelect=document.getElementById("investmentShareClassSelect");classSelect.innerHTML='<option value="">No published share class selected</option>'+(classes.data||[]).map(x=>'<option value="'+oghInvestorEsc(x.id)+'" data-subsidiary="'+oghInvestorEsc(x.subsidiary_id||"")+'">'+oghInvestorEsc(x.class_name)+' · '+oghInvestorEsc(x.class_code)+'</option>').join("");
@@ -6166,6 +6179,11 @@ document.addEventListener("click",event=>{
   const card=investButton.closest(".sub-card");
   if(!card)return;
   oghPendingInvestmentSubsidiaryId=card.dataset.subsidiaryId||null;
+  oghPendingInvestmentSubsidiaryName=card.querySelector("h3")?.textContent?.trim()||"Selected subsidiary";
+  const scopeTitle=document.getElementById("oghInvestorScopeTitle");
+  const scopeDescription=document.getElementById("oghInvestorScopeDescription");
+  if(scopeTitle)scopeTitle.textContent=oghPendingInvestmentSubsidiaryName+" · Investor portal";
+  if(scopeDescription)scopeDescription.textContent="You are opening the dedicated investment area for "+oghPendingInvestmentSubsidiaryName+". Create or access your investor profile, then use the company selector to keep enquiries and holdings attributed to this subsidiary.";
   openDashboardView("investView");
 });
 
