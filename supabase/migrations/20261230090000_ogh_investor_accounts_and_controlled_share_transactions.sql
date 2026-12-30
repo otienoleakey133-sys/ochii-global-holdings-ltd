@@ -153,8 +153,12 @@ create policy ogh_investment_share_classes_public_read on public.ogh_investment_
   (is_publicly_disclosed = true and status = 'active')
   or exists (select 1 from public.ogh_investment_share_ledger l where l.share_class_id = id and l.user_id = (select auth.uid()))
 );
-drop policy if exists ogh_investment_share_classes_admin_all on public.ogh_investment_share_classes;
-create policy ogh_investment_share_classes_admin_all on public.ogh_investment_share_classes for all to authenticated using (ogh_private.is_group_admin(company_id)) with check (ogh_private.is_group_admin(company_id));
+drop policy if exists ogh_investment_share_classes_admin_insert on public.ogh_investment_share_classes;
+create policy ogh_investment_share_classes_admin_insert on public.ogh_investment_share_classes for insert to authenticated with check (ogh_private.is_group_admin(company_id));
+drop policy if exists ogh_investment_share_classes_admin_update on public.ogh_investment_share_classes;
+create policy ogh_investment_share_classes_admin_update on public.ogh_investment_share_classes for update to authenticated using (ogh_private.is_group_admin(company_id)) with check (ogh_private.is_group_admin(company_id));
+drop policy if exists ogh_investment_share_classes_admin_delete on public.ogh_investment_share_classes;
+create policy ogh_investment_share_classes_admin_delete on public.ogh_investment_share_classes for delete to authenticated using (ogh_private.is_group_admin(company_id));
 
 drop policy if exists ogh_investment_enquiries_owner_select on public.ogh_investment_enquiries;
 create policy ogh_investment_enquiries_owner_select on public.ogh_investment_enquiries for select to authenticated using (user_id = (select auth.uid()) or ogh_private.is_group_admin(company_id));
