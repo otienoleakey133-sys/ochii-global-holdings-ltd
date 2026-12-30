@@ -121,6 +121,26 @@ create index if not exists ogh_investment_enquiries_user_created_idx on public.o
 create index if not exists ogh_investment_transactions_user_created_idx on public.ogh_investment_transactions(user_id,created_at desc);
 create index if not exists ogh_investment_transactions_scope_status_idx on public.ogh_investment_transactions(company_id,subsidiary_id,status);
 create index if not exists ogh_investment_share_ledger_user_class_idx on public.ogh_investment_share_ledger(user_id,share_class_id);
+create index if not exists ogh_investor_accounts_company_idx on public.ogh_investor_accounts(company_id);
+create index if not exists ogh_investor_accounts_reviewed_by_idx on public.ogh_investor_accounts(reviewed_by);
+create index if not exists ogh_investment_share_classes_subsidiary_idx on public.ogh_investment_share_classes(subsidiary_id);
+create index if not exists ogh_investment_share_classes_created_by_idx on public.ogh_investment_share_classes(created_by);
+create index if not exists ogh_investment_enquiries_company_idx on public.ogh_investment_enquiries(company_id);
+create index if not exists ogh_investment_enquiries_account_idx on public.ogh_investment_enquiries(investor_account_id);
+create index if not exists ogh_investment_enquiries_reviewed_by_idx on public.ogh_investment_enquiries(reviewed_by);
+create index if not exists ogh_investment_enquiries_share_class_idx on public.ogh_investment_enquiries(share_class_id);
+create index if not exists ogh_investment_enquiries_subsidiary_idx on public.ogh_investment_enquiries(subsidiary_id);
+create index if not exists ogh_investment_transactions_account_idx on public.ogh_investment_transactions(investor_account_id);
+create index if not exists ogh_investment_transactions_reviewed_by_idx on public.ogh_investment_transactions(reviewed_by);
+create index if not exists ogh_investment_transactions_share_class_idx on public.ogh_investment_transactions(share_class_id);
+create index if not exists ogh_investment_transactions_subsidiary_idx on public.ogh_investment_transactions(subsidiary_id);
+create index if not exists ogh_investment_share_ledger_company_idx on public.ogh_investment_share_ledger(company_id);
+create index if not exists ogh_investment_share_ledger_account_idx on public.ogh_investment_share_ledger(investor_account_id);
+create index if not exists ogh_investment_share_ledger_posted_by_idx on public.ogh_investment_share_ledger(posted_by);
+create index if not exists ogh_investment_share_ledger_share_class_idx on public.ogh_investment_share_ledger(share_class_id);
+create index if not exists ogh_investment_share_ledger_subsidiary_idx on public.ogh_investment_share_ledger(subsidiary_id);
+create unique index if not exists ogh_investment_share_classes_scope_code_uidx on public.ogh_investment_share_classes(company_id,coalesce(subsidiary_id,'00000000-0000-0000-0000-000000000000'::uuid),class_code);
+
 
 alter table public.ogh_investor_accounts enable row level security;
 alter table public.ogh_investment_share_classes enable row level security;
