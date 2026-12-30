@@ -99,7 +99,11 @@ create table if not exists public.ogh_investment_transactions (
     (status = 'settled' and settled_at is not null and length(btrim(coalesce(settlement_reference,''))) >= 6)
     or (status <> 'settled' and settled_at is null)
   ),
-  constraint ogh_investment_transaction_review_pair check ((reviewed_by is null) = (reviewed_at is null))
+  constraint ogh_investment_transaction_review_pair check ((reviewed_by is null) = (reviewed_at is null)),
+  constraint ogh_investment_transaction_approval_evidence_check check (
+    status not in ('approved','settled')
+    or (reviewed_by is not null and reviewed_at is not null and length(btrim(coalesce(approval_reference,''))) >= 6)
+  )
 );
 
 create table if not exists public.ogh_investment_share_ledger (
