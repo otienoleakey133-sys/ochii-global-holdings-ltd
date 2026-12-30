@@ -6086,6 +6086,7 @@ document.addEventListener("submit",async event=>{
 
 /* INVESTOR ACCOUNT, DISCLOSURE, ENQUIRY AND HOLDING WORKSPACE */
 const OGH_PARENT_COMPANY_ID = "6b643edf-ec87-49ef-aa30-07b698df8b95";
+let oghPendingInvestmentSubsidiaryId = null;
 const oghInvestorEsc = value => String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function oghInvestorMessage(selector,message,isError=false){const el=document.querySelector(selector);if(el){el.textContent=message;el.style.color=isError?"#ffb4a8":"var(--muted)";}}
 async function loadInvestorWorkspace(){
@@ -6109,6 +6110,7 @@ async function loadInvestorWorkspace(){
     const subs=await client.from("subsidiaries").select("id,code,name").eq("company_id",OGH_PARENT_COMPANY_ID).eq("status","active").order("name");
     if(subs.error)throw subs.error;
     const target=document.getElementById("investmentSubsidiarySelect");target.innerHTML='<option value="">Ochii Global Holdings Ltd · Parent company</option>'+(subs.data||[]).map(x=>'<option value="'+oghInvestorEsc(x.id)+'">'+oghInvestorEsc(x.name)+'</option>').join("");
+    if(oghPendingInvestmentSubsidiaryId){target.value=oghPendingInvestmentSubsidiaryId;oghPendingInvestmentSubsidiaryId=null;}
     const classes=await client.from("ogh_investment_share_classes").select("id,company_id,subsidiary_id,class_code,class_name,currency_code,nominal_value,dealing_enabled").eq("is_publicly_disclosed",true).eq("status","active").order("class_name");
     if(classes.error)throw classes.error;
     const classSelect=document.getElementById("investmentShareClassSelect");classSelect.innerHTML='<option value="">No published share class selected</option>'+(classes.data||[]).map(x=>'<option value="'+oghInvestorEsc(x.id)+'" data-subsidiary="'+oghInvestorEsc(x.subsidiary_id||"")+'">'+oghInvestorEsc(x.class_name)+' · '+oghInvestorEsc(x.class_code)+'</option>').join("");
@@ -6130,9 +6132,8 @@ document.addEventListener("click",event=>{
   if(!investButton)return;
   const card=investButton.closest(".sub-card");
   if(!card)return;
-  const target=document.getElementById("investmentSubsidiarySelect");
+  oghPendingInvestmentSubsidiaryId=card.dataset.subsidiaryId||null;
   openDashboardView("investView");
-  if(target)target.value=card.dataset.subsidiaryId||"";
 });
 
 document.addEventListener("submit",async event=>{
