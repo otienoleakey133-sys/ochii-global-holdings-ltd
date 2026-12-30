@@ -2250,6 +2250,7 @@ button { font-size:12px; }
 @media(min-width:1100px){#oghCeoMenuPanel{width:370px}}
 
 /* INVESTMENT NAVIGATION AND COMPANY-SCOPED INVESTOR PATHWAYS */
+.ogh-invest-scope-label{display:block;margin:14px 0;color:var(--muted);font-size:12px;font-weight:700}.ogh-invest-scope-label select{display:block;width:100%;margin-top:8px;padding:12px;border:1px solid var(--border);border-radius:9px;background:#091625;color:var(--text)}
 .ogh-invest-panel{border-color:rgba(216,180,106,.32);background:linear-gradient(145deg,rgba(20,43,68,.96),rgba(8,20,34,.98))}.ogh-invest-panel h2{margin:5px 0 9px;color:var(--text);font-size:20px}.ogh-invest-panel h3{margin:18px 0 8px;color:var(--gold);font-size:13px}.ogh-invest-panel ul{padding-left:19px;color:var(--muted);font-size:12px;line-height:1.8}.ogh-invest-status{display:grid;gap:6px;margin:14px 0;padding:13px;border:1px solid rgba(216,180,106,.35);border-radius:9px;background:rgba(216,180,106,.07)}.ogh-invest-status strong{color:#f0d18f;font-size:12px}.ogh-invest-status span{color:var(--muted);font-size:11px;line-height:1.6}.ogh-invest-company-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.ogh-invest-company-grid article{min-width:0;padding:14px;border:1px solid rgba(216,180,106,.22);border-radius:10px;background:linear-gradient(145deg,#142943,#0b1929)}.ogh-invest-company-grid h3{margin:0 0 7px;font-size:12px}.ogh-invest-company-grid p{min-height:34px;color:var(--muted);font-size:10px;line-height:1.5}.ogh-invest-company-grid button{width:100%;padding:9px;border:1px solid rgba(216,180,106,.4);border-radius:7px;background:rgba(216,180,106,.1);color:var(--gold);font-size:10px;font-weight:700}.ogh-invest-panel .tool-panel-actions button:disabled{opacity:.65;cursor:not-allowed}@media(max-width:700px){.ogh-invest-company-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ogh-invest-panel{padding:16px}}@media(max-width:420px){.ogh-invest-company-grid{grid-template-columns:1fr}}
 
 .ogh-invest-admin h3{margin:18px 0 8px;color:var(--gold);font-size:12px}.tool-panel-actions button[data-open-subsidiary-invest]{cursor:pointer;opacity:1;color:var(--gold)}
@@ -3061,6 +3062,7 @@ button { font-size:12px; }
       <div class="eyebrow">Investor onboarding</div><h2>Your investor account</h2>
       <p>Create an investor profile to submit enquiries and keep your company-specific investment correspondence together. Account creation is not an offer, share allocation or trade.</p>
       <div id="investorAccountSummary" hidden></div>
+      <label class="ogh-invest-scope-label">Choose the company for this investor account<select name="subsidiary_id" id="investmentSubsidiarySelect"><option value="">Ochii Global Holdings Ltd · Parent company</option></select></label>
       <form id="investorAccountForm" class="ogh-invest-form">
         <label>Legal name<input name="legal_name" maxlength="180" required autocomplete="name"></label>
         <label>Contact email<input name="contact_email" type="email" maxlength="254" required autocomplete="email"></label>
@@ -3074,7 +3076,7 @@ button { font-size:12px; }
       <div class="eyebrow">Company-specific investor relations</div><h2>Submit an investment enquiry</h2>
       <p>Choose OGH or one of its nine subsidiaries. An enquiry is a request for information only; it is not a buy or sell order.</p>
       <form id="investmentEnquiryForm" class="ogh-invest-form">
-        <label>Company / investment scope<select name="subsidiary_id" id="investmentSubsidiarySelect"><option value="">Ochii Global Holdings Ltd · Parent company</option></select></label>
+        <p class="tool-panel-note">Enquiries are submitted only within the investor account selected above.</p>
         <label>Enquiry type<select name="enquiry_type"><option value="general">General investment information</option><option value="buy_interest">Interest in buying shares</option><option value="sell_interest">Interest in selling / transferring shares</option><option value="shareholder_support">Existing shareholder support</option></select></label>
         <label>Share class (if published)<select name="share_class_id" id="investmentShareClassSelect"><option value="">No published share class selected</option></select></label>
         <label>Indicative quantity (optional)<input name="indicative_quantity" type="number" min="0.000001" step="0.000001" inputmode="decimal" placeholder="Not an order"></label>
@@ -6107,48 +6109,59 @@ async function loadInvestorWorkspace(){
   const accountForm=document.getElementById("investorAccountForm");
   const accountSummary=document.getElementById("investorAccountSummary");
   const enquiryForm=document.getElementById("investmentEnquiryForm");
+  const scopeSelect=document.getElementById("investmentSubsidiarySelect");
   if(!client){status.innerHTML="<h3>Investor connection unavailable</h3><p>Supabase is not connected. Refresh and sign in again.</p>";return;}
   try{
     const {data:userData,error:userError}=await client.auth.getUser();if(userError)throw userError;
     const user=userData?.user;if(!user)throw new Error("Sign in to access your investor account.");
-    status.innerHTML=OGH_PRODUCTION_WORKFLOWS_ENABLED?"<h3>Investor workspace connected</h3><p>Signed-in identity verified. Your private account and company-scoped records are loaded under database access policies.</p>":"<h3>Investor infrastructure connected · Read-only safety mode</h3><p>Your private account, disclosures and ownership records can be reviewed. New onboarding and enquiry writes remain locked until the separate production workflow review is completed.</p>";
-    const accountResult=await client.from("ogh_investor_accounts").select("id,account_reference,legal_name,contact_email,account_status,kyc_status,created_at").eq("user_id",user.id).maybeSingle();
-    if(accountResult.error)throw accountResult.error;
-    if(accountResult.data){
-      const a=accountResult.data;accountForm.hidden=true;accountSummary.hidden=false;
-      accountSummary.innerHTML='<div class="ogh-invest-account-badge"><strong>Investor account: '+oghInvestorEsc(a.account_reference)+'</strong><br>Account holder: '+oghInvestorEsc(a.legal_name)+'<br>Account status: '+oghInvestorEsc(a.account_status.replaceAll("_"," "))+'<br>Identity review: '+oghInvestorEsc(a.kyc_status.replaceAll("_"," "))+'</div>';
-      enquiryForm.dataset.accountId=a.id;enquiryForm.hidden=false;
-    }else{accountForm.hidden=false;accountSummary.hidden=true;enquiryForm.hidden=true;}
-    const accountEmail=accountForm.elements.contact_email;if(accountEmail&&!accountEmail.value)accountEmail.value=user.email||"";
     const subs=await client.from("subsidiaries").select("id,code,name").eq("company_id",OGH_PARENT_COMPANY_ID).eq("status","active").order("name");
     if(subs.error)throw subs.error;
-    const target=document.getElementById("investmentSubsidiarySelect");target.innerHTML='<option value="">Ochii Global Holdings Ltd · Parent company</option>'+(subs.data||[]).map(x=>'<option value="'+oghInvestorEsc(x.id)+'">'+oghInvestorEsc(x.name)+'</option>').join("");
-    if(oghPendingInvestmentSubsidiaryId){target.value=oghPendingInvestmentSubsidiaryId;oghPendingInvestmentSubsidiaryId=null;}
+    const previousScope=oghPendingInvestmentSubsidiaryId!==null?oghPendingInvestmentSubsidiaryId:scopeSelect.value;
+    scopeSelect.innerHTML='<option value="">Ochii Global Holdings Ltd · Parent company</option>'+(subs.data||[]).map(x=>'<option value="'+oghInvestorEsc(x.id)+'">'+oghInvestorEsc(x.name)+'</option>').join("");
+    if(previousScope)scopeSelect.value=previousScope;
+    if(previousScope&&!scopeSelect.value)scopeSelect.value="";
+    const subsidiaryId=scopeSelect.value||null;
+    const selectedSubsidiary=(subs.data||[]).find(x=>x.id===subsidiaryId);
+    oghPendingInvestmentSubsidiaryId=null;
     const scopeTitle=document.getElementById("oghInvestorScopeTitle");
     const scopeDescription=document.getElementById("oghInvestorScopeDescription");
-    const selectedSubsidiary=(subs.data||[]).find(x=>x.id===target.value);
-    if(scopeTitle)scopeTitle.textContent=selectedSubsidiary?selectedSubsidiary.name+" · Investor portal":"Ochii Global Holdings Ltd · Parent investor portal";
+    if(scopeTitle)scopeTitle.textContent=selectedSubsidiary?selectedSubsidiary.name+" · Independent investor account":"Ochii Global Holdings Ltd · Parent investor account";
     if(scopeDescription)scopeDescription.textContent=selectedSubsidiary
-      ?"Create or access your investor profile and investment enquiries for "+selectedSubsidiary.name+". This subsidiary's share classes, holdings and transactions are kept separate from the parent company and other subsidiaries."
-      :"Create or access your investor profile for the parent company. You can select a subsidiary investment scope below; its enquiries and holdings remain separately attributed to that entity.";
-    oghPendingInvestmentSubsidiaryName=null;
-    const classes=await client.from("ogh_investment_share_classes").select("id,company_id,subsidiary_id,class_code,class_name,currency_code,nominal_value,dealing_enabled").eq("is_publicly_disclosed",true).eq("status","active").order("class_name");
-    if(classes.error)throw classes.error;
-    const classSelect=document.getElementById("investmentShareClassSelect");classSelect.innerHTML='<option value="">No published share class selected</option>'+(classes.data||[]).map(x=>'<option value="'+oghInvestorEsc(x.id)+'" data-subsidiary="'+oghInvestorEsc(x.subsidiary_id||"")+'">'+oghInvestorEsc(x.class_name)+' · '+oghInvestorEsc(x.class_code)+'</option>').join("");
-    const holdings=await client.from("ogh_investor_holdings").select("company_id,subsidiary_id,class_code,class_name,currency_code,shares_held,last_updated").eq("user_id",user.id).order("last_updated",{ascending:false});
-    if(holdings.error)throw holdings.error;
-    const holdingsEl=document.getElementById("investorHoldingsList");holdingsEl.innerHTML=(holdings.data||[]).length?(holdings.data||[]).map(h=>'<article class="ogh-invest-record"><strong>'+oghInvestorEsc(h.class_name)+' · '+oghInvestorEsc(h.class_code)+'</strong><span>'+oghInvestorEsc(Number(h.shares_held).toLocaleString())+' shares · '+oghInvestorEsc(h.currency_code)+' · '+(h.subsidiary_id?"Subsidiary holding":"OGH parent holding")+'</span></article>').join(""):'<article class="ogh-invest-record"><strong>No verified share holdings recorded</strong><p>Holdings will appear only after a duly authorised transaction has settled and been entered in the share ledger.</p></article>';
-    const [enquiries,transactions]=await Promise.all([
-      client.from("ogh_investment_enquiries").select("id,enquiry_type,status,message,created_at,subsidiary_id").eq("user_id",user.id).order("created_at",{ascending:false}).limit(20),
-      client.from("ogh_investment_transactions").select("transaction_reference,side,quantity,currency_code,status,created_at,settled_at,subsidiary_id").eq("user_id",user.id).order("created_at",{ascending:false}).limit(20)
-    ]);
+      ?"This is a separate investor account for "+selectedSubsidiary.name+". It does not create an account or shareholder status in OGH or another subsidiary."
+      :"This is the parent-company investor account. Subsidiary accounts are opened separately and do not share shareholder status.";
+    status.innerHTML=OGH_PRODUCTION_WORKFLOWS_ENABLED?"<h3>Investor workspace connected</h3><p>Signed-in identity verified. The selected company's account and records are isolated under database access policies.</p>":"<h3>Investor infrastructure connected · Read-only safety mode</h3><p>Your selected company account and records can be reviewed. New onboarding and enquiry writes remain locked until the production workflow review is completed.</p>";
+    let accountQuery=client.from("ogh_investor_accounts").select("id,account_reference,legal_name,contact_email,account_status,kyc_status,created_at,subsidiary_id").eq("user_id",user.id).eq("company_id",OGH_PARENT_COMPANY_ID);
+    accountQuery=subsidiaryId?accountQuery.eq("subsidiary_id",subsidiaryId):accountQuery.is("subsidiary_id",null);
+    const accountResult=await accountQuery.maybeSingle();if(accountResult.error)throw accountResult.error;
+    if(accountResult.data){
+      const a=accountResult.data;accountForm.hidden=true;accountSummary.hidden=false;
+      accountSummary.innerHTML='<div class="ogh-invest-account-badge"><strong>Investor account: '+oghInvestorEsc(a.account_reference)+'</strong><br>Account holder: '+oghInvestorEsc(a.legal_name)+'<br>Company scope: '+oghInvestorEsc(selectedSubsidiary?.name||"Ochii Global Holdings Ltd")+'<br>Account status: '+oghInvestorEsc(a.account_status.replaceAll("_"," "))+'<br>Identity review: '+oghInvestorEsc(a.kyc_status.replaceAll("_"," "))+'</div>';
+      enquiryForm.dataset.accountId=a.id;enquiryForm.hidden=false;
+    }else{
+      accountForm.hidden=false;accountSummary.hidden=true;enquiryForm.hidden=true;delete enquiryForm.dataset.accountId;
+    }
+    const accountEmail=accountForm.elements.contact_email;if(accountEmail&&!accountEmail.value)accountEmail.value=user.email||"";
+    const classQuery=client.from("ogh_investment_share_classes").select("id,company_id,subsidiary_id,class_code,class_name,currency_code,nominal_value,dealing_enabled").eq("company_id",OGH_PARENT_COMPANY_ID).eq("is_publicly_disclosed",true).eq("status","active");
+    const classesResult=subsidiaryId?await classQuery.eq("subsidiary_id",subsidiaryId).order("class_name"):await classQuery.is("subsidiary_id",null).order("class_name");
+    if(classesResult.error)throw classesResult.error;
+    const classSelect=document.getElementById("investmentShareClassSelect");
+    classSelect.innerHTML='<option value="">No published share class selected</option>'+(classesResult.data||[]).map(x=>'<option value="'+oghInvestorEsc(x.id)+'">'+oghInvestorEsc(x.class_name)+' · '+oghInvestorEsc(x.class_code)+'</option>').join("");
+    let holdingsQuery=client.from("ogh_investor_holdings").select("company_id,subsidiary_id,class_code,class_name,currency_code,shares_held,last_updated").eq("user_id",user.id).eq("company_id",OGH_PARENT_COMPANY_ID);
+    holdingsQuery=subsidiaryId?holdingsQuery.eq("subsidiary_id",subsidiaryId):holdingsQuery.is("subsidiary_id",null);
+    const holdings=await holdingsQuery.order("last_updated",{ascending:false});if(holdings.error)throw holdings.error;
+    const holdingsEl=document.getElementById("investorHoldingsList");
+    holdingsEl.innerHTML=(holdings.data||[]).length?(holdings.data||[]).map(h=>'<article class="ogh-invest-record"><strong>'+oghInvestorEsc(h.class_name)+' · '+oghInvestorEsc(h.class_code)+'</strong><span>'+oghInvestorEsc(Number(h.shares_held).toLocaleString())+' shares · '+oghInvestorEsc(h.currency_code)+'</span></article>').join(""):'<article class="ogh-invest-record"><strong>No verified share holdings recorded for this company</strong><p>Holdings appear only after an authorised transaction has settled and been entered in the share ledger.</p></article>';
+    let enquiriesQuery=client.from("ogh_investment_enquiries").select("id,enquiry_type,status,message,created_at,subsidiary_id").eq("user_id",user.id).eq("company_id",OGH_PARENT_COMPANY_ID);
+    let transactionsQuery=client.from("ogh_investment_transactions").select("transaction_reference,side,quantity,currency_code,status,created_at,settled_at,subsidiary_id").eq("user_id",user.id).eq("company_id",OGH_PARENT_COMPANY_ID);
+    enquiriesQuery=subsidiaryId?enquiriesQuery.eq("subsidiary_id",subsidiaryId):enquiriesQuery.is("subsidiary_id",null);
+    transactionsQuery=subsidiaryId?transactionsQuery.eq("subsidiary_id",subsidiaryId):transactionsQuery.is("subsidiary_id",null);
+    const [enquiries,transactions]=await Promise.all([enquiriesQuery.order("created_at",{ascending:false}).limit(20),transactionsQuery.order("created_at",{ascending:false}).limit(20)]);
     if(enquiries.error)throw enquiries.error;if(transactions.error)throw transactions.error;
     const records=[...(enquiries.data||[]).map(x=>({kind:"Enquiry",title:x.enquiry_type.replaceAll("_"," "),status:x.status,detail:x.message,date:x.created_at})),...(transactions.data||[]).map(x=>({kind:"Share transaction",title:x.side.toUpperCase()+" · "+x.quantity+" shares",status:x.status,detail:x.transaction_reference+" · "+x.currency_code,date:x.created_at}))].sort((a,b)=>new Date(b.date)-new Date(a.date));
-    document.getElementById("investorActivityList").innerHTML=records.length?records.map(x=>'<article class="ogh-invest-record"><strong>'+oghInvestorEsc(x.kind)+' · '+oghInvestorEsc(x.title)+'</strong><span>Status: '+oghInvestorEsc(x.status)+' · '+oghInvestorEsc(new Date(x.date).toLocaleString())+'</span><p>'+oghInvestorEsc(x.detail)+'</p></article>').join(""):'<article class="ogh-invest-record"><strong>No investor activity yet</strong><p>Your enquiries and any authorised transaction records will appear here.</p></article>';
+    document.getElementById("investorActivityList").innerHTML=records.length?records.map(x=>'<article class="ogh-invest-record"><strong>'+oghInvestorEsc(x.kind)+' · '+oghInvestorEsc(x.title)+'</strong><span>Status: '+oghInvestorEsc(x.status)+' · '+oghInvestorEsc(new Date(x.date).toLocaleString())+'</span><p>'+oghInvestorEsc(x.detail)+'</p></article>').join(""):'<article class="ogh-invest-record"><strong>No activity recorded for this company</strong><p>Enquiries and authorised transaction records for this company will appear here.</p></article>';
     if(activePortalRole==="ceo"||(activePortalRole==="employee"&&activePortalMembership?.role==="group_admin"))await loadInvestmentAdminOverview();
   }catch(error){status.innerHTML='<h3>Investor workspace could not be loaded</h3><p>'+oghInvestorEsc(error.message||"Database request failed")+'</p>';console.error("OGH investor workspace:",error);}
 }
-
 async function loadInvestmentAdminOverview(){
   const panel=document.getElementById("oghInvestmentAdminPanel");if(!panel||!client)return;
   panel.hidden=false;
@@ -6173,33 +6186,39 @@ async function loadInvestmentAdminOverview(){
   }
 }
 
+document.getElementById("investmentSubsidiarySelect")?.addEventListener("change",()=>loadInvestorWorkspace());
 document.addEventListener("click",event=>{
   const investButton=event.target.closest("[data-open-subsidiary-invest]");
   if(!investButton)return;
-  const card=investButton.closest(".sub-card");
-  if(!card)return;
+  const card=investButton.closest(".sub-card");if(!card)return;
   oghPendingInvestmentSubsidiaryId=card.dataset.subsidiaryId||null;
-  oghPendingInvestmentSubsidiaryName=card.querySelector("h3")?.textContent?.trim()||"Selected subsidiary";
-  const scopeTitle=document.getElementById("oghInvestorScopeTitle");
-  const scopeDescription=document.getElementById("oghInvestorScopeDescription");
-  if(scopeTitle)scopeTitle.textContent=oghPendingInvestmentSubsidiaryName+" · Investor portal";
-  if(scopeDescription)scopeDescription.textContent="You are opening the dedicated investment area for "+oghPendingInvestmentSubsidiaryName+". Create or access your investor profile, then use the company selector to keep enquiries and holdings attributed to this subsidiary.";
   openDashboardView("investView");
 });
-
 document.addEventListener("submit",async event=>{
   if(event.target.id==="investorAccountForm"){
-    event.preventDefault();const form=event.target;const button=form.querySelector('button[type="submit"]');if(!OGH_PRODUCTION_WORKFLOWS_ENABLED){oghInvestorMessage('[data-investor-account-message]','OGH production write lock is active. No investor account was created.',true);return;}button.disabled=true;oghInvestorMessage('[data-investor-account-message]','Creating your account…');
-    try{const {data,error}=await client.auth.getUser();if(error)throw error;if(!data.user)throw new Error("Sign in before creating an investor account.");
-      const payload={user_id:data.user.id,company_id:OGH_PARENT_COMPANY_ID,legal_name:form.elements.legal_name.value.trim(),contact_email:form.elements.contact_email.value.trim(),contact_phone:form.elements.contact_phone.value.trim()||null,country_code:form.elements.country_code.value.trim().toUpperCase()||null};
-      const result=await client.from("ogh_investor_accounts").insert(payload);if(result.error)throw result.error;form.reset();await loadInvestorWorkspace();
+    event.preventDefault();const form=event.target;const button=form.querySelector('button[type="submit"]');
+    if(!OGH_PRODUCTION_WORKFLOWS_ENABLED){oghInvestorMessage('[data-investor-account-message]','OGH production write lock is active. No investor account was created.',true);return;}
+    button.disabled=true;oghInvestorMessage('[data-investor-account-message]','Creating your company-specific investor account…');
+    try{
+      const {data,error}=await client.auth.getUser();if(error)throw error;if(!data.user)throw new Error("Sign in before creating an investor account.");
+      const subsidiaryId=document.getElementById("investmentSubsidiarySelect").value||null;
+      const payload={user_id:data.user.id,company_id:OGH_PARENT_COMPANY_ID,subsidiary_id:subsidiaryId,legal_name:form.elements.legal_name.value.trim(),contact_email:form.elements.contact_email.value.trim(),contact_phone:form.elements.contact_phone.value.trim()||null,country_code:form.elements.country_code.value.trim().toUpperCase()||null};
+      const result=await client.from("ogh_investor_accounts").insert(payload);if(result.error)throw result.error;
+      form.reset();await loadInvestorWorkspace();
     }catch(error){oghInvestorMessage('[data-investor-account-message]',error.message||"Account creation failed.",true);}finally{button.disabled=false;}
   }
   if(event.target.id==="investmentEnquiryForm"){
-    event.preventDefault();const form=event.target;const button=form.querySelector('button[type="submit"]');if(!OGH_PRODUCTION_WORKFLOWS_ENABLED){oghInvestorMessage('[data-investment-enquiry-message]','OGH production write lock is active. No enquiry was submitted.',true);return;}button.disabled=true;oghInvestorMessage('[data-investment-enquiry-message]','Submitting your enquiry…');
-    try{const {data,error}=await client.auth.getUser();if(error)throw error;if(!data.user)throw new Error("Sign in to submit an enquiry.");if(!form.dataset.accountId)throw new Error("Create your investor account first.");
-      const q=form.elements.indicative_quantity.value;const payload={company_id:OGH_PARENT_COMPANY_ID,subsidiary_id:form.elements.subsidiary_id.value||null,investor_account_id:form.dataset.accountId,user_id:data.user.id,enquiry_type:form.elements.enquiry_type.value,share_class_id:form.elements.share_class_id.value||null,indicative_quantity:q?Number(q):null,message:form.elements.message.value.trim()};
-      const result=await client.from("ogh_investment_enquiries").insert(payload);if(result.error)throw result.error;form.reset();await loadInvestorWorkspace();oghInvestorMessage('[data-investment-enquiry-message]','Enquiry received. This is not an order or share allocation.');
+    event.preventDefault();const form=event.target;const button=form.querySelector('button[type="submit"]');
+    if(!OGH_PRODUCTION_WORKFLOWS_ENABLED){oghInvestorMessage('[data-investment-enquiry-message]','OGH production write lock is active. No enquiry was submitted.',true);return;}
+    button.disabled=true;oghInvestorMessage('[data-investment-enquiry-message]','Submitting your enquiry…');
+    try{
+      const {data,error}=await client.auth.getUser();if(error)throw error;if(!data.user)throw new Error("Sign in to submit an enquiry.");
+      if(!form.dataset.accountId)throw new Error("Create an investor account for this company first.");
+      const subsidiaryId=document.getElementById("investmentSubsidiarySelect").value||null;
+      const q=form.elements.indicative_quantity.value;
+      const payload={company_id:OGH_PARENT_COMPANY_ID,subsidiary_id:subsidiaryId,investor_account_id:form.dataset.accountId,user_id:data.user.id,enquiry_type:form.elements.enquiry_type.value,share_class_id:form.elements.share_class_id.value||null,indicative_quantity:q?Number(q):null,message:form.elements.message.value.trim()};
+      const result=await client.from("ogh_investment_enquiries").insert(payload);if(result.error)throw result.error;
+      form.reset();await loadInvestorWorkspace();oghInvestorMessage('[data-investment-enquiry-message]','Enquiry received. This is not an order or share allocation.');
     }catch(error){oghInvestorMessage('[data-investment-enquiry-message]',error.message||"Enquiry could not be submitted.",true);}finally{button.disabled=false;}
   }
 });
