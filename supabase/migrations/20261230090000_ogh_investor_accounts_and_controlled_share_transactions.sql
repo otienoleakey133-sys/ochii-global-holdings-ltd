@@ -232,14 +232,21 @@ create trigger ogh_validate_investment_ledger_scope before insert or update on p
 
 create or replace function public.ogh_guard_investment_settlement()
 returns trigger language plpgsql security invoker set search_path = ''
-as $$
-declare available_shares numeric(20,6); class_ok boolean;
+as $
+declare available_shares numeric(20,6); class_ok boolean; account_ok boolean;
 begin
+  if old.status = 'settled' then
+    raise exception 'Settled investment transactions are immutable';
+  end if;
   if new.status = 'settled' and old.status is distinct from 'settled' then
     if old.status <> 'approved' then raise exception 'A transaction must be approved before settlement'; end if;
     if new.settled_at is null or length(btrim(coalesce(new.settlement_reference,''))) < 6 then
       raise exception 'Settlement timestamp and verifiable settlement reference are required';
     end if;
+    perform 1 from public.ogh_investor_accounts a where a.id=new.investor_account_id for update;
+    select (a.account_status='active' and a.kyc_status='verified') into account_ok
+    from public.ogh_investor_accounts a where a.id=new.investor_account_id and a.user_id=new.user_id;
+    if coalesce(account_ok,false) is not true then raise exception 'Investor account is not active and verified at settlement'; end if;
     select (c.status='active' and c.dealing_enabled and c.legal_authority_verified and c.regulatory_authority_verified)
     into class_ok from public.ogh_investment_share_classes c
     where c.id=new.share_class_id and c.company_id=new.company_id and c.subsidiary_id is not distinct from new.subsidiary_id;
@@ -254,9 +261,9 @@ begin
   end if;
   return new;
 end;
-$$;
+$;
 drop trigger if exists ogh_guard_investment_settlement on public.ogh_investment_transactions;
-create trigger ogh_guard_investment_settlement before update of status on public.ogh_investment_transactions for each row execute function public.ogh_guard_investment_settlement();
+create trigger ogh_guard_investment_settlement before update on public.ogh_investment_transactions for each row execute function public.ogh_guard_investment_settlement();
 
 create or replace function public.ogh_post_settled_investment_transaction()
 returns trigger language plpgsql security invoker set search_path = ''
